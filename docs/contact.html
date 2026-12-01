@@ -4,33 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Favicon and title of the page -->
-    <title>Francesco Volpe Contact me</title>
-    <link rel="icon" type="image/x-icon" href="images/favicon_logo/favicon.ico">
-    <link rel="icon" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
-    <link rel="icon" href="images/favicon_logo/favicon-48x48.png" sizes="48x48">
-    <link rel="icon" href="images/favicon_logo/favicon-192x192.png" sizes="192x192">
-    <link rel="icon" href="images/favicon_logo/favicon-512x512.png" sizes="512x512">
-    <link rel="apple-touch-icon-precomposed" href="images/favicon_logo/apple-touch-icon.png">
+    <!-- Title, description and link preview -->
+    <title>Contact | Francesco Volpe</title>
+    <meta name="description" content="Get in touch with Francesco Volpe by email, LinkedIn, X, GitHub or through the contact form.">
+    <link rel="canonical" href="https://francescovolpe.com/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Francesco Volpe">
+    <meta property="og:title" content="Contact | Francesco Volpe">
+    <meta property="og:description" content="Get in touch with Francesco Volpe by email, LinkedIn, X, GitHub or through the contact form.">
+    <meta property="og:url" content="https://francescovolpe.com/contact.html">
+    <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#090a1f">
+
+    <!-- Favicons -->
+    <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-16x16.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
+    <link rel="manifest" href="images/favicon_logo/site.webmanifest">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
 
     <!-- Link to the CSS file -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <header id="secondary-header">
         <!-- Navbar with cross references -->
-        <nav>
-            <button class="menu-toggle" id="menu-toggle">
+        <nav class="site-nav" aria-label="Main">
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
                 ☰
             </button>
 
             <ul class="menu" id="menu">
-                <li><a href="index.html" alt="home">Home</a></li>
-                <li><a href="about.html" alt="more about me">About</a></li>
-                <li><a href="projects.html" alt="more about me">Projects</a></li>
-                <li><a href="https://github.com/FrancescoVolpe" target="_blank">GitHub</a></li>
-                <li><a href="contact.html" alt="contact information">Contact</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
             </ul>
+
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="">
+                <span>Francesco Volpe</span>
+            </a>
         </nav>
     </header>
 
@@ -49,27 +71,27 @@
                     <p><span class="terminal__prompt">fox43@portfolio:~ $</span> contact --email</p>
                     <p class="terminal__result">
                          $ 
-                        <a href="mailto:francesco.volpe@example.com">francesco.volpe1998@gmail.com</a>
+                        <a href="mailto:francesco.volpe1998@gmail.com">francesco.volpe1998@gmail.com</a>
                     </p>
                     <p><span class="terminal__prompt">fox43@portfolio:~ $</span> location --current</p>
                     <p class="terminal__result"> $ Ferrara, Italy (IT)</p>
                     <p><span class="terminal__prompt">fox43@portfolio:~ $</span> ls ./social_links</p>
                     <div class="social-links">
                         <div class="social-link">
-                            <a href="https://x.com/TheFox_43" target="_blank">
-                                <img src="images/socials_logo/x_logo.png" alt="preview">
+                            <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                                <img src="images/socials_logo/x_logo.png" alt="">
                                 <p>X (former Twitter)</p>
                             </a>
                         </div>
                         <div class="social-link">
-                            <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank">
-                                <img src="images/socials_logo/linkedin_logo.png" alt="preview">
+                            <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
+                                <img src="images/socials_logo/linkedin_logo.png" alt="">
                                 <p>LinkedIn</p>
                             </a>
                         </div>
                         <div class="social-link">
-                            <a href="https://github.com/FrancescoVolpe" target="_blank">
-                                <img src="images/socials_logo/github_logo.png" alt="preview">
+                            <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
+                                <img src="images/socials_logo/github_logo.png" alt="">
                                 <p>GitHub</p>
                             </a>
                         </div>
@@ -79,7 +101,7 @@
                         <form action="https://formspree.io/f/xaqploan" method="POST">
                             <label>
                                 $ your email
-                                <input type="email" name="email" required>
+                                <input type="email" name="email" autocomplete="email" required>
                             </label>
                             <label>
                                 $ your message:
@@ -95,32 +117,32 @@
     </main>
 
     <footer>
-        <nav>
+        <nav aria-label="Social links">
             <ul>
                 <li>
-                    <a href="mailto:francesco.volpe@example.com">
-                        <img src="images/socials_logo/email_icon.png" alt="preview">
+                    <a href="mailto:francesco.volpe1998@gmail.com">
+                        <img src="images/socials_logo/email_icon.png" alt="Email">
                     </a>
                 </li>
                 <li>
-                    <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank">
-                        <img src="images/socials_logo/linkedin_logo.png" alt="preview">
+                    <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn">
                     </a>
                 </li>
                 <li>
-                    <a href="https://x.com/TheFox_43" target="_blank">
-                        <img src="images/socials_logo/x_logo.png" alt="preview">
+                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/x_logo.png" alt="X (Twitter)">
                     </a>
                 </li>
                 <li>
-                    <a href="https://github.com/FrancescoVolpe" target="_blank">
-                        <img src="images/socials_logo/github_logo.png" alt="preview">
+                    <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/github_logo.png" alt="GitHub">
                     </a>
                 </li>
             </ul>
         </nav>
     </footer>
-    
+
     <script src="js/main.js"></script>
 </body>
 </html>

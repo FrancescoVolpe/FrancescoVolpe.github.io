@@ -21,4 +21,10 @@ footer nav ul{
 
 footer img{
     height: 30px;
+    transition: transform var(--transition-fast);
+}
+
+footer a:hover img,
+footer a:focus-visible img{
+    transform: translateY(-3px);
 }

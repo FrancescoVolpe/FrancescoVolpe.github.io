@@ -4,65 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Favicon and title of the page -->
-    <title>Francesco Volpe Portfolio</title>
-    <link rel="icon" type="image/x-icon" href="images/favicon_logo/favicon.ico">
-    <link rel="icon" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
-    <link rel="icon" href="images/favicon_logo/favicon-48x48.png" sizes="48x48">
-    <link rel="icon" href="images/favicon_logo/favicon-192x192.png" sizes="192x192">
-    <link rel="icon" href="images/favicon_logo/favicon-512x512.png" sizes="512x512">
-    <link rel="apple-touch-icon-precomposed" href="images/favicon_logo/apple-touch-icon.png">
+    <!-- Title, description and link preview -->
+    <title>Projects | Francesco Volpe</title>
+    <meta name="description" content="LaTeX and C projects by Francesco Volpe, with links to their source code on GitHub.">
+    <link rel="canonical" href="https://francescovolpe.com/projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Francesco Volpe">
+    <meta property="og:title" content="Projects | Francesco Volpe">
+    <meta property="og:description" content="LaTeX and C projects by Francesco Volpe, with links to their source code on GitHub.">
+    <meta property="og:url" content="https://francescovolpe.com/projects.html">
+    <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#090a1f">
+
+    <!-- Favicons -->
+    <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-16x16.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
+    <link rel="manifest" href="images/favicon_logo/site.webmanifest">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
 
     <!-- Link to the CSS file -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <header id="secondary-header">
         <!-- Navbar with cross references -->
-        <nav>
-            <button class="menu-toggle" id="menu-toggle">
+        <nav class="site-nav" aria-label="Main">
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
                 ☰
             </button>
 
             <ul class="menu" id="menu">
-                <li><a href="index.html" alt="home">Home</a></li>
-                <li><a href="about.html" alt="more about me">About</a></li>
-                <li><a href="projects.html" alt="more about me">Projects</a></li>
-                <li><a href="https://github.com/FrancescoVolpe" target="_blank">GitHub</a></li>
-                <li><a href="contact.html" alt="contact information">Contact</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
+
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="">
+                <span>Francesco Volpe</span>
+            </a>
         </nav>
     </header>
 
     <main>
         <div class="projects-info section">
             <h2 class="section-title">Introduction</h2>
-            <p>Every preview is a clickable link to review the source code on my personal GitHub page.</p>
+            <p>Click on a project's title or preview to see its source code on my GitHub page.</p>
         </div>
         <div class="language section">
             <h2 class="section-title">LaTeX Projects</h2>
-            <p>These are two of the LaTeX projects I did while studying Physics at UniFe, both are Italian written. The first one is a small thesis I studied and wrote about Primordial Nucleosynthesis, during the Subatomic Physics course. The second document is the rewritten draft of a part of my Experimental Astrophysics notes.</p>
+            <p>These are two of the LaTeX projects I did while studying Physics at UniFe, both written in Italian. The first one is a small thesis I studied and wrote about Primordial Nucleosynthesis, during the Subatomic Physics course. The second document is the rewritten draft of a part of my Experimental Astrophysics notes.</p>
             <div class="projects-list">
                 <div class="project content-card content-card--grid content-card--project hover-lift">
-                    <h3 class="content-card__title">Primordial Nucleosynthesis</h3>
-                    <a class="content-card__media" href="https://github.com/FrancescoVolpe/Nucleosintesi-Primordiale" target="_blank"><img src="images/projects_preview/subatomic.png" alt="preview"></a>
+                    <h3 class="content-card__title"><a href="https://github.com/FrancescoVolpe/Nucleosintesi-Primordiale" target="_blank" rel="noopener noreferrer">Primordial Nucleosynthesis <span aria-hidden="true">↗</span></a></h3>
+                    <a class="content-card__media" href="https://github.com/FrancescoVolpe/Nucleosintesi-Primordiale" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="images/projects_preview/subatomic.png" alt="First page of the Primordial Nucleosynthesis thesis"></a>
                     <p class="content-card__body">This thesis is about the Big Bang and stellar Primordial Nucleosynthesis, when and how it happened. So, it is about both Astrophysics and Cosmology, from a Nuclear Physics point of view.</p>
                 </div>
                 <div class="project content-card content-card--grid content-card--project hover-lift">
-                    <h3 class="content-card__title">Experimental Astrophysics Notes</h3>
-                    <a class="content-card__media" href="https://github.com/FrancescoVolpe/Appunti-Astrofisica-Sperimentale" target="_blank"><img src="images/projects_preview/astro-notes.png" alt="preview"></a>
+                    <h3 class="content-card__title"><a href="https://github.com/FrancescoVolpe/Appunti-Astrofisica-Sperimentale" target="_blank" rel="noopener noreferrer">Experimental Astrophysics Notes <span aria-hidden="true">↗</span></a></h3>
+                    <a class="content-card__media" href="https://github.com/FrancescoVolpe/Appunti-Astrofisica-Sperimentale" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="images/projects_preview/astro-notes.png" alt="First page of the Experimental Astrophysics notes"></a>
                     <p class="content-card__body">This is the first part of my Experimental Astrophysics notes. They start from the basics of Astronomy, then they evolve all the way until modern Spectroscopy. I never completed these notes due to lack of time.</p>
                 </div>
             </div>
         </div>
         <div class="language section">
             <h2 class="section-title">C Projects</h2>
-            <p>This one of my few projects C based. I got the opportunity to experiment with this language both in High School and the first years of University.</p>
+            <p>This is one of my few C-based projects. I got the opportunity to experiment with this language both in High School and in the first years of University.</p>
             <div class="projects-list">
                 <div class="project content-card content-card--grid content-card--project hover-lift">
-                    <h3 class="content-card__title">C Lessons</h3>
-                    <a class="content-card__media" href="https://github.com/FrancescoVolpe/clessons" target="_blank"><img src="images/projects_preview/clessons.jpg" alt="preview"></a>
-                    <p class="content-card__body">These are a couple of regressions models: the Gauss model and the Least Squares method. This two programs could be further developed into a private C Statistics Library.</p>
+                    <h3 class="content-card__title"><a href="https://github.com/FrancescoVolpe/clessons" target="_blank" rel="noopener noreferrer">C Lessons <span aria-hidden="true">↗</span></a></h3>
+                    <a class="content-card__media" href="https://github.com/FrancescoVolpe/clessons" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="images/projects_preview/clessons.jpg" alt="Plot of a Gaussian distribution"></a>
+                    <p class="content-card__body">These are a couple of regression models: the Gauss model and the Least Squares method. These two programs could be further developed into a private C Statistics Library.</p>
                 </div>
             </div>
         </div>
@@ -70,26 +92,26 @@
     </main>
 
     <footer>
-        <nav>
+        <nav aria-label="Social links">
             <ul>
                 <li>
-                    <a href="mailto:francesco.volpe@example.com">
-                        <img src="images/socials_logo/email_icon.png" alt="preview">
+                    <a href="mailto:francesco.volpe1998@gmail.com">
+                        <img src="images/socials_logo/email_icon.png" alt="Email">
                     </a>
                 </li>
                 <li>
-                    <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank">
-                        <img src="images/socials_logo/linkedin_logo.png" alt="preview">
+                    <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn">
                     </a>
                 </li>
                 <li>
-                    <a href="https://x.com/TheFox_43" target="_blank">
-                        <img src="images/socials_logo/x_logo.png" alt="preview">
+                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/x_logo.png" alt="X (Twitter)">
                     </a>
                 </li>
                 <li>
-                    <a href="https://github.com/FrancescoVolpe" target="_blank">
-                        <img src="images/socials_logo/github_logo.png" alt="preview">
+                    <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/github_logo.png" alt="GitHub">
                     </a>
                 </li>
             </ul>

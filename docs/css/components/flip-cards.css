@@ -9,6 +9,7 @@
 }
 
 .flip-card{
+    cursor: pointer;
     width: 200px;
     height: 200px;
     perspective: 1000px;
@@ -24,9 +25,23 @@
     border-radius: var(--radius-sm);
 }
 
-.flip-card:hover .flip-card__inner{
+/* Flip on hover (mouse), on keyboard focus, or on tap (.is-flipped, set by main.js) */
+@media (hover: hover){
+    .flip-card:hover .flip-card__inner{
+        transform: rotateY(180deg);
+        box-shadow: var(--shadow-hover-flip);
+    }
+}
+
+.flip-card:focus-visible .flip-card__inner,
+.flip-card.is-flipped .flip-card__inner{
     transform: rotateY(180deg);
     box-shadow: var(--shadow-hover-flip);
+}
+
+.flip-card:focus-visible{
+    outline: 2px solid var(--color-text-light);
+    outline-offset: 4px;
 }
 
 .flip-card__front,
@@ -65,8 +80,28 @@
 }
 
 @media (max-width: 768px){
+    /* Room for two cards per row on phones */
+    .flip-card-list{
+        width: 100%;
+        gap: 15px;
+    }
+
     .flip-card{
         width: 150px;
         height: 150px;
+    }
+
+    .flip-card__front,
+    .flip-card__back{
+        font-size: 1em;
+    }
+
+    .flip-card__front img{
+        height: 40px;
+    }
+
+    .flip-card__front p{
+        margin: 10px 0 0;
+        line-height: 1.3;
     }
 }

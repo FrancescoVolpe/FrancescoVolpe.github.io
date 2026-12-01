@@ -11,11 +11,8 @@ header{
 }
 
 #secondary-header{
-    width: 100%;
-    height: 60px;
+    height: var(--nav-height);
     margin-bottom: 30px;
-    display: grid;
-    position: relative;
 }
 
 .header-main{
@@ -45,13 +42,23 @@ header{
     color: var(--color-text-light);
 }
 
-header nav{
-    position: absolute;
-    top: 20px;
-    display: flex;
-    gap: 30px;
+/* Nav bar: fixed at the top, so it stays reachable while scrolling */
+.site-nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 1000;
+    height: var(--nav-height);
+    padding-inline: 5%;
+    box-sizing: border-box;
+    display: flex;
     align-items: center;
+    gap: 30px;
+    background-color: var(--color-nav-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(240, 242, 244, 0.06);
     color: var(--color-text-light);
 }
 
@@ -59,21 +66,57 @@ header nav{
     list-style: none;
     display: flex;
     gap: 30px;
+    margin: 0;
+    padding: 0;
 }
 
 .menu a{
+    padding: 6px 0;
     color: var(--color-text-light);
     font-weight: bold;
     text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.menu a:hover,
+.menu a:focus-visible,
+.menu a[aria-current="page"]{
+    color: var(--color-accent);
+}
+
+.menu a[aria-current="page"]{
+    border-bottom: 2px solid var(--color-accent);
+}
+
+/* Logo + name on the secondary pages, links back to Home */
+.brand{
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-light);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.brand img{
+    width: 32px;
+    height: auto;
+}
+
+.brand:hover,
+.brand:focus-visible{
+    color: var(--color-accent);
 }
 
 .menu-toggle{
-    position: sticky;
-    justify-self: center;
-    width: 60px;
-    padding: 7px 0;
+    width: 48px;
+    height: 44px;
+    padding: 0;
     display: none;
-    font-size: 2em;
+    font-size: 1.8em;
+    line-height: 1;
     background: var(--color-accent);
     border: none;
     border-radius: var(--radius-sm);
@@ -83,21 +126,21 @@ header nav{
 
 @media (max-width: 768px){
     header{
-        height: 590px;
+        height: auto;
     }
 
     .header-main{
         width: 90%;
-        height: 440px;
-        margin: 20px 0;
-        padding: 20px 0;
-        gap: 0;
+        height: auto;
+        margin: calc(var(--nav-height) + 20px) 0 0;
+        padding: 10px 0 0;
+        gap: 10px;
         grid-template-columns: 1fr;
     }
 
     .header-main img{
         width: 180px;
-        height: 180px;
+        height: auto;
         justify-self: center;
     }
 
@@ -108,25 +151,39 @@ header nav{
         text-align: center;
     }
 
-    header nav{
-        position: fixed;
-        top: 0;
+    .site-nav{
+        gap: 15px;
     }
 
     .menu{
         position: absolute;
-        top: 40px;
-        width: 100px;
-        padding: 20px;
+        top: calc(var(--nav-height) - 4px);
+        left: 5%;
+        min-width: 170px;
+        padding: 8px;
+        box-sizing: border-box;
         border-radius: var(--radius-sm);
         background: var(--color-primary);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
         flex-direction: column;
-        align-items: flex-start;
+        gap: 0;
         display: none;
     }
 
     .menu.is-open{
         display: flex;
+    }
+
+    /* Bigger touch targets in the mobile menu */
+    .menu a{
+        display: block;
+        padding: 12px 12px;
+        border-radius: var(--radius-sm);
+    }
+
+    .menu a[aria-current="page"]{
+        border-bottom: none;
+        background-color: rgba(240, 242, 244, 0.08);
     }
 
     .menu-toggle{
