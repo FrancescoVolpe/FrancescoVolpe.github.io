@@ -3,19 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add("js");</script>
 
     <!-- Title, description and link preview -->
-    <title>Francesco Volpe | Back-end Developer Portfolio</title>
-    <meta name="description" content="Portfolio of Francesco Volpe, entry-level back-end developer from Ferrara, Italy: about me, skills, projects and contacts.">
+    <title>Francesco Volpe | Backend &amp; AI Developer</title>
+    <meta name="description" content="Portfolio of Francesco Volpe, Backend &amp; AI Developer from Ferrara, Italy: Python, REST APIs and LLM-powered applications.">
     <link rel="canonical" href="https://francescovolpe.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Francesco Volpe">
-    <meta property="og:title" content="Francesco Volpe | Back-end Developer Portfolio">
-    <meta property="og:description" content="Portfolio of Francesco Volpe, entry-level back-end developer from Ferrara, Italy: about me, skills, projects and contacts.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Francesco Volpe | Backend &amp; AI Developer">
+    <meta property="og:description" content="Portfolio of Francesco Volpe, Backend &amp; AI Developer from Ferrara, Italy: Python, REST APIs and LLM-powered applications.">
     <meta property="og:url" content="https://francescovolpe.com/">
     <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#090a1f">
+    <meta name="theme-color" content="#070818">
+    <meta name="color-scheme" content="dark">
 
     <!-- Favicons -->
     <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
@@ -24,143 +27,200 @@
     <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
     <link rel="manifest" href="images/favicon_logo/site.webmanifest">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <!-- Font hosted on this site: no requests to third parties (GDPR) -->
+    <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Link to the CSS file -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Styles and script -->
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <script src="js/main.js?v=5" defer></script>
 </head>
+
 <body>
-    <header>
-        <!-- Navbar with cross references -->
-        <nav class="site-nav" aria-label="Main">
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-                ☰
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="" width="34" height="35">
+                <span>Francesco Volpe</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="visually-hidden">Menu</span>
             </button>
 
-            <ul class="menu" id="menu">
-                <li><a href="index.html" aria-current="page">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-
-        <div class="header-main">
-            <img src="images/logo.png" alt="Francesco Volpe logo">
-            <div class="header-title">
-                <h1>Francesco Volpe</h1>
-                <h3>Entry Back-end Developer | Python, Flutter</h3>
-            </div>
+            <!-- Navbar with cross references -->
+            <nav class="site-nav" id="site-menu" aria-label="Main">
+                <ul class="menu">
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="menu__ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <main>
-        <div class="info section-grid" id="about-me">
-            <img class="hover-lift" src="images/profile_picture.png" alt="Photo of Francesco Volpe">
-            <div class="info-text">
-                <h2>About me</h2>
-                <p>Hi! I'm a young Italian guy, class '98. I love whatever has some complexity in itself, like coding, Math, Physics, video making and so on. How did I get into them? Well, I studied at an "Applied Science" High School in Ferrara, Italy. Then I started attending Physics at the University of Ferrara back in 2017, it's been a while. Meanwhile, I made some videos here and there on YouTube and Instagram. Now I'm back on track! Curious as usual but focused on learning to become a better Back-End Developer. I hope you like my Portfolio, feel free to contact me if you want to know more about me or just want to say hi!</p>
+    <main id="main" tabindex="-1">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <p class="eyebrow">Hi, I'm</p>
+                    <h1 id="hero-title">Francesco Volpe</h1>
+                    <p class="hero__role">Backend &amp; <span class="accent">AI</span> Developer</p>
+                    <p class="lead">Backend Developer focused on Python and AI integration, with hands-on experience building and deploying REST APIs and LLM-powered applications.</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="projects.html">See my projects <span class="arrow" aria-hidden="true">→</span></a>
+                        <a class="btn btn--ghost" href="contact.html">Get in touch</a>
+                    </div>
+                    <ul class="hero__facts">
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg> Ferrara, Italy</li>
+                    </ul>
+                </div>
+                <div class="hero__visual">
+                    <img src="images/logo.png" alt="" width="480" height="493">
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="skills section-grid">
-            <div class="skills-intro">
-                <h2>Skills</h2>
-                <p>These are the skills I developed coding. Within the High School program, I learned about the C language as well as the Office package, especially Excel and PowerPoint. Throughout my University years I got to experiment with the R statistical software. In the first laboratories I also cemented my skills in C. Later on, I got introduced to Python and OOP concepts. Studying Physics, I ultimately needed to learn the LaTeX markup language to write documents. Obviously I'm still learning, but I'm always passionate about it!</p>
-                <p class="flip-hint">Hover or tap a card to see my level.</p>
+        <!-- About me -->
+        <section class="section" aria-labelledby="about-title">
+            <div class="container about-preview">
+                <figure class="about-preview__photo reveal">
+                    <img src="images/profile_picture.jpg" alt="Portrait of Francesco Volpe" width="640" height="640" loading="lazy" decoding="async">
+                </figure>
+                <div class="about-preview__text reveal">
+                    <p class="eyebrow">About me</p>
+                    <h2 id="about-title">From Physics to backend and AI</h2>
+                    <p>I'm Francesco, class '98, from Ferrara. I've always loved whatever has some complexity in itself: Math, Physics and coding. My background is in Physics at the University of Ferrara; today I'm focused on backend development and AI integration.</p>
+                    <p>I'm passionate about AI, especially with the expanding potential of the newer models, both cloud-based and local ones. LLMs are core tools in my day-to-day work, which is built upon critical thinking, thoughtful iterations and constant learning.</p>
+                    <a class="link-arrow" href="about.html">Experience and education <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
             </div>
-            <div class="skill-cards flip-card-list">
-                <div class="flip-card" tabindex="0">
-                    <div class="flip-card__inner">
-                        <div class="flip-card__front">
-                            <img src="images/languages_icons/c_icon.png" alt="">
-                            <p>C Language</p>
-                        </div>
-                        <div class="flip-card__back">
-                            <p>Intermediate</p>
-                            <div class="progress-bar">
-                                <div class="progress-bar__fill" style="width: 50%;"></div>
-                            </div>
-                        </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section" aria-labelledby="skills-title">
+            <div class="container">
+                <header class="section__header reveal">
+                    <p class="eyebrow">Skills</p>
+                    <h2 id="skills-title">What I work with</h2>
+                    <p>The tools I use to design, build and ship backend services and AI-powered applications.</p>
+                </header>
+                <div class="grid grid--2" data-stagger>
+                    <div class="card skill-group reveal">
+                        <h3>AI &amp; Automations</h3>
+                        <ul class="tag-list" aria-label="AI and automation skills"><li class="tag">AI Integration</li><li class="tag">n8n</li><li class="tag">OpenAI API</li><li class="tag">Local LLMs</li><li class="tag">Local Inference Engines</li><li class="tag">AI Workflow</li></ul>
                     </div>
-                </div>
-                <div class="flip-card" tabindex="0">
-                    <div class="flip-card__inner">
-                        <div class="flip-card__front">
-                            <img src="images/languages_icons/python_icon.png" alt="">
-                            <p>Python Language</p>
-                        </div>
-                        <div class="flip-card__back">
-                            <p>Beginner</p>
-                            <div class="progress-bar">
-                                <div class="progress-bar__fill" style="width: 30%;"></div>
-                            </div>
-                        </div>
+                    <div class="card skill-group reveal">
+                        <h3>Backend &amp; Data</h3>
+                        <ul class="tag-list" aria-label="Backend and data skills"><li class="tag">REST APIs</li><li class="tag">FastAPI</li><li class="tag">Pydantic</li><li class="tag">SQLAlchemy</li><li class="tag">PostgreSQL</li><li class="tag">NoSQL databases</li></ul>
                     </div>
-                </div>
-                <div class="flip-card" tabindex="0">
-                    <div class="flip-card__inner">
-                        <div class="flip-card__front">
-                            <img src="images/languages_icons/latex_icon.png" alt="">
-                            <p>LaTeX Markup Language</p>
-                        </div>
-                        <div class="flip-card__back">
-                            <p>Advanced</p>
-                            <div class="progress-bar">
-                                <div class="progress-bar__fill" style="width: 70%;"></div>
-                            </div>
-                        </div>
+                    <div class="card skill-group reveal">
+                        <h3>Programming</h3>
+                        <ul class="tag-list" aria-label="Programming languages"><li class="tag">Python</li><li class="tag">Dart &amp; Flutter</li><li class="tag">Bash</li><li class="tag">C</li><li class="tag">R</li><li class="tag">LaTeX</li></ul>
                     </div>
-                </div>
-                <div class="flip-card" tabindex="0">
-                    <div class="flip-card__inner">
-                        <div class="flip-card__front">
-                            <img src="images/languages_icons/r_icon.png" alt="">
-                            <p>R Software</p>
-                        </div>
-                        <div class="flip-card__back">
-                            <p>Advanced</p>
-                            <div class="progress-bar">
-                                <div class="progress-bar__fill" style="width: 70%;"></div>
-                            </div>
-                        </div>
+                    <div class="card skill-group reveal">
+                        <h3>DevOps &amp; Tools</h3>
+                        <ul class="tag-list" aria-label="DevOps tools"><li class="tag">Docker</li><li class="tag">Podman</li><li class="tag">Cloudflare</li><li class="tag">Postman</li><li class="tag">Git</li><li class="tag">GitHub Actions</li></ul>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- Recent projects -->
+        <section class="section" aria-labelledby="projects-title">
+            <div class="container">
+                <header class="section__header reveal">
+                    <p class="eyebrow">Projects</p>
+                    <h2 id="projects-title">Recent work</h2>
+                    <p>A web application powered by LLMs and a website for a local business, both built and deployed end to end.</p>
+                </header>
+                <div class="grid grid--2" data-stagger>
+                    <article class="card card--interactive project-card reveal">
+                        <!-- Cover: replace with <img src="images/projects_preview/..." alt=""> when you have a screenshot -->
+                        <div class="project-card__visual project-visual project-visual--treenkin" aria-hidden="true">
+                            <span class="project-visual__name">Treenkin</span>
+                            <span class="project-visual__domain">treenkin.com</span>
+                        </div>
+                        <p class="project-card__meta"><time datetime="2026-04">04/2026</time> – Present</p>
+                        <h3 class="project-card__title">
+                            <a href="https://treenkin.com/" target="_blank" rel="noopener noreferrer">Treenkin <span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                        </h3>
+                        <p class="project-card__subtitle">AI-powered study web application</p>
+                        <p class="text-muted">REST API backend with FastAPI and PostgreSQL, plus an LLM-based pipeline for task analysis, planning and contextual refinement.</p>
+                        <ul class="tag-list" aria-label="Technologies"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Pydantic</li><li class="tag">SQLAlchemy</li><li class="tag">PostgreSQL</li><li class="tag">OpenAI API</li></ul>
+                    </article>
+                    <article class="card card--interactive project-card reveal">
+                        <!-- Cover: replace with <img src="images/projects_preview/..." alt=""> when you have a screenshot -->
+                        <div class="project-card__visual project-visual project-visual--core" aria-hidden="true">
+                            <span class="project-visual__name">CORE</span>
+                            <span class="project-visual__domain">corecento.it</span>
+                        </div>
+                        <p class="project-card__meta"><time datetime="2026-07">07/2026</time> – <time datetime="2026-08">08/2026</time></p>
+                        <h3 class="project-card__title">
+                            <a href="https://corecento.it/" target="_blank" rel="noopener noreferrer">CORE <span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                        </h3>
+                        <p class="project-card__subtitle">Showcase website for a bar in Cento (FE), Italy</p>
+                        <p class="text-muted">Responsive frontend-only website with Sanity as headless CMS, delivered end to end: domain, Cloudflare and deployment.</p>
+                        <ul class="tag-list" aria-label="Technologies"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">Sanity CMS</li><li class="tag">Cloudflare</li></ul>
+                    </article>
+                </div>
+                <p class="section__footer reveal"><a class="link-arrow" href="projects.html">All projects <span class="arrow" aria-hidden="true">→</span></a></p>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="card cta reveal">
+                    <h2 id="cta-title">Let's build something together</h2>
+                    <p>Looking for a backend or AI developer, or just want to say hi? I'd be happy to hear from you.</p>
+                    <a class="btn btn--primary" href="contact.html">Contact me <span class="arrow" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <nav aria-label="Social links">
-            <ul>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <ul class="social-list" aria-label="Social links">
                 <li>
                     <a href="mailto:francesco.volpe1998@gmail.com">
-                        <img src="images/socials_logo/email_icon.png" alt="Email">
+                        <img src="images/socials_logo/email_icon.png" alt="Email" width="28" height="20">
                     </a>
                 </li>
                 <li>
                     <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn">
-                    </a>
-                </li>
-                <li>
-                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/x_logo.png" alt="X (Twitter)">
+                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn (opens in a new tab)" width="21" height="20">
                     </a>
                 </li>
                 <li>
                     <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/github_logo.png" alt="GitHub">
+                        <img src="images/socials_logo/github_logo.png" alt="GitHub (opens in a new tab)" width="20" height="20">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/x_logo.png" alt="X (opens in a new tab)" width="22" height="20">
                     </a>
                 </li>
             </ul>
-        </nav>
-    </footer>
 
-    <script src="js/main.js"></script>
+            <nav aria-label="Legal">
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Privacy notice</a></li>
+                    <li><a href="accessibility.html">Accessibility statement</a></li>
+                </ul>
+            </nav>
+
+            <p class="site-footer__copy">&copy; 2026 Francesco Volpe</p>
+        </div>
+    </footer>
 </body>
 </html>

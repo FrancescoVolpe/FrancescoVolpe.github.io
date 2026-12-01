@@ -1,0 +1,39 @@
+/*
+**
+** Style for privacy.html and accessibility.html
+**
+*/
+
+.prose{
+    max-width: 72ch;
+}
+
+.prose h2{
+    margin-top: 2em;
+    font-size: 1.35rem;
+}
+
+.prose h2:first-child{
+    margin-top: 0;
+}
+
+.prose ul{
+    padding-left: 1.2em;
+}
+
+.prose li{
+    margin-bottom: 0.5em;
+}
+
+.prose li::marker{
+    color: var(--color-accent);
+}
+
+.prose a{
+    overflow-wrap: anywhere;
+}
+
+.updated{
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}

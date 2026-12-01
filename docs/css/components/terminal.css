@@ -1,23 +1,29 @@
+/*
+** Terminal-style box (contact page)
+*/
+
 .terminal{
-    width: 90%;
-    justify-self: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #0d0f2c, var(--color-bg-deep));
+    box-shadow: var(--shadow-card);
+    font-family: var(--font-mono);
 }
 
 .terminal__header{
     display: flex;
     align-items: center;
-    padding: 10px;
-    margin: 0;
-    background-color: var(--color-deep-bg);
-    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(5, 5, 20, 0.9);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .terminal__dot{
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    display: inline-block;
-    margin-right: 8px;
 }
 
 .terminal__dot--red{
@@ -32,67 +38,112 @@
     background-color: var(--color-dot-green);
 }
 
+.terminal__title{
+    margin-left: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
 .terminal__body{
-    padding: 10px;
-    background: linear-gradient(to right, var(--color-terminal-bg), var(--color-deep-bg));
+    padding: clamp(18px, 3vw, 26px);
+    font-size: 0.95rem;
+}
+
+.terminal__line{
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.terminal__prompt{
+    color: var(--color-success);
+}
+
+.terminal__cmd{
     color: var(--color-accent);
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
 }
 
-.terminal__body a{
-    width: 220px;
-    color: var(--color-text-light);
-    text-decoration: none;
+.terminal__output{
+    margin: 4px 0 18px;
+    padding-left: 1.2em;
+    overflow-wrap: anywhere;
 }
 
-.terminal__prompt,
-.terminal__result{
-    color: var(--color-text-light);
+.terminal__output a{
+    color: var(--color-text);
 }
 
-.terminal__result{
-    margin: 5px 0;
+.terminal__output a:hover{
+    color: var(--color-accent);
+}
+
+/* Blinking cursor: stops after 5 seconds (WCAG 2.2.2) */
+.terminal__cursor{
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    background: var(--color-accent);
+    vertical-align: text-bottom;
+    animation: blink 1s steps(1) 5;
+}
+
+.copy-btn{
+    min-height: 32px;
+    margin-left: 6px;
+    padding: 4px 12px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.copy-btn:hover{
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.copy-status{
+    display: block;
+    color: var(--color-success);
+    font-family: var(--font-main);
+    font-size: 0.85rem;
 }
 
 .social-links{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding-left: 60px;
+    display: grid;
+    gap: 10px;
+    margin: 8px 0 18px;
+    padding-left: 1.2em;
+    list-style: none;
 }
 
-.social-link{
-    width: 220px;
-    padding: 5px;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-primary);
-}
-
-.social-link a{
+.social-links a{
+    max-width: 280px;
+    min-height: 48px;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    color: var(--color-text-light);
+    gap: 12px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: rgba(2, 31, 69, 0.6);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-weight: 700;
     text-decoration: none;
-    font-weight: bold;
+    transition: transform var(--transition), border-color var(--transition-fast);
 }
 
-.social-link img{
-    height: 30px;
-    padding: 0 10px;
+.social-links a:hover{
+    transform: translateX(4px);
+    border-color: var(--color-accent-line);
 }
 
-.social-link p{
-    margin: 10px 0;
-    padding-inline: 0 10px;
-    text-align: left;
-}
-
-@media (max-width: 768px){
-    .social-links{
-        padding-left: 20px;
-    }
+.social-links img{
+    width: auto;
+    height: 22px;
 }

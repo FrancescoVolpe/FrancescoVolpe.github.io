@@ -3,19 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add("js");</script>
 
     <!-- Title, description and link preview -->
     <title>Contact | Francesco Volpe</title>
-    <meta name="description" content="Get in touch with Francesco Volpe by email, LinkedIn, X, GitHub or through the contact form.">
+    <meta name="description" content="Get in touch with Francesco Volpe by email, LinkedIn, GitHub, X or through the contact form.">
     <link rel="canonical" href="https://francescovolpe.com/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Francesco Volpe">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Contact | Francesco Volpe">
-    <meta property="og:description" content="Get in touch with Francesco Volpe by email, LinkedIn, X, GitHub or through the contact form.">
+    <meta property="og:description" content="Get in touch with Francesco Volpe by email, LinkedIn, GitHub, X or through the contact form.">
     <meta property="og:url" content="https://francescovolpe.com/contact.html">
     <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#090a1f">
+    <meta name="theme-color" content="#070818">
+    <meta name="color-scheme" content="dark">
 
     <!-- Favicons -->
     <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
@@ -24,125 +27,183 @@
     <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
     <link rel="manifest" href="images/favicon_logo/site.webmanifest">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <!-- Font hosted on this site: no requests to third parties (GDPR) -->
+    <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Link to the CSS file -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Styles and script -->
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <script src="js/main.js?v=5" defer></script>
 </head>
 
 <body>
-    <header id="secondary-header">
-        <!-- Navbar with cross references -->
-        <nav class="site-nav" aria-label="Main">
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-                ☰
-            </button>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-            <ul class="menu" id="menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="contact.html" aria-current="page">Contact</a></li>
-            </ul>
-
+    <header class="site-header">
+        <div class="container site-header__inner">
             <a class="brand" href="index.html">
-                <img src="images/logo.png" alt="">
+                <img src="images/logo.png" alt="" width="34" height="35">
                 <span>Francesco Volpe</span>
             </a>
-        </nav>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="visually-hidden">Menu</span>
+            </button>
+
+            <!-- Navbar with cross references -->
+            <nav class="site-nav" id="site-menu" aria-label="Main">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="menu__ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <div class="contacts section">
-            <h2 class="section-title">Let's connect!</h2>
-            <div class="terminal">
-                <div class="terminal__header">
-                    <span class="terminal__dot terminal__dot--red"></span>
-                    <span class="terminal__dot terminal__dot--yellow"></span>
-                    <span class="terminal__dot terminal__dot--green"></span>
-                </div>
-                <div class="terminal__body">
-                    <p><span class="terminal__prompt">fox43@portfolio:~ $</span> contact --full_name</p>
-                    <p class="terminal__result"> $ Francesco Volpe</p>
-                    <p><span class="terminal__prompt">fox43@portfolio:~ $</span> contact --email</p>
-                    <p class="terminal__result">
-                         $ 
-                        <a href="mailto:francesco.volpe1998@gmail.com">francesco.volpe1998@gmail.com</a>
-                    </p>
-                    <p><span class="terminal__prompt">fox43@portfolio:~ $</span> location --current</p>
-                    <p class="terminal__result"> $ Ferrara, Italy (IT)</p>
-                    <p><span class="terminal__prompt">fox43@portfolio:~ $</span> ls ./social_links</p>
-                    <div class="social-links">
-                        <div class="social-link">
-                            <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
-                                <img src="images/socials_logo/x_logo.png" alt="">
-                                <p>X (former Twitter)</p>
-                            </a>
-                        </div>
-                        <div class="social-link">
-                            <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
-                                <img src="images/socials_logo/linkedin_logo.png" alt="">
-                                <p>LinkedIn</p>
-                            </a>
-                        </div>
-                        <div class="social-link">
-                            <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
-                                <img src="images/socials_logo/github_logo.png" alt="">
-                                <p>GitHub</p>
-                            </a>
-                        </div>
-                    </div>
-                    <p><span class="terminal__prompt">fox43@portfolio:~ $</span> send-message</p>
-                    <div class="contact-form">
-                        <form action="https://formspree.io/f/xaqploan" method="POST">
-                            <label>
-                                $ your email
-                                <input type="email" name="email" autocomplete="email" required>
-                            </label>
-                            <label>
-                                $ your message:
-                                <textarea name="message" required></textarea>
-                            </label>
-                            <button type="submit">send-message()</button>
-                        </form>
-                    </div>
-                    <p><span class="terminal__prompt">fox43@portfolio:~ $</span> _</p>
-                </div>
+    <main id="main" tabindex="-1">
+        <section class="page-hero" aria-labelledby="page-title">
+            <div class="container">
+                <p class="eyebrow">Contact</p>
+                <h1 id="page-title">Let's connect!</h1>
+                <p class="lead">Write me an email, find me on social media or send me a message with the form.</p>
             </div>
-        </div>
+        </section>
+
+        <section class="section" aria-label="Contact details and form">
+            <div class="container contact-layout">
+                <!-- Contact details, terminal style -->
+                <section class="terminal reveal" aria-labelledby="details-title">
+                    <div class="terminal__header" aria-hidden="true">
+                        <span class="terminal__dot terminal__dot--red"></span>
+                        <span class="terminal__dot terminal__dot--yellow"></span>
+                        <span class="terminal__dot terminal__dot--green"></span>
+                        <span class="terminal__title">fox43@portfolio: ~</span>
+                    </div>
+                    <div class="terminal__body">
+                        <h2 id="details-title" class="visually-hidden">Contact details</h2>
+
+                        <p class="terminal__line"><span class="terminal__prompt" aria-hidden="true">fox43@portfolio:~$</span> <span class="terminal__cmd">whoami</span></p>
+                        <p class="terminal__output">Francesco Volpe, Backend &amp; AI Developer</p>
+
+                        <p class="terminal__line"><span class="terminal__prompt" aria-hidden="true">fox43@portfolio:~$</span> <span class="terminal__cmd">contact --email</span></p>
+                        <p class="terminal__output">
+                            <a href="mailto:francesco.volpe1998@gmail.com">francesco.volpe1998@gmail.com</a>
+                            <button type="button" class="copy-btn" data-copy="francesco.volpe1998@gmail.com" hidden>Copy</button>
+                            <span class="copy-status" role="status" aria-live="polite"></span>
+                        </p>
+
+                        <p class="terminal__line"><span class="terminal__prompt" aria-hidden="true">fox43@portfolio:~$</span> <span class="terminal__cmd">location --current</span></p>
+                        <p class="terminal__output">Ferrara, Italy</p>
+
+                        <p class="terminal__line"><span class="terminal__prompt" aria-hidden="true">fox43@portfolio:~$</span> <span class="terminal__cmd">ls ./social_links</span></p>
+                        <ul class="social-links">
+                            <li>
+                                <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
+                                    <img src="images/socials_logo/linkedin_logo.png" alt="" width="23" height="22">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
+                                    <img src="images/socials_logo/github_logo.png" alt="" width="22" height="22">GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                                    <img src="images/socials_logo/x_logo.png" alt="" width="24" height="22">X (former Twitter)<span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <p class="terminal__line" aria-hidden="true"><span class="terminal__prompt">fox43@portfolio:~$</span> <span class="terminal__cursor"></span></p>
+                    </div>
+                </section>
+
+                <!-- Contact form (sent through Formspree) -->
+                <section class="card contact-form-card reveal" aria-labelledby="form-title">
+                    <h2 id="form-title">Send me a message</h2>
+                    <p class="text-muted">All fields are required.</p>
+                    <form id="contact-form" class="form" action="https://formspree.io/f/xaqploan" method="POST">
+                        <input type="hidden" name="_subject" value="New message from francescovolpe.com">
+
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">Leave this field empty</label>
+                            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Your email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" required
+                                   aria-describedby="email-error"
+                                   data-error-missing="Please enter your email address."
+                                   data-error-type="Please enter a valid email address, for example name@example.com.">
+                            <p class="field__error" id="email-error"></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="message">Your message</label>
+                            <textarea id="message" name="message" rows="6" required
+                                      aria-describedby="message-error"
+                                      data-error-missing="Please write a message."></textarea>
+                            <p class="field__error" id="message-error"></p>
+                        </div>
+
+                        <div class="field">
+                            <div class="checkbox">
+                                <input type="checkbox" id="privacy" name="privacy_notice_read" value="yes" required
+                                       aria-describedby="privacy-error"
+                                       data-error-missing="Please confirm that you have read the privacy notice.">
+                                <label for="privacy">I have read the <a href="privacy.html">privacy notice</a> about how my email and message are used to reply to me.</label>
+                            </div>
+                            <p class="field__error" id="privacy-error"></p>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary">Send message <span class="arrow" aria-hidden="true">→</span></button>
+                        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <nav aria-label="Social links">
-            <ul>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <ul class="social-list" aria-label="Social links">
                 <li>
                     <a href="mailto:francesco.volpe1998@gmail.com">
-                        <img src="images/socials_logo/email_icon.png" alt="Email">
+                        <img src="images/socials_logo/email_icon.png" alt="Email" width="28" height="20">
                     </a>
                 </li>
                 <li>
                     <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn">
-                    </a>
-                </li>
-                <li>
-                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/x_logo.png" alt="X (Twitter)">
+                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn (opens in a new tab)" width="21" height="20">
                     </a>
                 </li>
                 <li>
                     <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/github_logo.png" alt="GitHub">
+                        <img src="images/socials_logo/github_logo.png" alt="GitHub (opens in a new tab)" width="20" height="20">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/x_logo.png" alt="X (opens in a new tab)" width="22" height="20">
                     </a>
                 </li>
             </ul>
-        </nav>
-    </footer>
 
-    <script src="js/main.js"></script>
+            <nav aria-label="Legal">
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Privacy notice</a></li>
+                    <li><a href="accessibility.html">Accessibility statement</a></li>
+                </ul>
+            </nav>
+
+            <p class="site-footer__copy">&copy; 2026 Francesco Volpe</p>
+        </div>
+    </footer>
 </body>
 </html>

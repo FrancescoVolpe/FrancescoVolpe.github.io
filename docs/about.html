@@ -3,19 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add("js");</script>
 
     <!-- Title, description and link preview -->
     <title>About | Francesco Volpe</title>
-    <meta name="description" content="Work experience, education and languages of Francesco Volpe, entry-level back-end developer from Ferrara, Italy.">
+    <meta name="description" content="Professional experience, education, certificates and languages of Francesco Volpe, Backend &amp; AI Developer from Ferrara, Italy.">
     <link rel="canonical" href="https://francescovolpe.com/about.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Francesco Volpe">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="About | Francesco Volpe">
-    <meta property="og:description" content="Work experience, education and languages of Francesco Volpe, entry-level back-end developer from Ferrara, Italy.">
+    <meta property="og:description" content="Professional experience, education, certificates and languages of Francesco Volpe, Backend &amp; AI Developer from Ferrara, Italy.">
     <meta property="og:url" content="https://francescovolpe.com/about.html">
     <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#090a1f">
+    <meta name="theme-color" content="#070818">
+    <meta name="color-scheme" content="dark">
 
     <!-- Favicons -->
     <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
@@ -24,158 +27,211 @@
     <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
     <link rel="manifest" href="images/favicon_logo/site.webmanifest">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+    <!-- Font hosted on this site: no requests to third parties (GDPR) -->
+    <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Link to the CSS file -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Styles and script -->
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <script src="js/main.js?v=5" defer></script>
 </head>
 
 <body>
-    <header id="secondary-header">
-        <!-- Navbar with cross references -->
-        <nav class="site-nav" aria-label="Main">
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-                ☰
-            </button>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-            <ul class="menu" id="menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html" aria-current="page">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-
+    <header class="site-header">
+        <div class="container site-header__inner">
             <a class="brand" href="index.html">
-                <img src="images/logo.png" alt="">
+                <img src="images/logo.png" alt="" width="34" height="35">
                 <span>Francesco Volpe</span>
             </a>
-        </nav>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="visually-hidden">Menu</span>
+            </button>
+
+            <!-- Navbar with cross references -->
+            <nav class="site-nav" id="site-menu" aria-label="Main">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="menu__ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <div class="info-welcome section">
-            <h2 class="section-title">More about me</h2>
-            <p>I'm just a curious person, always eager to learn something new. Here you can find more details about my work experience, my education and the languages I speak.</p>
-        </div>
+    <main id="main" tabindex="-1">
+        <section class="page-hero" aria-labelledby="page-title">
+            <div class="container">
+                <p class="eyebrow">About me</p>
+                <h1 id="page-title">Experience &amp; education</h1>
+                <p class="lead">I'm a curious person, always eager to learn something new. Here you can find my work experience, my education and the languages I speak.</p>
+            </div>
+        </section>
 
-        <!-- Work Experiences Section -->
-        <div class="work section">
-            <h2 class="section-title">Work Experiences</h2>
-            <div class="job content-card content-card--grid hover-lift">
-                <div class="company content-card__meta" id="pizza-rider">
-                    <h3>Pizza Rider & Services, Europizza2, Ferrara (IT)</h3>
-                    <h4>2018/01 - 2018/04</h4>
-                </div>
-                <p class="content-card__body">Cleaning and organizing, delivery within the fastest routes, client service.</p>
+        <!-- Professional experience -->
+        <section class="section" aria-labelledby="experience-title">
+            <div class="container">
+                <header class="section__header reveal">
+                    <h2 id="experience-title">Professional experience</h2>
+                </header>
+                <ol class="timeline">
+                    <li class="timeline__item reveal">
+                        <article class="card">
+                            <h3 class="timeline__title">Programming Internship</h3>
+                            <p class="timeline__org">Plastic Jumper</p>
+                            <p class="timeline__date"><time datetime="2026-10">10/2026</time> – <time datetime="2026-11">11/2026</time> · Ferrara, Italy</p>
+                            <p>Built an <strong>internal knowledge system</strong> that lets staff query company communications and records in natural language, fully on-premise:</p>
+                            <ul class="bullets">
+                                <li>Developed <strong>Python</strong> data connectors for Discord, WhatsApp Business, Gmail and the company CRM.</li>
+                                <li>Implemented a deterministic indexing and normalization layer that converts raw data into structured Markdown/YAML.</li>
+                                <li>Designed an LLM pipeline for summarization and retrieval using a local model on <strong>llama.cpp</strong>, keeping data in-house.</li>
+                                <li>Containerized all services with rootless <strong>Podman</strong> for a security-first deployment.</li>
+                            </ul>
+                            <ul class="tag-list" aria-label="Technologies"><li class="tag">Python</li><li class="tag">Local LLMs</li><li class="tag">llama.cpp</li><li class="tag">Podman</li></ul>
+                        </article>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <article class="card">
+                            <h3 class="timeline__title">Private Math Tutor</h3>
+                            <p class="timeline__org">Self-employed</p>
+                            <p class="timeline__date"><time datetime="2018-01">01/2018</time> – <time datetime="2019-06">06/2019</time> · Ferrara, Italy</p>
+                            <p>Private tutoring sessions in Math for students from elementary school up to University. I helped them improve their understanding of mathematical concepts with the method that fit each one best.</p>
+                        </article>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <article class="card">
+                            <h3 class="timeline__title">Pizza Rider &amp; Services</h3>
+                            <p class="timeline__org">Europizza2</p>
+                            <p class="timeline__date"><time datetime="2018-01">01/2018</time> – <time datetime="2018-04">04/2018</time> · Ferrara, Italy</p>
+                            <p>Cleaning and organizing, delivery within the fastest routes, client service.</p>
+                        </article>
+                    </li>
+                </ol>
             </div>
-            <div class="job content-card content-card--grid hover-lift">
-                <div class="company content-card__meta" id="teacher">
-                    <h3>Private Teacher - Math, Private, Ferrara (IT)</h3>
-                    <h4>2018/01 - 2019/06</h4>
-                </div>
-                <p class="content-card__body">Provided private tutoring sessions in Math to students from elementary school up to University. Helped students to improve their understanding of mathematical concepts with the best and most fit methods for each one.</p>
-            </div>
-        </div>
+        </section>
 
-        <!-- Education Section -->
-        <div class="edu section">
-            <h2 class="section-title">Education</h2>
-            <div class="title content-card content-card--grid hover-lift" id="high-school">
-                <div class="school content-card__meta">
-                    <h3>High School Diploma, Scientific Lyceum "Antonio Roiti", Ferrara (IT)</h3>
-                    <h4>2012 - 2017</h4>
-                </div>
-                <p class="content-card__body">Attended High School in "Applied Sciences" field of studies, with a focus on scientific subjects and Philosophy. Passionate about the latter, Math and Physics. Completed the whole program and passed the final exam with a grade of 70/100.</p>
+        <!-- Education and training -->
+        <section class="section" aria-labelledby="education-title">
+            <div class="container">
+                <header class="section__header reveal">
+                    <h2 id="education-title">Education &amp; training</h2>
+                </header>
+                <ol class="timeline">
+                    <li class="timeline__item reveal">
+                        <article class="card">
+                            <h3 class="timeline__title">Backend &amp; AI Developer</h3>
+                            <p class="timeline__org">IFTS course · Futura</p>
+                            <p class="timeline__date"><time datetime="2026-04">04/2026</time> – <time datetime="2027-02">02/2027</time> · San Giovanni in Persiceto (BO), Italy</p>
+                            <p><strong>800-hour</strong> IFTS specialization program focused on backend development and enterprise AI solutions. Training covers Python development, relational and NoSQL databases, REST APIs, Docker, workflow automation with n8n, and AI integration, combining software development fundamentals with hands-on project work.</p>
+                            <ul class="tag-list" aria-label="Course topics"><li class="tag">Python</li><li class="tag">SQL &amp; NoSQL</li><li class="tag">REST APIs</li><li class="tag">Docker</li><li class="tag">n8n</li><li class="tag">AI integration</li></ul>
+                        </article>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <article class="card">
+                            <h3 class="timeline__title">Physics – BSc studies</h3>
+                            <p class="timeline__org">University of Ferrara</p>
+                            <p class="timeline__date"><time datetime="2017-09">09/2017</time> – Present · Ferrara, Italy</p>
+                            <p>Completed <strong>108 ECTS credits</strong> toward a BSc in Physics, developing a strong foundation in mathematics, analytical problem-solving, statistics, and scientific programming.</p>
+                            <details class="details">
+                                <summary>Main subjects</summary>
+                                <ul class="bullets">
+                                    <li>Mathematical Analysis I &amp; II</li>
+                                    <li>Linear Algebra &amp; Geometry</li>
+                                    <li>Classical and Relativistic Mechanics</li>
+                                    <li>Statistics and Probability, Data Analysis</li>
+                                    <li>Laboratories and group projects (C, R, LaTeX)</li>
+                                </ul>
+                            </details>
+                        </article>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <article class="card">
+                            <h3 class="timeline__title">High School Diploma – Applied Sciences</h3>
+                            <p class="timeline__org">Liceo Scientifico "Antonio Roiti"</p>
+                            <p class="timeline__date"><time datetime="2012">2012</time> – <time datetime="2017">2017</time> · Ferrara, Italy</p>
+                            <p>Scientific high school with a focus on scientific subjects and Philosophy. Passionate about the latter, Math and Physics. Final grade: 70/100.</p>
+                        </article>
+                    </li>
+                </ol>
             </div>
+        </section>
 
-            <div class="title content-card content-card--grid hover-lift" id="university">
-                <div class="school content-card__meta">
-                    <h3>University Attendance, Physics - University of Ferrara "UniFe" (IT)</h3>
-                    <h4>2017 - 2026</h4>
-                </div>
-                <p class="content-card__body">Attended the University to study Physics. Focused on Theoretical Physics and Mathematics. Earned two thirds of the credits (CFU) of the three-year degree. Stopped attending after the second semester of the third year, during the Covid-19 pandemic. Throughout my experience I learned a lot about Mathematical Analysis I & II, Linear Algebra & Geometry, Classical and Relativistic Mechanics, Statistics and Probability, Teamwork through group projects & Laboratories, Data Analysis.</p>
-            </div>
-        </div>
-
-        <!-- Languages Section -->
-        <div class="languages section">
-            <h2 class="section-title">Languages</h2>
-            <div class="tongue content-card content-card--grid hover-lift">
-                <div class="content-card__meta">
-                    <h3>Italian</h3>
-                    <h4>Mother tongue</h4>
-                </div>
-                <div class="level-bars" role="img" aria-label="Level: 13 out of 13">
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                </div>
-            </div>
-            <div class="tongue content-card content-card--grid hover-lift">
-                <div class="content-card__meta">
-                    <h3>English</h3>
-                    <h4>Advanced: C1</h4>
-                </div>
-                <div class="level-bars" role="img" aria-label="Level: 11 out of 13">
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar level-bar--filled"></div>
-                    <div class="level-bar"></div>
-                    <div class="level-bar"></div>
+        <!-- Certificates and languages -->
+        <section class="section" aria-labelledby="more-title">
+            <div class="container">
+                <header class="section__header reveal">
+                    <h2 id="more-title">Certificates &amp; languages</h2>
+                </header>
+                <div class="grid grid--2" data-stagger>
+                    <div class="card reveal">
+                        <h3>Certificates</h3>
+                        <ul class="cert-list">
+                            <li>
+                                <strong>Workplace Health and Safety Training</strong>
+                                <span>General Training (4h) · Low-Risk Specific Training (4h)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card reveal">
+                        <h3>Languages</h3>
+                        <dl class="lang-list">
+                            <div class="lang-item">
+                                <dt>Italian</dt>
+                                <dd>Native</dd>
+                                <dd class="meter" aria-hidden="true"><span style="--level: 100%;"></span></dd>
+                            </div>
+                            <div class="lang-item">
+                                <dt>English</dt>
+                                <dd>Fluent · C1</dd>
+                                <dd class="meter" aria-hidden="true"><span style="--level: 83%;"></span></dd>
+                            </div>
+                        </dl>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
-    <footer>
-        <nav aria-label="Social links">
-            <ul>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <ul class="social-list" aria-label="Social links">
                 <li>
                     <a href="mailto:francesco.volpe1998@gmail.com">
-                        <img src="images/socials_logo/email_icon.png" alt="Email">
+                        <img src="images/socials_logo/email_icon.png" alt="Email" width="28" height="20">
                     </a>
                 </li>
                 <li>
                     <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn">
-                    </a>
-                </li>
-                <li>
-                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/x_logo.png" alt="X (Twitter)">
+                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn (opens in a new tab)" width="21" height="20">
                     </a>
                 </li>
                 <li>
                     <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
-                        <img src="images/socials_logo/github_logo.png" alt="GitHub">
+                        <img src="images/socials_logo/github_logo.png" alt="GitHub (opens in a new tab)" width="20" height="20">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/x_logo.png" alt="X (opens in a new tab)" width="22" height="20">
                     </a>
                 </li>
             </ul>
-        </nav>
-    </footer>
 
-    <script src="js/main.js"></script>
+            <nav aria-label="Legal">
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Privacy notice</a></li>
+                    <li><a href="accessibility.html">Accessibility statement</a></li>
+                </ul>
+            </nav>
+
+            <p class="site-footer__copy">&copy; 2026 Francesco Volpe</p>
+        </div>
+    </footer>
 </body>
 </html>

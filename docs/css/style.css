@@ -1,39 +1,41 @@
 /*
-** Global Page Style
+** Global Page Style - main stylesheet index.
 **
-** Palette:
-** Terminal color(srgb 0.043137254901960784 0.054901960784313725 0.0784313725490196)
-** Blue #021f45
-** Dark Blue #090a1f
-** Another Blue #1A2CA3
-** Ice #f0f2f4
-** Orange #d16d16
+** Palette (tokens in base/variables.css):
+** Deep blue  #070818 / #050514
+** Navy       #021f45
+** Surfaces   #0d1433 / #121c45
+** Orange     #f0892b (text and buttons on dark) / #d16d16 (brand)
+** Ice        #f0f2f4
+**
+** Cache busting: GitHub Pages keeps files in the browser cache for ~10 minutes.
+** After changing CSS or JS, bump "?v=5" here, in the <head> of every page
+** (style.css and main.js), so visitors get the new files immediately.
 */
 
-/*
-** Main stylesheet index.
-*/
+/* Base: font, tokens, reset, typography */
+@import url("base/fonts.css?v=5");
+@import url("base/variables.css?v=5");
+@import url("base/global.css?v=5");
+@import url("base/typography.css?v=5");
 
-/* Import of the global styles for the whole Portfolio */
-@import url("base/variables.css");
-@import url("base/global.css");
-@import url("base/typography.css");
+/* Header and footer */
+@import url("layout/header.css?v=5");
+@import url("layout/footer.css?v=5");
 
-/* Import of the styles for the header and footer */
-@import url("layout/header.css");
-@import url("layout/footer.css");
+/* Reusable components */
+@import url("components/buttons.css?v=5");
+@import url("components/sections.css?v=5");
+@import url("components/cards.css?v=5");
+@import url("components/tags.css?v=5");
+@import url("components/timeline.css?v=5");
+@import url("components/terminal.css?v=5");
+@import url("components/forms.css?v=5");
+@import url("components/animations.css?v=5");
 
-/* Import of the styles for the small components */
-@import url("components/sections.css");
-@import url("components/cards.css");
-@import url("components/flip-cards.css");
-@import url("components/progress-bars.css");
-@import url("components/terminal.css");
-@import url("components/forms.css");
-@import url("components/animations.css");
-
-/* Import of the styles for the single pages */
-@import url("pages/home.css");
-@import url("pages/about.css");
-@import url("pages/projects.css");
-@import url("pages/contact.css");
+/* Single pages */
+@import url("pages/home.css?v=5");
+@import url("pages/about.css?v=5");
+@import url("pages/projects.css?v=5");
+@import url("pages/contact.css?v=5");
+@import url("pages/legal.css?v=5");

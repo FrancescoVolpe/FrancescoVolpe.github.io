@@ -1,8 +1,72 @@
-.hover-lift{
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+/*
+** Animations. All of them are short and play once; with
+** "reduce motion" enabled they are switched off (see base/global.css).
+*/
+
+@keyframes fade-up{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity: 1;
+        transform: none;
+    }
 }
 
-.hover-lift:hover{
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-hover-light);
+@keyframes logo-in{
+    from{
+        opacity: 0;
+        transform: scale(0.85) rotate(-6deg);
+    }
+    to{
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes blink{
+    50%{
+        opacity: 0;
+    }
+}
+
+/* Lift on hover */
+.hover-lift{
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+@media (hover: hover){
+    .hover-lift:hover{
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-card);
+    }
+}
+
+/* Reveal on scroll: elements fade in when they enter the screen (main.js).
+** Without JavaScript the "js" class is missing and everything is visible. */
+.js .reveal{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    transition-delay: var(--delay, 0s);
+}
+
+.js .reveal.is-visible{
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .js .reveal{
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media print{
+    .js .reveal{
+        opacity: 1;
+        transform: none;
+    }
 }

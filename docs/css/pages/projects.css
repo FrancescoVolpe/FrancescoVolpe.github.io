@@ -4,32 +4,20 @@
 **
 */
 
-.projects-info > p,
-.language > p{
-    color: var(--color-text-muted-2);
+/* Branded covers for the featured projects (no screenshots yet) */
+.project-visual--treenkin{
+    --visual-from: #1f4d2b;
+    --visual-to: #4a8a40;
 }
 
-.projects-list{
-    width: 90%;
-    justify-self: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
+.project-visual--core{
+    --visual-from: #4a2414;
+    --visual-to: #9a6a45;
 }
 
-#stay-tuned{
-    justify-self: center;
-    margin: 20px 0;
-    padding: 10px;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-primary);
-    color: var(--color-accent);
-    font-size: 1.5em;
-}
-
-@media (max-width: 768px){
-    .projects-list{
-        gap: 0;
-    }
+.project-visual--core .project-visual__name{
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 0.04em;
 }

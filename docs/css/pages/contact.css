@@ -1,13 +1,21 @@
-
 /*
 **
 ** Style for the contact.html page
 **
 */
 
-@media (max-width: 768px){
-    .contacts h2{
-        font-size: 1.5em;
-        text-align: center;
+.contact-layout{
+    display: grid;
+    align-items: start;
+    gap: clamp(20px, 3vw, 28px);
+}
+
+@media (min-width: 961px){
+    .contact-layout{
+        grid-template-columns: 1fr 1fr;
     }
+}
+
+.contact-form-card h2{
+    font-size: 1.4rem;
 }
