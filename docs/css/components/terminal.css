@@ -85,6 +85,12 @@
     padding: 0 10px;
 }
 
+.social-link p{
+    margin: 10px 0;
+    padding-inline: 0 10px;
+    text-align: left;
+}
+
 @media (max-width: 768px){
     .social-links{
         padding-left: 20px;

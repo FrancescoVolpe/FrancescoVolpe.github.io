@@ -4,62 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Favicon and title of the page -->
-    <title>Francesco Volpe Portfolio</title>
-    <link rel="icon" type="image/x-icon" href="images/favicon_logo/favicon.ico">
-    <link rel="icon" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
-    <link rel="icon" href="images/favicon_logo/favicon-48x48.png" sizes="48x48">
-    <link rel="icon" href="images/favicon_logo/favicon-192x192.png" sizes="192x192">
-    <link rel="icon" href="images/favicon_logo/favicon-512x512.png" sizes="512x512">
-    <link rel="apple-touch-icon-precomposed" href="images/favicon_logo/apple-touch-icon.png">
+    <!-- Title, description and link preview -->
+    <title>Francesco Volpe | Back-end Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Francesco Volpe, entry-level back-end developer from Ferrara, Italy: about me, skills, projects and contacts.">
+    <link rel="canonical" href="https://francescovolpe.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Francesco Volpe">
+    <meta property="og:title" content="Francesco Volpe | Back-end Developer Portfolio">
+    <meta property="og:description" content="Portfolio of Francesco Volpe, entry-level back-end developer from Ferrara, Italy: about me, skills, projects and contacts.">
+    <meta property="og:url" content="https://francescovolpe.com/">
+    <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#090a1f">
+
+    <!-- Favicons -->
+    <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-16x16.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
+    <link rel="manifest" href="images/favicon_logo/site.webmanifest">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
 
     <!-- Link to the CSS file -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
+        <!-- Navbar with cross references -->
+        <nav class="site-nav" aria-label="Main">
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+                ☰
+            </button>
+
+            <ul class="menu" id="menu">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
         <div class="header-main">
-            <img src="images/logo.png" alt="logo">
+            <img src="images/logo.png" alt="Francesco Volpe logo">
             <div class="header-title">
                 <h1>Francesco Volpe</h1>
                 <h3>Entry Back-end Developer | Python, Flutter</h3>
             </div>
         </div>
-        <!-- Navbar with cross references -->
-        <nav>
-            <button class="menu-toggle" id="menu-toggle">
-                ☰
-            </button>
-
-            <ul class="menu" id="menu">
-                <li><a href="index.html" alt="home">Home</a></li>
-                <li><a href="about.html" alt="more about me">About</a></li>
-                <li><a href="projects.html" alt="more about me">Projects</a></li>
-                <li><a href="https://github.com/FrancescoVolpe" target="_blank">GitHub</a></li>
-                <li><a href="contact.html" alt="contact information">Contact</a></li>
-            </ul>
-        </nav>
     </header>
 
     <main>
         <div class="info section-grid" id="about-me">
-            <img class="hover-lift" src="images/profile_picture.png" alt="profile picture">
+            <img class="hover-lift" src="images/profile_picture.png" alt="Photo of Francesco Volpe">
             <div class="info-text">
                 <h2>About me</h2>
-                <p>Hi! I'm a young Italian guy, class '98. I love whatever has some complexity in itself, like coding, Math, Physics, Videomaking and so on. How did I get into them? Well, I studied at an "Applied Science" High School in Ferrara, Italy. Then I started attending Physics at the University of Ferrara back in 2017, it's been a while. Meanwhile, I made some videos here and there on Youtube and Instagram. Now I'm back on track! Curious as usual but focused on learning to become a better Back-End Developer. I hope you like my Portfolio, feel free to contact me if you want to know more about me or just want to say hi!</p>
+                <p>Hi! I'm a young Italian guy, class '98. I love whatever has some complexity in itself, like coding, Math, Physics, video making and so on. How did I get into them? Well, I studied at an "Applied Science" High School in Ferrara, Italy. Then I started attending Physics at the University of Ferrara back in 2017, it's been a while. Meanwhile, I made some videos here and there on YouTube and Instagram. Now I'm back on track! Curious as usual but focused on learning to become a better Back-End Developer. I hope you like my Portfolio, feel free to contact me if you want to know more about me or just want to say hi!</p>
             </div>
         </div>
 
         <div class="skills section-grid">
             <div class="skills-intro">
                 <h2>Skills</h2>
-                <p>These are the skills I developed coding. Within the High School program, I learned about the C language as well as the Office package, especially Excel and Powerpoint. Throughout my University years I got to experiment with the R Statistic software. In the first laboratories I also cemented my skills in C. Later on, I got introduced to Python and OOP concepts. Studying Physics, I ultimately needed to learn the LaTeX markup language to write documents. Obiously I'm still learning, but I'm always passionate about it!</p>
+                <p>These are the skills I developed coding. Within the High School program, I learned about the C language as well as the Office package, especially Excel and PowerPoint. Throughout my University years I got to experiment with the R statistical software. In the first laboratories I also cemented my skills in C. Later on, I got introduced to Python and OOP concepts. Studying Physics, I ultimately needed to learn the LaTeX markup language to write documents. Obviously I'm still learning, but I'm always passionate about it!</p>
+                <p class="flip-hint">Hover or tap a card to see my level.</p>
             </div>
             <div class="skill-cards flip-card-list">
-                <div class="flip-card">
+                <div class="flip-card" tabindex="0">
                     <div class="flip-card__inner">
                         <div class="flip-card__front">
-                            <img src="images/languages_icons/c_icon.png">
+                            <img src="images/languages_icons/c_icon.png" alt="">
                             <p>C Language</p>
                         </div>
                         <div class="flip-card__back">
@@ -70,10 +88,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="flip-card">
+                <div class="flip-card" tabindex="0">
                     <div class="flip-card__inner">
                         <div class="flip-card__front">
-                            <img src="images/languages_icons/python_icon.png">
+                            <img src="images/languages_icons/python_icon.png" alt="">
                             <p>Python Language</p>
                         </div>
                         <div class="flip-card__back">
@@ -84,10 +102,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="flip-card">
+                <div class="flip-card" tabindex="0">
                     <div class="flip-card__inner">
                         <div class="flip-card__front">
-                            <img src="images/languages_icons/latex_icon.png">
+                            <img src="images/languages_icons/latex_icon.png" alt="">
                             <p>LaTeX Markup Language</p>
                         </div>
                         <div class="flip-card__back">
@@ -98,10 +116,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="flip-card">
+                <div class="flip-card" tabindex="0">
                     <div class="flip-card__inner">
                         <div class="flip-card__front">
-                            <img src="images/languages_icons/r_icon.png">
+                            <img src="images/languages_icons/r_icon.png" alt="">
                             <p>R Software</p>
                         </div>
                         <div class="flip-card__back">
@@ -117,26 +135,26 @@
     </main>
 
     <footer>
-        <nav>
+        <nav aria-label="Social links">
             <ul>
                 <li>
-                    <a href="mailto:francesco.volpe@example.com">
-                        <img src="images/socials_logo/email_icon.png" alt="preview">
+                    <a href="mailto:francesco.volpe1998@gmail.com">
+                        <img src="images/socials_logo/email_icon.png" alt="Email">
                     </a>
                 </li>
                 <li>
-                    <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank">
-                        <img src="images/socials_logo/linkedin_logo.png" alt="preview">
+                    <a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/linkedin_logo.png" alt="LinkedIn">
                     </a>
                 </li>
                 <li>
-                    <a href="https://x.com/TheFox_43" target="_blank">
-                        <img src="images/socials_logo/x_logo.png" alt="preview">
+                    <a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/x_logo.png" alt="X (Twitter)">
                     </a>
                 </li>
                 <li>
-                    <a href="https://github.com/FrancescoVolpe" target="_blank">
-                        <img src="images/socials_logo/github_logo.png" alt="preview">
+                    <a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">
+                        <img src="images/socials_logo/github_logo.png" alt="GitHub">
                     </a>
                 </li>
             </ul>

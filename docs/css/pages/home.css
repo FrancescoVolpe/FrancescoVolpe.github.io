@@ -30,6 +30,7 @@
 .info-text p,
 .skills-intro p{
     text-align: justify;
+    hyphens: auto;
     color: var(--color-text-light);
 }
 
@@ -37,6 +38,14 @@
     color: var(--color-accent);
     text-decoration: none;
     font-weight: bold;
+}
+
+.skills-intro .flip-hint{
+    margin-top: 0;
+    font-size: 0.9em;
+    font-style: italic;
+    text-align: right;
+    color: var(--color-text-muted);
 }
 
 .skills-intro{
@@ -71,6 +80,11 @@
     .info-text p,
     .skills-intro p{
         padding-inline: 5%;
+        text-align: left;
+    }
+
+    .skills-intro .flip-hint{
+        text-align: center;
     }
 
     .skills-intro{

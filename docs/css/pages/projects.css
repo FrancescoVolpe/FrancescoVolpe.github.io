@@ -4,8 +4,8 @@
 **
 */
 
-.projects-info p,
-.language p{
+.projects-info > p,
+.language > p{
     color: var(--color-text-muted-2);
 }
 
