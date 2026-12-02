@@ -31,6 +31,17 @@
     color: var(--color-text);
 }
 
+/* Block cursor closing the role line, like the contact terminal */
+.hero__cursor{
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 0.25em;
+    background: var(--color-cursor);
+    vertical-align: text-bottom;
+    animation: blink 1s steps(1) 5;   /* keyframes in motion.css */
+}
+
 .hero__links{
     grid-column: 1 / -1;
     display: flex;

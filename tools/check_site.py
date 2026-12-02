@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CSS_DIR = DOCS / "css"
 
-EXPECTED_VERSION = "6"
+EXPECTED_VERSION = "7"
 
 TOKENS = {
     "--color-bg": "#1d1f28",
@@ -63,6 +63,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.h1 = 0
         self.classes = set()
+        self.hidden_classes = set()   # classes on elements with aria-hidden="true"
         self.has_stagger = False
         self.metas = []         # attrs dicts
         self.links = []         # <link> attrs dicts
@@ -84,6 +85,8 @@ class Page(HTMLParser):
             self.ids.add(a["id"])
         for cls in (a.get("class") or "").split():
             self.classes.add(cls)
+            if a.get("aria-hidden") == "true":
+                self.hidden_classes.add(cls)
         if "data-stagger" in a:
             self.has_stagger = True
         if tag == "h1":
@@ -208,6 +211,18 @@ def check_indexing(pages, fail):
         fail("indexing", "404.html", "missing")
 
 
+def no_preference_spans(text):
+    """(start, end) offsets of every @media (prefers-reduced-motion: no-preference) block."""
+    spans = []
+    for m in re.finditer(r"@media[^{]*prefers-reduced-motion:\s*no-preference[^{]*\{", text):
+        depth, i = 1, m.end()
+        while depth and i < len(text):
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        spans.append((m.end(), i))
+    return spans
+
+
 def parse(path):
     page = Page()
     page.feed(path.read_text(encoding="utf-8"))
@@ -310,14 +325,35 @@ def check(redesign, only):
         for css in sorted(CSS_DIR.rglob("*.css")):
             rel = css.relative_to(DOCS)
             text = re.sub(r"/\*.*?\*/", "", css.read_text(encoding="utf-8"), flags=re.S)
-            is_terminal = rel.as_posix() == "css/components/terminal.css"
             for word in ("box-shadow", "gradient("):
                 if word in text:
                     fail("banned-css", rel, f"uses {word}")
-            if not is_terminal:
-                for word in ("border-radius", "@keyframes"):
-                    if word in text:
-                        fail("banned-css", rel, f"uses {word} (allowed only in components/terminal.css)")
+            for word, home in (("border-radius", "terminal.css"), ("@keyframes", "motion.css")):
+                if word in text and rel.as_posix() != f"css/components/{home}":
+                    fail("banned-css", rel, f"uses {word} (allowed only in components/{home})")
+
+    # ---------- motion ----------
+    # Entrance animations wait for a delay that "reduce motion" does not cancel,
+    # so every animation except the blinking cursor runs only on no-preference.
+    if not only:
+        motion = CSS_DIR / "components" / "motion.css"
+        if not motion.is_file():
+            fail("motion", "css/components/motion.css", "missing")
+        elif "components/motion.css" not in (CSS_DIR / "style.css").read_text(encoding="utf-8"):
+            fail("motion", "css/style.css", "does not import components/motion.css")
+        for css in sorted(CSS_DIR.rglob("*.css")):
+            rel = css.relative_to(DOCS)
+            text = re.sub(r"/\*.*?\*/", "", css.read_text(encoding="utf-8"), flags=re.S)
+            spans = no_preference_spans(text)
+            for m in re.finditer(r"(?<![-\w])animation(?:-name)?\s*:\s*([^;}]+)", text):
+                value = m.group(1).strip()
+                if value == "none" or re.search(r"\bblink\b", value):
+                    continue
+                if not any(a <= m.start() < b for a, b in spans):
+                    fail("motion", rel, f"animation '{value}' runs even with reduce motion")
+    if not only or only == "index.html":
+        if "index.html" in pages and "hero__cursor" not in pages["index.html"].hidden_classes:
+            fail("motion", "index.html", 'needs a .hero__cursor with aria-hidden="true"')
 
     # ---------- banned-html ----------
     for name in targets:

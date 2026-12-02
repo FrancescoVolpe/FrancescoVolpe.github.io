@@ -24,6 +24,9 @@
     --color-error: #ff4971;         /* ANSI 9 bright red */
     --color-success: #5adecd;       /* ANSI 2 green */
 
+    /* Block cursor (hero and contact terminal): Lovelace cursor color, decorative */
+    --color-cursor: #c574dd;
+
     /* Typography */
     --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -33,6 +36,7 @@
     --gutter: clamp(16px, 6vw, 120px);
     --header-height: 64px;
 
-    /* Motion: color changes only */
+    /* Motion: color changes; small movements (motion.css) take ~0.2s */
     --transition-fast: 0.15s ease;
+    --transition-move: 0.2s ease-out;
 }

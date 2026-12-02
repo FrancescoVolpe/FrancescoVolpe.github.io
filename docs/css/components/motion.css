@@ -1,0 +1,46 @@
+/*
+** Motion (spec: specs/2026-12-02-motion-design.md).
+** One moment of identity when the home page opens, then small movements
+** that answer the visitor: no scroll reveals, no lifting, no shadows.
+** Keyframes live only here. Anything that moves or waits for a delay sits
+** inside "no-preference": with "reduce motion" the page is simply there.
+*/
+
+/* Block cursor (hero and contact terminal): 5 blinks, then it stays still
+** (WCAG 2.2.2). With "reduce motion" the global rule leaves it solid. */
+@keyframes blink{
+    50%{
+        opacity: 0;
+    }
+}
+
+/* A line of terminal output being printed, left to right */
+@keyframes print-line{
+    from{
+        clip-path: inset(0 100% 0 0);
+    }
+    to{
+        clip-path: inset(0);
+    }
+}
+
+/* ---------- Home: the spec sheet prints one line at a time ---------- */
+
+@media (prefers-reduced-motion: no-preference){
+    /* "backwards": no clip-path is left behind to cut the focus outlines */
+    .hero__spec .spec__row,
+    .hero__links{
+        animation: print-line 0.22s ease-out backwards;
+    }
+
+    .hero__spec .spec__row:nth-child(1){ animation-delay: 150ms; }
+    .hero__spec .spec__row:nth-child(2){ animation-delay: 210ms; }
+    .hero__spec .spec__row:nth-child(3){ animation-delay: 270ms; }
+    .hero__spec .spec__row:nth-child(4){ animation-delay: 330ms; }
+    .hero__spec .spec__row:nth-child(5){ animation-delay: 390ms; }
+    .hero__spec .spec__row:nth-child(6){ animation-delay: 450ms; }
+
+    .hero__links{
+        animation-delay: 480ms;
+    }
+}
