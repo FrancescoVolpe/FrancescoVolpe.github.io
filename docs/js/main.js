@@ -1,5 +1,6 @@
 /*
-** Main script: mobile menu, "copy email" button and contact form.
+** Main script: mobile menu, "copy email" button, project diagrams that
+** print when they come into view, and the contact form.
 ** The site works without JavaScript too: this file only enhances it.
 */
 (() => {
