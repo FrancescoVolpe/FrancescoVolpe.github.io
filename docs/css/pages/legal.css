@@ -1,16 +1,27 @@
 /*
-**
 ** Style for privacy.html and accessibility.html
-**
 */
 
+.legal{
+    padding-bottom: clamp(24px, 4vw, 48px);
+    border-top: 1px solid var(--color-rule);
+}
+
 .prose{
-    max-width: 72ch;
+    padding-top: clamp(32px, 5vw, 56px);
+    color: var(--color-text-2);
+}
+
+/* Comfortable line length, aligned with the rest of the container */
+.prose > *{
+    max-width: 68ch;
 }
 
 .prose h2{
     margin-top: 2em;
-    font-size: 1.35rem;
+    color: var(--color-text);
+    font-size: 1.3rem;
+    font-weight: 600;
 }
 
 .prose h2:first-child{
@@ -26,14 +37,19 @@
 }
 
 .prose li::marker{
-    color: var(--color-accent);
+    color: var(--color-text-3);
 }
 
 .prose a{
     overflow-wrap: anywhere;
 }
 
+.prose strong{
+    color: var(--color-text);
+}
+
 .updated{
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
+    color: var(--color-text-3);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
 }
