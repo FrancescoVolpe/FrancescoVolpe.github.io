@@ -42,31 +42,3 @@
         box-shadow: var(--shadow-card);
     }
 }
-
-/* Reveal on scroll: elements fade in when they enter the screen (main.js).
-** Without JavaScript the "js" class is missing and everything is visible. */
-.js .reveal{
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-    transition-delay: var(--delay, 0s);
-}
-
-.js .reveal.is-visible{
-    opacity: 1;
-    transform: none;
-}
-
-@media (prefers-reduced-motion: reduce){
-    .js .reveal{
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@media print{
-    .js .reveal{
-        opacity: 1;
-        transform: none;
-    }
-}

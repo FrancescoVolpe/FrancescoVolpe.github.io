@@ -40,3 +40,16 @@
 .page-hero .lead{
     margin-bottom: 0;
 }
+
+/* Title block at the top of the inner pages (redesign) */
+.page-head{
+    padding-block: clamp(40px, 7vw, 64px) clamp(32px, 5vw, 48px);
+}
+
+.page-head h1{
+    margin-bottom: 0.3em;
+}
+
+.page-head .lead{
+    margin-bottom: 0;
+}

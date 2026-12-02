@@ -1,5 +1,5 @@
 /*
-** Sticky header: logo + name on the left, navigation on the right.
+** Sticky header: fox + name on the left, navigation on the right, in mono.
 ** On phones the navigation becomes a drop-down panel (needs JavaScript;
 ** without it the menu simply wraps under the logo).
 */
@@ -8,15 +8,8 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: var(--color-header-bg);
-    backdrop-filter: saturate(140%) blur(12px);
-    -webkit-backdrop-filter: saturate(140%) blur(12px);
-    border-bottom: 1px solid var(--color-border);
-    transition: box-shadow var(--transition);
-}
-
-.site-header.is-scrolled{
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
 }
 
 .site-header__inner{
@@ -25,6 +18,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
 }
 
 .brand{
@@ -32,25 +27,19 @@
     align-items: center;
     gap: 10px;
     color: var(--color-text);
-    font-size: 1.05rem;
-    font-weight: 700;
     text-decoration: none;
+    text-transform: lowercase;
     white-space: nowrap;
 }
 
 .brand img{
-    width: 34px;
-    transition: transform var(--transition);
-}
-
-.brand:hover img{
-    transform: rotate(-8deg) scale(1.08);
+    width: 22px;
 }
 
 .menu{
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 4px 24px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -58,26 +47,21 @@
 
 .menu a{
     display: block;
-    padding: 8px 14px;
-    border-radius: 999px;
-    color: var(--color-text);
-    font-weight: 600;
+    padding-block: 8px;
+    color: var(--color-text-3);
     text-decoration: none;
-    transition: color var(--transition-fast), background-color var(--transition-fast);
+    text-transform: lowercase;
 }
 
 .menu a:hover{
-    background-color: rgba(240, 242, 244, 0.08);
-}
-
-.menu a[aria-current="page"]{
-    background-color: var(--color-accent-soft);
     color: var(--color-accent);
 }
 
+.menu a[aria-current="page"]{
+    color: var(--color-text);
+}
+
 .menu__ext{
-    display: inline-block;
-    margin-left: 2px;
     color: var(--color-accent);
 }
 
@@ -91,18 +75,19 @@
     justify-content: center;
     gap: 5px;
     padding: 0;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 12px;
+    border: 1px solid var(--color-rule);
     background: transparent;
     cursor: pointer;
+}
+
+.menu-toggle:hover{
+    border-color: var(--color-text-3);
 }
 
 .menu-toggle__bar{
     width: 20px;
     height: 2px;
-    border-radius: 2px;
     background: var(--color-text);
-    transition: transform var(--transition), opacity var(--transition-fast);
 }
 
 .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1){
@@ -146,32 +131,28 @@
         top: 100%;
         left: 0;
         right: 0;
-        padding: 8px var(--gutter) 20px;
-        background: rgba(7, 8, 24, 0.97);
-        border-bottom: 1px solid var(--color-border);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        padding: 0 var(--gutter);
+        background: var(--color-bg);
+        border-bottom: 1px solid var(--color-rule);
         visibility: hidden;
-        opacity: 0;
-        transform: translateY(-10px);
-        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
     }
 
     .js .site-nav.is-open{
         visibility: visible;
-        opacity: 1;
-        transform: none;
-        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
     }
 
     .js .menu{
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
+        gap: 0;
+    }
+
+    .js .menu li + li{
+        border-top: 1px solid var(--color-rule);
     }
 
     .js .menu a{
-        padding: 14px 16px;
-        border-radius: 12px;
-        font-size: 1.05rem;
+        padding-block: 14px;
+        font-size: 1rem;
     }
 }
