@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""
+Static checks for the portfolio in docs/ (no dependencies, Python 3 stdlib).
+
+    python3 tools/check_site.py                 # links, external, h1, version
+    python3 tools/check_site.py --redesign      # + redesign invariants
+    python3 tools/check_site.py --redesign --page index.html
+
+Prints one "FAIL [<check>] <path>: <message>" line per problem and exits 1,
+otherwise prints "OK (<n> pages)" and exits 0. With --page, page-level checks
+run on that file only and site-wide checks (tokens, banned-css, montserrat,
+version) are skipped.
+"""
+
+import argparse
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+CSS_DIR = DOCS / "css"
+
+EXPECTED_VERSION = "6"
+
+TOKENS = {
+    "--color-bg": "#1d1f28",
+    "--color-surface": "#282a36",
+    "--color-text": "#fdfdfd",
+    "--color-text-2": "#bebec1",
+    "--color-text-3": "#8a8ca0",
+    "--color-rule": "#363949",
+    "--color-accent": "#ff8037",
+    "--color-error": "#ff4971",
+    "--color-success": "#5adecd",
+}
+
+BANNED_CLASSES = {
+    "reveal", "card", "card--interactive", "tag", "tag-list", "eyebrow",
+    "btn--primary", "btn--ghost", "page-hero", "section", "section__header",
+    "section__footer", "meter", "social-list", "social-links", "hero__visual",
+    "project-visual",
+}
+
+NAV_HREFS = [
+    "work.html", "education.html", "about.html", "contact.html",
+    "https://github.com/FrancescoVolpe",
+]
+NAV_PAGES = {"work.html", "education.html", "about.html", "contact.html"}
+THEME_COLOR = "#1d1f28"
+AVAILABILITY = re.compile(r"open to (work|backend)|available from", re.I)
+ABSOLUTE = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
+
+
+class Page(HTMLParser):
+    """Collects what the checks need from one HTML file."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.refs = []          # (tag, attr, value)
+        self.ids = set()
+        self.h1 = 0
+        self.classes = set()
+        self.has_stagger = False
+        self.metas = []         # attrs dicts
+        self.links = []         # <link> attrs dicts
+        self.nav_hrefs = None   # hrefs inside nav#site-menu
+        self.nav_current = []   # hrefs with aria-current="page" inside the nav
+        self.main_hrefs = []    # hrefs inside <main>
+        self.text = []
+        self._nav_depth = 0
+        self._main_depth = 0
+        self._stack = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag not in ("br", "img", "meta", "link", "input", "source", "hr"):
+            self._stack.append(tag)
+        if "id" in a:
+            self.ids.add(a["id"])
+        for cls in (a.get("class") or "").split():
+            self.classes.add(cls)
+        if "data-stagger" in a:
+            self.has_stagger = True
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "meta":
+            self.metas.append(a)
+        if tag == "link":
+            self.links.append(a)
+        # <link rel="canonical|alternate"> only names a URL, it loads nothing
+        loads = not (tag == "link" and (a.get("rel") or "").lower() in ("canonical", "alternate"))
+        for attr in ("href", "src"):
+            if attr in a and tag in ("a", "link", "script", "img", "source") and loads:
+                self.refs.append((tag, attr, a[attr] or ""))
+        if tag == "nav" and a.get("id") == "site-menu":
+            self.nav_hrefs = []
+            self._nav_depth = 1
+        elif self._nav_depth and tag == "nav":
+            self._nav_depth += 1
+        if tag == "main":
+            self._main_depth += 1
+        if tag == "a" and "href" in a:
+            if self._nav_depth:
+                self.nav_hrefs.append(a["href"])
+                if a.get("aria-current") == "page":
+                    self.nav_current.append(a["href"])
+            if self._main_depth:
+                self.main_hrefs.append(a["href"])
+
+    def handle_endtag(self, tag):
+        if self._stack and self._stack[-1] == tag:
+            self._stack.pop()
+        if tag == "nav" and self._nav_depth:
+            self._nav_depth -= 1
+        if tag == "main" and self._main_depth:
+            self._main_depth -= 1
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+
+def parse(path):
+    page = Page()
+    page.feed(path.read_text(encoding="utf-8"))
+    return page
+
+
+def strip_query(url):
+    return url.split("?", 1)[0]
+
+
+def check(redesign, only):
+    fails = []
+
+    def fail(name, path, msg):
+        fails.append(f"FAIL [{name}] {path}: {msg}")
+
+    pages = {p.name: parse(p) for p in sorted(DOCS.glob("*.html"))}
+    targets = [only] if only else list(pages)
+    if only and only not in pages:
+        fail("links", only, "page does not exist")
+        return fails, 0
+
+    # ---------- links ----------
+    for name in targets:
+        for tag, attr, value in pages[name].refs:
+            if not value or ABSOLUTE.match(value):
+                continue
+            path_part, _, frag = value.partition("#")
+            path_part = strip_query(path_part)
+            target = name if not path_part else path_part
+            if path_part and not (DOCS / path_part).is_file():
+                fail("links", name, f"<{tag} {attr}=\"{value}\"> points to a missing file")
+                continue
+            if frag and target.endswith(".html"):
+                tpage = pages.get(Path(target).name)
+                if tpage is None or frag not in tpage.ids:
+                    fail("links", name, f"<{tag} {attr}=\"{value}\"> has no #{frag} in {target}")
+
+    # ---------- external ----------
+    for name in targets:
+        for tag, attr, value in pages[name].refs:
+            if tag != "a" and re.match(r"^(https?:)?//", value, re.I):
+                fail("external", name, f"<{tag} {attr}=\"{value}\"> loads a third-party resource")
+    if not only:
+        for css in sorted(CSS_DIR.rglob("*.css")):
+            text = css.read_text(encoding="utf-8")
+            for m in re.finditer(r"(?:url\(\s*[\"']?|@import\s+[\"'])((?:https?:)?//[^\"')\s]+)", text, re.I):
+                fail("external", css.relative_to(DOCS), f"loads {m.group(1)}")
+
+    # ---------- h1 ----------
+    for name in targets:
+        if pages[name].h1 != 1:
+            fail("h1", name, f"has {pages[name].h1} <h1> elements, expected 1")
+
+    # ---------- version ----------
+    if not only:
+        versions = {}
+        files = list(DOCS.glob("*.html")) + list(CSS_DIR.rglob("*.css"))
+        for f in files:
+            for v in re.findall(r"\?v=(\d+)", f.read_text(encoding="utf-8")):
+                versions.setdefault(v, []).append(str(f.relative_to(DOCS)))
+        if len(versions) > 1:
+            summary = ", ".join(f"v={v} in {len(set(fs))} files" for v, fs in sorted(versions.items()))
+            fail("version", "docs", f"mixed cache-busting versions: {summary}")
+        if redesign and set(versions) != {EXPECTED_VERSION}:
+            fail("version", "docs", f"expected only ?v={EXPECTED_VERSION}, found {sorted(versions)}")
+
+    if not redesign:
+        return fails, len(targets)
+
+    # ---------- tokens ----------
+    if not only:
+        variables = (CSS_DIR / "base" / "variables.css").read_text(encoding="utf-8")
+        for token, value in TOKENS.items():
+            m = re.search(re.escape(token) + r"\s*:\s*([^;]+);", variables)
+            if not m or m.group(1).strip().lower() != value:
+                found = m.group(1).strip() if m else "missing"
+                fail("tokens", "css/base/variables.css", f"{token} is {found}, expected {value}")
+
+    # ---------- banned-css ----------
+    if not only:
+        for css in sorted(CSS_DIR.rglob("*.css")):
+            rel = css.relative_to(DOCS)
+            text = re.sub(r"/\*.*?\*/", "", css.read_text(encoding="utf-8"), flags=re.S)
+            is_terminal = rel.as_posix() == "css/components/terminal.css"
+            for word in ("box-shadow", "gradient("):
+                if word in text:
+                    fail("banned-css", rel, f"uses {word}")
+            if not is_terminal:
+                for word in ("border-radius", "@keyframes"):
+                    if word in text:
+                        fail("banned-css", rel, f"uses {word} (allowed only in components/terminal.css)")
+
+    # ---------- banned-html ----------
+    for name in targets:
+        bad = sorted(pages[name].classes & BANNED_CLASSES)
+        if bad:
+            fail("banned-html", name, "uses legacy classes " + ", ".join(bad))
+        if pages[name].has_stagger:
+            fail("banned-html", name, "uses data-stagger")
+
+    # ---------- montserrat ----------
+    if not only:
+        for f in DOCS.rglob("*"):
+            if not f.is_file():
+                continue
+            rel = f.relative_to(DOCS)
+            if "montserrat" in f.name.lower():
+                fail("montserrat", rel, "file name mentions Montserrat")
+            if f.suffix in (".html", ".css", ".js", ".txt", ".webmanifest"):
+                if "montserrat" in f.read_text(encoding="utf-8", errors="ignore").lower():
+                    fail("montserrat", rel, "mentions Montserrat")
+
+    # ---------- nav ----------
+    for name in targets:
+        if name == "projects.html":
+            continue
+        page = pages[name]
+        if page.nav_hrefs != NAV_HREFS:
+            fail("nav", name, f"nav#site-menu links are {page.nav_hrefs}, expected {NAV_HREFS}")
+        expected_current = [name] if name in NAV_PAGES else []
+        if page.nav_current != expected_current:
+            fail("nav", name, f"aria-current links are {page.nav_current}, expected {expected_current}")
+
+    # ---------- theme-color ----------
+    for name in targets:
+        colors = [m.get("content", "").lower() for m in pages[name].metas if m.get("name") == "theme-color"]
+        if colors != [THEME_COLOR]:
+            fail("theme-color", name, f"theme-color is {colors}, expected ['{THEME_COLOR}']")
+    if not only:
+        manifest = json.loads((DOCS / "images/favicon_logo/site.webmanifest").read_text(encoding="utf-8"))
+        for key in ("theme_color", "background_color"):
+            if manifest.get(key, "").lower() != THEME_COLOR:
+                fail("theme-color", "images/favicon_logo/site.webmanifest", f"{key} is {manifest.get(key)}, expected {THEME_COLOR}")
+
+    # ---------- redirect ----------
+    if "projects.html" in targets:
+        page = pages["projects.html"]
+        refresh = [m.get("content", "") for m in page.metas if m.get("http-equiv", "").lower() == "refresh"]
+        robots = [m.get("content", "") for m in page.metas if m.get("name") == "robots"]
+        canonical = [l.get("href") for l in page.links if l.get("rel") == "canonical"]
+        if refresh != ["0; url=work.html"]:
+            fail("redirect", "projects.html", f"meta refresh is {refresh}, expected ['0; url=work.html']")
+        if canonical != ["https://francescovolpe.com/work.html"]:
+            fail("redirect", "projects.html", f"canonical is {canonical}, expected work.html")
+        if robots != ["noindex"]:
+            fail("redirect", "projects.html", f"robots is {robots}, expected ['noindex']")
+    for name in targets:
+        if name == "projects.html":
+            continue
+        if any(strip_query(v.partition("#")[0]) == "projects.html" for _, _, v in pages[name].refs):
+            fail("redirect", name, "still links to projects.html")
+
+    # ---------- about-backlinks ----------
+    if "about.html" in targets:
+        hrefs = pages["about.html"].main_hrefs
+        for wanted in ("work.html", "education.html"):
+            if wanted not in hrefs:
+                fail("about-backlinks", "about.html", f"<main> has no link to {wanted}")
+
+    # ---------- availability ----------
+    for name in targets:
+        text = " ".join(pages[name].text)
+        metas = " ".join(m.get("content", "") for m in pages[name].metas)
+        m = AVAILABILITY.search(text + " " + metas)
+        if m:
+            fail("availability", name, f"mentions availability: \"{m.group(0)}\"")
+
+    return fails, len(targets)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--redesign", action="store_true", help="also check the redesign invariants")
+    parser.add_argument("--page", metavar="FILE.html", help="limit page-level checks to one page")
+    args = parser.parse_args()
+
+    fails, count = check(args.redesign, args.page)
+    if fails:
+        print("\n".join(fails))
+        return 1
+    print(f"OK ({count} pages)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
