@@ -1,0 +1,44 @@
+/*
+** Portrait next to a short text (home "About" and the About page).
+*/
+
+.about-intro{
+    display: grid;
+    grid-template-columns: 11em minmax(0, 1fr);
+    gap: 2.5em;
+    align-items: start;
+}
+
+.about-intro--large{
+    grid-template-columns: 18em minmax(0, 1fr);
+}
+
+.about-intro img{
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.about-intro__text p{
+    max-width: 48em;
+    color: var(--color-text-2);
+    font-size: 1rem;
+}
+
+.about-intro__text p:first-child{
+    color: var(--color-text);
+}
+
+@media (max-width: 860px){
+    .about-intro,
+    .about-intro--large{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5em;
+    }
+
+    /* Portrait centered on phones, text stays left-aligned */
+    .about-intro img{
+        max-width: 11em;
+        justify-self: center;
+    }
+}

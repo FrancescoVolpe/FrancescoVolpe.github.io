@@ -1,42 +1,76 @@
 /*
-** Page sections
+** Page title block and section grid
 */
 
-.section{
-    padding-block: clamp(56px, 9vw, 104px);
-}
-
-/* Two sections in a row share the spacing instead of doubling it */
-.section + .section{
-    padding-top: 0;
-}
-
-.section__header{
-    max-width: 65ch;
-    margin-bottom: clamp(24px, 4vw, 40px);
-}
-
-.section__header > :last-child{
-    margin-bottom: 0;
-}
-
-.section__header p{
-    color: var(--color-text-muted);
-}
-
-.section__footer{
-    margin-top: clamp(20px, 3vw, 32px);
-}
-
 /* Title block at the top of the inner pages */
-.page-hero{
-    padding-block: clamp(40px, 7vw, 88px) clamp(8px, 2vw, 16px);
+.page-head{
+    padding-block: clamp(40px, 7vw, 64px) clamp(32px, 5vw, 48px);
 }
 
-.page-hero + .section{
-    padding-top: clamp(32px, 5vw, 56px);
+.page-head h1{
+    margin-bottom: 0.3em;
 }
 
-.page-hero .lead{
+.page-head .lead{
     margin-bottom: 0;
+}
+
+/*
+** Section grid: mono label on the left, content on the right.
+** The same grid is used on every page.
+*/
+.sec{
+    border-top: 1px solid var(--color-rule);
+}
+
+.sec__inner{
+    display: grid;
+    grid-template-columns: 14em minmax(0, 1fr);
+    gap: 2em;
+    padding-block: clamp(56px, 6vw, 96px);
+}
+
+.sec__label h2{
+    margin: 0 0 0.25em;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sec__label p{
+    margin: 0;
+    color: var(--color-text-3);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.sec__body > :last-child{
+    margin-bottom: 0;
+}
+
+/* "All work →" style links under a list */
+.link-more{
+    margin: 1.6em 0 0;
+    color: var(--color-text-2);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.link-more a{
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.link-more a:hover{
+    text-decoration: underline;
+}
+
+@media (max-width: 860px){
+    .sec__inner{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5em;
+    }
 }

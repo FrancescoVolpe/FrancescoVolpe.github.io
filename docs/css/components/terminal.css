@@ -1,13 +1,13 @@
 /*
-** Terminal-style box (contact page)
+** Terminal window (contact page only), in the colors of the Lovelace theme.
+** Only here: the ANSI colors, the rounded window dots and the one animation
+** of the site (the cursor blinks 5 times, then stops: WCAG 2.2.2).
 */
 
 .terminal{
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: linear-gradient(135deg, #0d0f2c, var(--color-bg-deep));
-    box-shadow: var(--shadow-card);
+    max-width: 44em;
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
     font-family: var(--font-mono);
 }
 
@@ -15,135 +15,119 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 16px;
-    background: rgba(5, 5, 20, 0.9);
-    border-bottom: 1px solid var(--color-border);
+    padding: 10px 14px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
 }
 
 .terminal__dot{
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
 }
 
 .terminal__dot--red{
-    background-color: var(--color-dot-red);
+    background: #f37f97;
 }
 
 .terminal__dot--yellow{
-    background-color: var(--color-dot-yellow);
+    background: #f2a272;
 }
 
 .terminal__dot--green{
-    background-color: var(--color-dot-green);
+    background: #5adecd;
 }
 
+/* On the header (bg), never on the surface: --color-text-3 needs bg for 4.5:1 */
 .terminal__title{
     margin-left: 8px;
-    color: var(--color-text-muted);
+    color: var(--color-text-3);
     font-size: 0.8rem;
 }
 
 .terminal__body{
     padding: clamp(18px, 3vw, 26px);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
 }
 
 .terminal__line{
     margin: 0;
-    overflow-wrap: anywhere;
+    color: var(--color-text);
 }
 
-.terminal__prompt{
-    color: var(--color-success);
+.terminal__user{
+    color: #5adecd;
+}
+
+.terminal__path{
+    color: #8897f4;
 }
 
 .terminal__cmd{
-    color: var(--color-accent);
+    color: var(--color-text);
+}
+
+.terminal__flag{
+    color: #f2a272;
 }
 
 .terminal__output{
-    margin: 4px 0 18px;
-    padding-left: 1.2em;
-    overflow-wrap: anywhere;
+    margin: 0.2em 0 1.1em;
+    color: var(--color-text-2);
 }
 
 .terminal__output a{
-    color: var(--color-text);
+    color: #79e6f3;
+    text-decoration-color: currentColor;
 }
 
 .terminal__output a:hover{
     color: var(--color-accent);
 }
 
-/* Blinking cursor: stops after 5 seconds (WCAG 2.2.2) */
+.terminal__output .btn{
+    margin-left: 0.8em;
+    min-height: 32px;
+    padding: 0.2em 0.8em;
+    font-size: 0.8rem;
+}
+
+.terminal__ls{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 2.2em;
+    margin: 0.2em 0 1.1em;
+    padding: 0;
+    list-style: none;
+}
+
+.terminal__ls a{
+    color: #8897f4;
+    text-decoration: none;
+}
+
+.terminal__ls a:hover{
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
 .terminal__cursor{
     display: inline-block;
     width: 0.6em;
-    height: 1.1em;
-    background: var(--color-accent);
+    height: 1.15em;
+    background: #c574dd;
     vertical-align: text-bottom;
     animation: blink 1s steps(1) 5;
 }
 
-.copy-btn{
-    min-height: 32px;
-    margin-left: 6px;
-    padding: 4px 12px;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--color-text);
-    font-family: var(--font-main);
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: border-color var(--transition-fast), color var(--transition-fast);
+@keyframes blink{
+    50%{
+        opacity: 0;
+    }
 }
 
-.copy-btn:hover{
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-}
-
-.copy-status{
-    display: block;
-    color: var(--color-success);
-    font-family: var(--font-main);
-    font-size: 0.85rem;
-}
-
-.social-links{
-    display: grid;
-    gap: 10px;
-    margin: 8px 0 18px;
-    padding-left: 1.2em;
-    list-style: none;
-}
-
-.social-links a{
-    max-width: 280px;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    background: rgba(2, 31, 69, 0.6);
-    color: var(--color-text);
-    font-family: var(--font-main);
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform var(--transition), border-color var(--transition-fast);
-}
-
-.social-links a:hover{
-    transform: translateX(4px);
-    border-color: var(--color-accent-line);
-}
-
-.social-links img{
-    width: auto;
-    height: 22px;
+/* No empty reserved line in the terminal when nothing was copied */
+.terminal__output .copy-status{
+    min-height: 0;
 }

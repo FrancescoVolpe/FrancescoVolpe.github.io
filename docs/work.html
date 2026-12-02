@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add("js");</script>
+
+    <!-- Title, description and link preview -->
+    <title>Work | Francesco Volpe</title>
+    <meta name="description" content="Experience and projects by Francesco Volpe: an on-premise LLM knowledge system, an AI-powered study app and websites for local businesses.">
+    <link rel="canonical" href="https://francescovolpe.com/work.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Francesco Volpe">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Work | Francesco Volpe">
+    <meta property="og:description" content="Experience and projects by Francesco Volpe: an on-premise LLM knowledge system, an AI-powered study app and websites for local businesses.">
+    <meta property="og:url" content="https://francescovolpe.com/work.html">
+    <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#1d1f28">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Favicons -->
+    <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-16x16.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
+    <link rel="manifest" href="images/favicon_logo/site.webmanifest">
+
+    <!-- Fonts hosted on this site: no requests to third parties (GDPR) -->
+    <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Styles and script -->
+    <link rel="stylesheet" href="css/style.css?v=6">
+    <script src="js/main.js?v=6" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="" width="22" height="23">
+                <span>Francesco Volpe</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="visually-hidden">Menu</span>
+            </button>
+
+            <nav class="site-nav" id="site-menu" aria-label="Main">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html" aria-current="page">Work</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="menu__ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <header class="page-head container">
+            <h1 id="page-title">Work</h1>
+            <p class="lead">Experience and projects, from an on-premise LLM system to websites for local businesses, plus a few projects from my Physics studies.</p>
+        </header>
+
+        <!-- Professional experience -->
+        <section class="sec" aria-labelledby="experience-title">
+            <div class="container sec__inner">
+                <header class="sec__label">
+                    <h2 id="experience-title">Experience</h2>
+                    <p>most recent first</p>
+                </header>
+                <div class="sec__body">
+                    <ul class="rows">
+                        <li class="row" id="plastic-jumper">
+                            <div class="row__main">
+                                <h3 class="row__title">Programming Internship</h3>
+                                <p class="row__sub">Plastic Jumper</p>
+                                <p>Built an <strong>internal knowledge system</strong> that lets staff query company communications and records in natural language, fully on-premise:</p>
+                                <ul class="row__bullets">
+                                    <li>Developed <strong>Python</strong> data connectors for Discord, WhatsApp Business, Gmail and the company CRM.</li>
+                                    <li>Implemented a deterministic indexing and normalization layer that converts raw data into structured Markdown/YAML.</li>
+                                    <li>Designed an LLM pipeline for summarization and retrieval using a local model on <strong>llama.cpp</strong>, keeping data in-house.</li>
+                                    <li>Containerized all services with rootless <strong>Podman</strong> for a security-first deployment.</li>
+                                </ul>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when"><time datetime="2026-10">10/2026</time> – <time datetime="2026-11">11/2026</time></p>
+                                <p>Ferrara, Italy</p>
+                                <p>Python · Local LLMs · llama.cpp · Podman</p>
+                            </div>
+                        </li>
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title">Private Math Tutor</h3>
+                                <p class="row__sub">Self-employed</p>
+                                <p>Private tutoring sessions in Math for students from elementary school up to University. I helped them improve their understanding of mathematical concepts with the method that fit each one best.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when"><time datetime="2018-01">01/2018</time> – <time datetime="2019-06">06/2019</time></p>
+                                <p>Ferrara, Italy</p>
+                            </div>
+                        </li>
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title">Pizza Rider &amp; Services</h3>
+                                <p class="row__sub">Europizza2</p>
+                                <p>Cleaning and organizing, delivery within the fastest routes, client service.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when"><time datetime="2018-01">01/2018</time> – <time datetime="2018-04">04/2018</time></p>
+                                <p>Ferrara, Italy</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="sec" aria-labelledby="projects-title">
+            <div class="container sec__inner">
+                <header class="sec__label">
+                    <h2 id="projects-title">Projects</h2>
+                    <p>built end to end</p>
+                </header>
+                <div class="sec__body">
+                    <ul class="rows">
+                        <li class="row" id="treenkin">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://treenkin.com/" target="_blank" rel="noopener noreferrer">Treenkin<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">AI-powered study web application</p>
+                                <ul class="row__bullets">
+                                    <li>Built a REST API backend with <strong>Python, FastAPI, Pydantic and SQLAlchemy</strong>.</li>
+                                    <li>Implemented authentication, session management and data persistence using <strong>PostgreSQL</strong>.</li>
+                                    <li>Designed an <strong>LLM-based pipeline</strong> for task analysis, planning and contextual refinement using OpenAI models.</li>
+                                </ul>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when"><time datetime="2026-04">04/2026</time> – now</p>
+                                <p>Python · FastAPI · Pydantic · SQLAlchemy · PostgreSQL · OpenAI API</p>
+                            </div>
+                        </li>
+                        <li class="row" id="core">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://corecento.it/" target="_blank" rel="noopener noreferrer">CORE<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">Showcase website for a bar in Cento (FE), Italy</p>
+                                <ul class="row__bullets">
+                                    <li>Built a responsive, <strong>frontend-only</strong> website in <strong>HTML, CSS and JavaScript</strong>.</li>
+                                    <li>Integrated <strong>Sanity</strong> as a headless CMS with a custom user interface.</li>
+                                    <li>Handled the full delivery: <strong>domain purchase</strong>, connecting the services to <strong>Cloudflare</strong>, and <strong>deployment</strong>.</li>
+                                </ul>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when"><time datetime="2026-07">07/2026</time> – <time datetime="2026-08">08/2026</time></p>
+                                <p>HTML · CSS · JavaScript · Sanity CMS · Cloudflare</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Earlier projects from the Physics studies -->
+        <section class="sec" aria-labelledby="physics-title">
+            <div class="container sec__inner">
+                <header class="sec__label">
+                    <h2 id="physics-title">Physics</h2>
+                    <p>from my studies</p>
+                </header>
+                <div class="sec__body">
+                    <p class="text-2">Projects from my university years. The LaTeX documents are written in Italian; each title opens the source on GitHub.</p>
+                    <ul class="rows">
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://github.com/FrancescoVolpe/Nucleosintesi-Primordiale" target="_blank" rel="noopener noreferrer">Primordial Nucleosynthesis<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">Short thesis · Subatomic Physics course</p>
+                                <p>This thesis is about the Big Bang and stellar Primordial Nucleosynthesis, when and how it happened. So, it is about both Astrophysics and Cosmology, from a Nuclear Physics point of view.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when">GitHub repository</p>
+                                <p>LaTeX · Nuclear Physics · Cosmology</p>
+                            </div>
+                        </li>
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://github.com/FrancescoVolpe/Appunti-Astrofisica-Sperimentale" target="_blank" rel="noopener noreferrer">Experimental Astrophysics Notes<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">Course notes · Experimental Astrophysics</p>
+                                <p>The first part of my Experimental Astrophysics notes. They start from the basics of Astronomy and evolve all the way to modern Spectroscopy. I never completed these notes due to lack of time.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when">GitHub repository</p>
+                                <p>LaTeX · Astronomy · Spectroscopy</p>
+                            </div>
+                        </li>
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://github.com/FrancescoVolpe/clessons" target="_blank" rel="noopener noreferrer">C Lessons<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">Statistics programs in C</p>
+                                <p>A couple of regression models: the Gauss model and the Least Squares method. These two programs could be further developed into a private C Statistics Library.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when">GitHub repository</p>
+                                <p>C · Statistics</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <p class="link-more"><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">More on GitHub<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__copy">&copy; 2026 Francesco Volpe</p>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">X<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="accessibility.html">Accessibility</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

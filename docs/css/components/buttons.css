@@ -1,73 +1,42 @@
 /*
-** Buttons and arrow links
+** The one button style (form submit, "copy"): flat, outlined, mono.
 */
 
 .btn{
-    min-height: 48px;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 0.5em;
-    padding: 12px 24px;
-    border: 2px solid transparent;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 700;
+    min-height: 40px;
+    padding: 0.5em 1.2em;
+    border: 1px solid var(--color-text-2);
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
     line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.btn--primary{
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+.btn:hover{
+    background: var(--color-text);
+    color: var(--color-bg);
 }
 
-.btn--primary:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(240, 137, 43, 0.3);
+.btn:hover .arrow{
+    color: inherit;
 }
 
-.btn--ghost{
-    border-color: var(--color-border-strong);
-    background-color: transparent;
-    color: var(--color-text);
+.btn[hidden]{
+    display: none;
 }
 
-.btn--ghost:hover{
-    transform: translateY(-2px);
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-}
-
-.btn:disabled{
-    cursor: progress;
-    opacity: 0.7;
-    transform: none;
-}
-
-.arrow{
-    display: inline-block;
-    transition: transform var(--transition);
-}
-
-.btn:hover .arrow,
-.link-arrow:hover .arrow{
-    transform: translateX(4px);
-}
-
-.link-arrow{
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    padding-block: 6px;
-    color: var(--color-accent);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.link-arrow:hover{
-    text-decoration: underline;
+/* Message next to a "copy" button (must share the button's parent, see main.js) */
+.copy-status{
+    display: block;
+    min-height: 1.5em;
+    color: var(--color-success);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
 }

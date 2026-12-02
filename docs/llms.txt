@@ -1,0 +1,25 @@
+# Francesco Volpe
+
+> Backend & AI developer from Ferrara, Italy. Python services, REST APIs and LLM pipelines, in the cloud or fully local.
+
+Most recent work: an on-premise LLM knowledge system built during a programming internship at Plastic Jumper (10–11/2026). Staff query company communications and records in natural language; Python connectors for Discord, WhatsApp Business, Gmail and the company CRM; a local model on llama.cpp; every service in rootless Podman.
+
+Currently building Treenkin (https://treenkin.com/), an AI-powered study web application: REST API in FastAPI with PostgreSQL, plus an LLM pipeline for task analysis, planning and contextual refinement.
+
+Training: IFTS Backend & AI Developer program (800 hours, 04/2026 – 02/2027). Background: Physics BSc studies at the University of Ferrara (108 ECTS). Languages: Italian (native), English (C1).
+
+Stack: Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, llama.cpp, OpenAI API, n8n, Docker, Podman, Git, GitHub Actions.
+
+## Pages
+
+- [Home](https://francescovolpe.com/): overview, latest work, stack and training
+- [Work](https://francescovolpe.com/work.html): experience and projects, with details
+- [Education](https://francescovolpe.com/education.html): education, certificates and languages
+- [About](https://francescovolpe.com/about.html): background and the full skills list
+- [Contact](https://francescovolpe.com/contact.html): email, social profiles and a contact form
+
+## Profiles
+
+- [GitHub](https://github.com/FrancescoVolpe)
+- [LinkedIn](https://www.linkedin.com/in/francesco-volpe-a74a031b6/)
+- [X](https://x.com/TheFox_43)

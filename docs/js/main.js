@@ -1,12 +1,9 @@
 /*
-** Main script: mobile menu, header shadow, scroll animations,
-** "copy email" button and contact form.
+** Main script: mobile menu, "copy email" button and contact form.
 ** The site works without JavaScript too: this file only enhances it.
 */
 (() => {
     "use strict";
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     /* ---------- Mobile menu ---------- */
     const toggle = document.getElementById("menu-toggle");
@@ -50,40 +47,6 @@
                 setOpen(false);
             }
         });
-    }
-
-    /* ---------- Header shadow while scrolling ---------- */
-    const header = document.querySelector(".site-header");
-
-    if (header) {
-        const update = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-        update();
-        window.addEventListener("scroll", update, { passive: true });
-    }
-
-    /* ---------- Reveal on scroll ---------- */
-    // Items in the same group appear one after the other
-    document.querySelectorAll("[data-stagger]").forEach((group) => {
-        [...group.children].forEach((child, i) => {
-            child.style.setProperty("--delay", `${Math.min(i, 5) * 90}ms`);
-        });
-    });
-
-    const revealItems = document.querySelectorAll(".reveal");
-
-    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-        revealItems.forEach((el) => el.classList.add("is-visible"));
-    } else {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-
-        revealItems.forEach((el) => observer.observe(el));
     }
 
     /* ---------- Copy email button ---------- */

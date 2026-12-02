@@ -1,41 +1,35 @@
 /*
 ** Global Page Style - main stylesheet index.
 **
-** Palette (tokens in base/variables.css):
-** Deep blue  #070818 / #050514
-** Navy       #021f45
-** Surfaces   #0d1433 / #121c45
-** Orange     #f0892b (text and buttons on dark) / #d16d16 (brand)
-** Ice        #f0f2f4
+** Palette: Lovelace terminal theme (tokens in base/variables.css)
+** Background #1d1f28 · surface #282a36 · text #fdfdfd / #bebec1 / #8a8ca0
+** Accent #ff8037 · error #ff4971 · success #5adecd
 **
 ** Cache busting: GitHub Pages keeps files in the browser cache for ~10 minutes.
-** After changing CSS or JS, bump "?v=5" here, in the <head> of every page
+** After changing CSS or JS, bump "?v=6" here, in the <head> of every page
 ** (style.css and main.js), so visitors get the new files immediately.
 */
 
 /* Base: font, tokens, reset, typography */
-@import url("base/fonts.css?v=5");
-@import url("base/variables.css?v=5");
-@import url("base/global.css?v=5");
-@import url("base/typography.css?v=5");
+@import url("base/fonts.css?v=6");
+@import url("base/variables.css?v=6");
+@import url("base/global.css?v=6");
+@import url("base/typography.css?v=6");
 
 /* Header and footer */
-@import url("layout/header.css?v=5");
-@import url("layout/footer.css?v=5");
+@import url("layout/header.css?v=6");
+@import url("layout/footer.css?v=6");
 
 /* Reusable components */
-@import url("components/buttons.css?v=5");
-@import url("components/sections.css?v=5");
-@import url("components/cards.css?v=5");
-@import url("components/tags.css?v=5");
-@import url("components/timeline.css?v=5");
-@import url("components/terminal.css?v=5");
-@import url("components/forms.css?v=5");
-@import url("components/animations.css?v=5");
+@import url("components/buttons.css?v=6");
+@import url("components/sections.css?v=6");
+@import url("components/rows.css?v=6");
+@import url("components/spec.css?v=6");
+@import url("components/about-intro.css?v=6");
+@import url("components/terminal.css?v=6");
+@import url("components/forms.css?v=6");
 
 /* Single pages */
-@import url("pages/home.css?v=5");
-@import url("pages/about.css?v=5");
-@import url("pages/projects.css?v=5");
-@import url("pages/contact.css?v=5");
-@import url("pages/legal.css?v=5");
+@import url("pages/home.css?v=6");
+@import url("pages/about.css?v=6");
+@import url("pages/legal.css?v=6");
