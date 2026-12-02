@@ -1,6 +1,6 @@
 # Projects: far capire che è il portfolio di uno sviluppatore
 
-Data: 2026-12-02 · Base: branch `motion` (usa `components/motion.css`) · Stato: bozza da approvare
+Data: 2026-12-02 · Base: branch `motion` (usa `components/motion.css`) · Stato: approvato da Francesco, con i testi Context
 
 > Fuori da `docs/`, quindi non viene pubblicato. Le altre spec: `2026-12-02-portfolio-redesign-design.md` (linguaggio visivo) e `2026-12-02-motion-design.md` (movimento).
 
@@ -66,7 +66,7 @@ Si usa per i tre progetti costruiti da zero, nell'ordine Plastic Jumper, Treenki
   - Sotto 860px tutto va in colonna: media, testo, diagramma.
 - **Corpo** (`.project__body`): due colonne, come le righe.
   - A sinistra: titolo (`h2.project__title`, ~1.5rem), sottotitolo (`.project__sub`, `--color-text-2`), poi le etichette mono in accento **Context** e **What I built** (`h3.project__label`, aspetto da `.sec__label h2`), con un paragrafo e un elenco puntato a trattino (riusa `.row__bullets`).
-  - A destra (~17em): una `.spec` compatta (etichetta sopra il valore) con **When**, **Role** (solo dove il ruolo è un fatto), **Stack**, **Code** ("private"). Sotto, i link (`.project__links`, mono, accento): `live ↗` dove esiste un sito.
+  - A destra (~17em): una `.spec` compatta (etichetta sopra il valore) con **When**, **Role**, **Stack**, **Code** ("private"). Sotto, i link (`.project__links`, mono, accento): `live ↗` dove esiste un sito.
   - Nel layout B la spec va sotto il testo, su due colonne.
 - **Niente hover** sulle card espanse: non sono link.
 
@@ -135,7 +135,7 @@ Regola: **ogni pagina si apre stampando il suo primo blocco, una volta; durante 
   - Treenkin, Context: "A study companion that breaks the work down into one small action at a time." (dal claim di treenkin.com).
   - CORE: niente Context; il sottotitolo basta.
   - Intro di Projects: "Three things I built end to end: the problem, how it works and what I used. Below, earlier projects from my Physics studies."
-- **Role**: solo per Plastic Jumper ("Programming intern"). Treenkin e CORE non hanno la riga Role, perché non sappiamo come Francesco vuole descriverla.
+- **Role** (confermato da Francesco): Plastic Jumper "Programming intern"; Treenkin "Founder: idea and development" (Francesco l'ha ideato, lo sviluppa ed è il fondatore); CORE "Commissioned work" (un sito su commissione per il bar di un amico: l'amicizia non va scritta sul sito).
 - **Code**: "private" per tutti e tre.
 
 ## 8. Scelte fatte da me (da controllare)
@@ -144,7 +144,7 @@ Regola: **ogni pagina si apre stampando il suo primo blocco, una volta; durante 
 2. La riga Building della hero porta al case study, non a treenkin.com.
 3. Diagrammi come `<ol>` + CSS.
 4. Animazione d'apertura sulle prime 4 righe della prima sezione di ogni pagina.
-5. Context di CORE omesso e Role solo per Plastic Jumper.
+5. Context di CORE omesso (i ruoli invece li ha dati Francesco, vedi sezione 7).
 6. Screenshot WebP a 1600px.
 7. Mini-schema testuale al posto dello screenshot nella card compatta di Plastic Jumper.
 8. In Projects si anima all'apertura solo la prima card; le altre compaiono già pronte.
