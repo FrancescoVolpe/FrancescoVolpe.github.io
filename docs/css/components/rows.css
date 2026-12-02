@@ -23,7 +23,7 @@
 
 .row__title{
     margin: 0 0 0.15em;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
 }
 
 .row__title a{
@@ -36,7 +36,7 @@
 }
 
 .row__main > p:not(.row__sub){
-    max-width: 40em;
+    max-width: 48em;
     color: var(--color-text-2);
 }
 
@@ -45,7 +45,7 @@
 }
 
 .row__bullets{
-    max-width: 40em;
+    max-width: 48em;
     margin: 0 0 1em;
     padding: 0;
     list-style: none;

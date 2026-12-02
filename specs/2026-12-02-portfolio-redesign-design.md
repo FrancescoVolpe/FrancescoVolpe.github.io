@@ -107,7 +107,7 @@ La pagina Lovelace segnala che la palette "non passa AA", ma la coppia che non p
 
 ### Spazi e griglia
 
-- Contenitore fluido (opzione B scelta da Francesco dopo il confronto a 1920px): `--container: 1680px`, `--gutter: clamp(16px, 6vw, 120px)`. Sopra i 1280px il testo cresce con lo schermo: `html { font-size: clamp(16px, 0.45vw + 10.2px, 19px) }` (16px a 1280, ~18.8px a 1920), così il layout mantiene le proporzioni e riempie gli schermi grandi.
+- Contenitore fluido (opzione B scelta da Francesco dopo il confronto a 1920px): `--container: 1680px`, `--gutter: clamp(16px, 6vw, 120px)`. Sopra i 1280px il testo cresce appena: `html { font-size: clamp(16px, 0.15vw + 14.1px, 17px) }` (16px a 1280, 17px da ~1920). Una prima versione arrivava a 19px e sembrava "per ipovedenti": lo spazio largo si riempie con righe più lunghe (paragrafi fino a 48em, lead fino a 44em), non con caratteri più grandi. Titoli delle righe e sottotitolo della hero a 1.15rem, testo dell'About a 1rem.
 - Su mobile più respiro verticale: 56px tra le sezioni, ~1.9em tra le righe.
 - **Griglia di sezione**, uguale su ogni pagina:
   - colonna etichetta da ~14em + colonna contenuto, `gap` ~2em;

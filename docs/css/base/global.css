@@ -30,11 +30,12 @@ body{
     line-height: 1.55;
 }
 
-/* On large screens everything sized in rem/em grows a little with the
-** viewport, so the layout keeps its proportions and fills the screen. */
+/* On large screens text grows just a little with the viewport (16px at
+** 1280, 17px from ~1920): the wide layout fills the screen with longer
+** lines, not with bigger letters. */
 @media (min-width: 1280px){
     html{
-        font-size: clamp(16px, 0.45vw + 10.2px, 19px);
+        font-size: clamp(16px, 0.15vw + 14.1px, 17px);
     }
 }
 
