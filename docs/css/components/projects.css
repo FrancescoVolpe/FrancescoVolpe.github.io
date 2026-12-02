@@ -1,0 +1,352 @@
+/*
+** Projects (spec: specs/2026-12-02-projects-design.md).
+** A project is the unit of the portfolio, so it gets a frame the CV rows
+** do not have: square corners, a 1px rule, never a shadow or a lift.
+**
+** .project--top      expanded, media on top (the main media is a diagram)
+** .project--side     expanded, screenshot at the side
+** .project--compact  home page, the whole card links to the case study
+** .flow              a diagram: an <ol> drawn as boxes and arrows
+*/
+
+/* ---------- Frame ---------- */
+
+.project{
+    position: relative;
+    border: 1px solid var(--color-rule);
+    background: var(--color-bg);
+    transition: border-color var(--transition-fast);
+}
+
+.project + .project{
+    margin-top: 2.5em;
+}
+
+.project__media{
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-surface);
+}
+
+.project__media--diagram{
+    padding: 1.6em 1.6em 1.2em;
+}
+
+.project__media img{
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* ---------- Body: text on the left, mono facts on the right ---------- */
+
+.project__body{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17em;
+    gap: 1.5em 3em;
+    padding: 1.6em 1.6em 1.8em;
+}
+
+.project__title{
+    margin: 0 0 0.15em;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.project__sub{
+    margin: 0 0 1em;
+    color: var(--color-text-2);
+}
+
+.project__main > p:not(.project__sub){
+    max-width: 46em;
+    color: var(--color-text-2);
+}
+
+.project__main > :last-child{
+    margin-bottom: 0;
+}
+
+/* "Context", "What I built": same voice as the section labels */
+.project__label{
+    margin: 1.3em 0 0.5em;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.project__side .spec{
+    font-size: 0.8rem;
+}
+
+.project__side .spec__row{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2em;
+}
+
+.project__links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.6em;
+    margin: 1.2em 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.project__links a{
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+/* ---------- B: screenshot at the side ---------- */
+
+.project--side{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+}
+
+/* Explicit places: a diagram below must not push the screenshot down */
+.project--side .project__body{
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.project--side .project__media{
+    grid-column: 2;
+    grid-row: 1;
+    padding: 1.6em;
+    border-bottom: 0;
+    border-left: 1px solid var(--color-rule);
+}
+
+.project--side .project__media img{
+    border: 1px solid var(--color-rule);
+}
+
+.project--side .project__side .spec{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5em;
+    border-top: 0;
+}
+
+.project--side .project__side .spec__row:nth-child(-n+2){
+    border-top: 1px solid var(--color-rule);
+}
+
+.project__flow-below{
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    padding: 0 1.6em 1.8em;
+}
+
+/* ---------- Compact cards (home) ---------- */
+
+.projects-grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25em;
+}
+
+.projects-grid .project + .project{
+    margin-top: 0;
+}
+
+.project--compact .project__body{
+    display: block;
+    padding: 1.1em 1.2em 1.3em;
+}
+
+.project--compact .project__title{
+    font-size: 1.1rem;
+    letter-spacing: 0;
+}
+
+.project--compact .project__title a{
+    text-decoration: none;
+}
+
+/* One link per card, stretched over the whole card */
+.project--compact .project__title a::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.project--compact .project__sub{
+    margin-bottom: 0.8em;
+    font-size: 0.92rem;
+}
+
+.project__meta{
+    margin: 0;
+    color: var(--color-text-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+.project--compact:hover,
+.project--compact:has(a:focus-visible){
+    border-color: var(--color-accent);
+}
+
+/* Plastic Jumper has no screenshot: a small text sketch of the flow */
+.mini-flow{
+    aspect-ratio: 16 / 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35em;
+    padding: 1em 1.2em;
+    color: var(--color-text-2);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+}
+
+.mini-flow span{
+    display: block;
+}
+
+.mini-flow .mini-flow__arrow{
+    color: var(--color-accent);
+}
+
+.mini-flow .mini-flow__dim{
+    display: inline;
+    color: var(--color-text-3);
+}
+
+/* ---------- Flow diagram ---------- */
+
+.flow-wrap{
+    margin: 0;
+}
+
+.flow{
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2.2em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.flow__step{
+    position: relative;
+    padding: 0.8em 0.9em;
+    border: 1px solid var(--color-rule);
+    background: var(--color-bg);
+}
+
+/* Steps inside a boundary (e.g. on-premise) */
+.flow__step--zone{
+    border-style: dashed;
+    border-color: var(--color-text-3);
+}
+
+.flow__step:not(:last-child)::after{
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: -1.65em;
+    transform: translateY(-50%);
+    color: var(--color-accent);
+}
+
+.flow__n{
+    display: block;
+    color: var(--color-accent);
+}
+
+.flow__label{
+    display: block;
+    margin: 0.15em 0 0.3em;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.flow__meta{
+    display: block;
+    color: var(--color-text-3);
+}
+
+.flow-wrap figcaption{
+    margin-top: 1em;
+    color: var(--color-text-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.flow__dash{
+    display: inline-block;
+    width: 2.2em;
+    margin-right: 0.6em;
+    border-top: 1px dashed var(--color-text-3);
+    vertical-align: middle;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 860px){
+    .projects-grid,
+    .project__body{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project--side{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project--side .project__media{
+        grid-column: 1;
+        grid-row: 1;
+        border-left: 0;
+        border-bottom: 1px solid var(--color-rule);
+    }
+
+    .project--side .project__body{
+        grid-row: 2;
+    }
+
+    .project__flow-below{
+        grid-row: 3;
+    }
+
+    .project__body,
+    .project__media--diagram,
+    .project--side .project__media{
+        padding-inline: 1.1em;
+    }
+
+    .project__flow-below{
+        padding-inline: 1.1em;
+    }
+
+    .flow{
+        grid-auto-flow: row;
+        gap: 1.6em;
+    }
+
+    .flow__step:not(:last-child)::after{
+        content: "↓";
+        top: auto;
+        right: auto;
+        bottom: -1.55em;
+        left: 1em;
+        transform: none;
+    }
+}

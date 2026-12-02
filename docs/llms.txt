@@ -13,7 +13,8 @@ Stack: Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, llama.cpp, OpenAI API,
 ## Pages
 
 - [Home](https://francescovolpe.com/): overview, latest work, stack and training
-- [Work](https://francescovolpe.com/work.html): experience and projects, with details
+- [Projects](https://francescovolpe.com/projects.html): case studies with diagrams and screenshots (internal LLM knowledge system, Treenkin, CORE) and earlier Physics projects
+- [Work](https://francescovolpe.com/work.html): professional experience
 - [Education](https://francescovolpe.com/education.html): education, certificates and languages
 - [About](https://francescovolpe.com/about.html): background and the full skills list
 - [Contact](https://francescovolpe.com/contact.html): email, social profiles and a contact form

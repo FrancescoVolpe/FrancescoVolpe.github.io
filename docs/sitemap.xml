@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Pages for search engines. Update <lastmod> when a page changes;
-     projects.html (redirect) and 404.html are left out on purpose. -->
+     404.html is left out on purpose. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://francescovolpe.com/</loc>
+        <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+        <loc>https://francescovolpe.com/projects.html</loc>
         <lastmod>2026-12-02</lastmod>
     </url>
     <url>

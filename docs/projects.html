@@ -3,21 +3,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- This page moved: old links (CV, LinkedIn) are sent to work.html -->
-    <title>Moved to Work | Francesco Volpe</title>
-    <meta http-equiv="refresh" content="0; url=work.html">
-    <link rel="canonical" href="https://francescovolpe.com/work.html">
-    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add("js");</script>
+
+    <!-- Title, description and link preview -->
+    <title>Projects | Francesco Volpe</title>
+    <meta name="description" content="Projects by Francesco Volpe: an on-premise LLM knowledge system, an AI-powered study app and a website for a bar, with diagrams and screenshots.">
+    <link rel="canonical" href="https://francescovolpe.com/projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Francesco Volpe">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Projects | Francesco Volpe">
+    <meta property="og:description" content="Projects by Francesco Volpe: an on-premise LLM knowledge system, an AI-powered study app and a website for a bar, with diagrams and screenshots.">
+    <meta property="og:url" content="https://francescovolpe.com/projects.html">
+    <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
+    <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#1d1f28">
     <meta name="color-scheme" content="dark">
+
+    <!-- Favicons -->
     <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
-    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-16x16.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
+    <link rel="manifest" href="images/favicon_logo/site.webmanifest">
+
+    <!-- Fonts hosted on this site: no requests to third parties (GDPR) -->
+    <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Styles and script -->
+    <link rel="stylesheet" href="css/style.css?v=8">
+    <script src="js/main.js?v=8" defer></script>
 </head>
 
 <body>
-    <main id="main" class="page-head container">
-        <h1>This page moved</h1>
-        <p class="lead"><a href="work.html">Go to Work <span class="arrow" aria-hidden="true">→</span></a></p>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="" width="22" height="23">
+                <span>Francesco Volpe</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="visually-hidden">Menu</span>
+            </button>
+
+            <nav class="site-nav" id="site-menu" aria-label="Main">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="menu__ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <header class="page-head container">
+            <h1 id="page-title">Projects</h1>
+            <p class="lead">Three things I built end to end: the problem, how it works and what I used. Below, earlier projects from my Physics studies.</p>
+        </header>
+
+        <!-- Case studies: diagram first → media on top, screenshot first → media at the side -->
+        <section class="sec" aria-labelledby="built-title">
+            <div class="container sec__inner">
+                <header class="sec__label">
+                    <h2 id="built-title">Built</h2>
+                    <p>end to end</p>
+                </header>
+                <div class="sec__body">
+
+                    <article class="project project--top" id="plastic-jumper" aria-labelledby="plastic-jumper-title">
+                        <figure class="project__media project__media--diagram flow-wrap">
+                            <ol class="flow" aria-label="How the internal knowledge system works, in five steps">
+                                <li class="flow__step"><span class="flow__n">01</span><span class="flow__label">Sources</span><span class="flow__meta">Discord · WhatsApp Business · Gmail · CRM</span></li>
+                                <li class="flow__step flow__step--zone"><span class="flow__n">02</span><span class="flow__label">Connectors</span><span class="flow__meta">Python, one per source</span></li>
+                                <li class="flow__step flow__step--zone"><span class="flow__n">03</span><span class="flow__label">Normalize &amp; index</span><span class="flow__meta">deterministic → Markdown / YAML</span></li>
+                                <li class="flow__step flow__step--zone"><span class="flow__n">04</span><span class="flow__label">Local LLM</span><span class="flow__meta">summarize · retrieve · llama.cpp</span></li>
+                                <li class="flow__step"><span class="flow__n">05</span><span class="flow__label">Answer</span><span class="flow__meta">staff ask in natural language</span></li>
+                            </ol>
+                            <figcaption><span class="flow__dash" aria-hidden="true"></span>Steps 02–04 run on-premise, in rootless Podman containers: data never leaves the company.</figcaption>
+                        </figure>
+                        <div class="project__body">
+                            <div class="project__main">
+                                <h3 class="project__title" id="plastic-jumper-title">Internal knowledge system</h3>
+                                <p class="project__sub">Plastic Jumper · programming internship</p>
+                                <h4 class="project__label">Context</h4>
+                                <p>Company knowledge was spread across chats, emails and CRM records. Staff needed to ask questions about it in plain language, without any data leaving the company.</p>
+                                <h4 class="project__label">What I built</h4>
+                                <ul class="row__bullets">
+                                    <li>Developed <strong>Python</strong> data connectors for Discord, WhatsApp Business, Gmail and the company CRM.</li>
+                                    <li>Implemented a deterministic indexing and normalization layer that converts raw data into structured Markdown/YAML.</li>
+                                    <li>Designed an LLM pipeline for summarization and retrieval using a local model on <strong>llama.cpp</strong>, keeping data in-house.</li>
+                                    <li>Containerized all services with rootless <strong>Podman</strong> for a security-first deployment.</li>
+                                </ul>
+                            </div>
+                            <div class="project__side">
+                                <dl class="spec">
+                                    <div class="spec__row"><dt>When</dt><dd><time datetime="2026-10">10/2026</time> – <time datetime="2026-11">11/2026</time></dd></div>
+                                    <div class="spec__row"><dt>Role</dt><dd>Programming intern</dd></div>
+                                    <div class="spec__row"><dt>Stack</dt><dd>Python · Local LLMs · llama.cpp · Podman</dd></div>
+                                    <div class="spec__row"><dt>Code</dt><dd>Private</dd></div>
+                                </dl>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project project--side" id="treenkin" aria-labelledby="treenkin-title">
+                        <div class="project__media">
+                            <img src="images/projects/treenkin.webp" alt="Treenkin home page: “Inizia a studiare, un passo alla volta”, start studying one step at a time" width="1600" height="1000" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project__body">
+                            <div class="project__main">
+                                <h3 class="project__title" id="treenkin-title">Treenkin</h3>
+                                <p class="project__sub">AI-powered study web application</p>
+                                <h4 class="project__label">Context</h4>
+                                <p>A study companion that breaks the work down into one small action at a time.</p>
+                                <h4 class="project__label">What I built</h4>
+                                <ul class="row__bullets">
+                                    <li>Built a REST API backend with <strong>Python, FastAPI, Pydantic and SQLAlchemy</strong>.</li>
+                                    <li>Implemented authentication, session management and data persistence using <strong>PostgreSQL</strong>.</li>
+                                    <li>Designed an <strong>LLM-based pipeline</strong> for task analysis, planning and contextual refinement using OpenAI models.</li>
+                                </ul>
+                            </div>
+                            <div class="project__side">
+                                <dl class="spec">
+                                    <div class="spec__row"><dt>When</dt><dd><time datetime="2026-04">04/2026</time> – now</dd></div>
+                                    <div class="spec__row"><dt>Role</dt><dd>Founder: idea and development</dd></div>
+                                    <div class="spec__row"><dt>Stack</dt><dd>Python · FastAPI · Pydantic · SQLAlchemy · PostgreSQL · OpenAI API</dd></div>
+                                    <div class="spec__row"><dt>Code</dt><dd>Private</dd></div>
+                                </dl>
+                                <ul class="project__links" aria-label="Treenkin links">
+                                    <li><a href="https://treenkin.com/" target="_blank" rel="noopener noreferrer">treenkin.com<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <figure class="project__flow-below flow-wrap">
+                            <ol class="flow" aria-label="How Treenkin plans a study task, in four steps">
+                                <li class="flow__step"><span class="flow__n">01</span><span class="flow__label">Request</span><span class="flow__meta">web app → FastAPI</span></li>
+                                <li class="flow__step"><span class="flow__n">02</span><span class="flow__label">Task analysis</span><span class="flow__meta">LLM · OpenAI</span></li>
+                                <li class="flow__step"><span class="flow__n">03</span><span class="flow__label">Planning</span><span class="flow__meta">LLM</span></li>
+                                <li class="flow__step"><span class="flow__n">04</span><span class="flow__label">Refinement</span><span class="flow__meta">contextual · LLM</span></li>
+                            </ol>
+                            <figcaption>REST API in FastAPI · SQLAlchemy · PostgreSQL for auth, sessions and data.</figcaption>
+                        </figure>
+                    </article>
+
+                    <article class="project project--side" id="core" aria-labelledby="core-title">
+                        <div class="project__media">
+                            <img src="images/projects/core.webp" alt="CORE website home page: the bar's name over photos of its cocktails" width="1600" height="1000" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project__body">
+                            <div class="project__main">
+                                <h3 class="project__title" id="core-title">CORE</h3>
+                                <p class="project__sub">Showcase website for a bar in Cento (FE), Italy</p>
+                                <h4 class="project__label">What I built</h4>
+                                <ul class="row__bullets">
+                                    <li>Built a responsive, <strong>frontend-only</strong> website in <strong>HTML, CSS and JavaScript</strong>.</li>
+                                    <li>Integrated <strong>Sanity</strong> as a headless CMS with a custom user interface.</li>
+                                    <li>Handled the full delivery: <strong>domain purchase</strong>, connecting the services to <strong>Cloudflare</strong>, and <strong>deployment</strong>.</li>
+                                </ul>
+                            </div>
+                            <div class="project__side">
+                                <dl class="spec">
+                                    <div class="spec__row"><dt>When</dt><dd><time datetime="2026-07">07/2026</time> – <time datetime="2026-08">08/2026</time></dd></div>
+                                    <div class="spec__row"><dt>Role</dt><dd>Commissioned work</dd></div>
+                                    <div class="spec__row"><dt>Stack</dt><dd>HTML · CSS · JavaScript · Sanity CMS · Cloudflare</dd></div>
+                                    <div class="spec__row"><dt>Code</dt><dd>Private</dd></div>
+                                </dl>
+                                <ul class="project__links" aria-label="CORE links">
+                                    <li><a href="https://corecento.it/" target="_blank" rel="noopener noreferrer">corecento.it<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Earlier projects from the Physics studies -->
+        <section class="sec" aria-labelledby="earlier-title">
+            <div class="container sec__inner">
+                <header class="sec__label">
+                    <h2 id="earlier-title">Earlier</h2>
+                    <p>from my Physics studies</p>
+                </header>
+                <div class="sec__body">
+                    <p class="text-2">Projects from my university years. The LaTeX documents are written in Italian; each title opens the source on GitHub.</p>
+                    <ul class="rows">
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://github.com/FrancescoVolpe/Nucleosintesi-Primordiale" target="_blank" rel="noopener noreferrer">Primordial Nucleosynthesis<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">Short thesis · Subatomic Physics course</p>
+                                <p>This thesis is about the Big Bang and stellar Primordial Nucleosynthesis, when and how it happened. So, it is about both Astrophysics and Cosmology, from a Nuclear Physics point of view.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when">GitHub repository</p>
+                                <p>LaTeX · Nuclear Physics · Cosmology</p>
+                            </div>
+                        </li>
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://github.com/FrancescoVolpe/Appunti-Astrofisica-Sperimentale" target="_blank" rel="noopener noreferrer">Experimental Astrophysics Notes<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">Course notes · Experimental Astrophysics</p>
+                                <p>The first part of my Experimental Astrophysics notes. They start from the basics of Astronomy and evolve all the way to modern Spectroscopy. I never completed these notes due to lack of time.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when">GitHub repository</p>
+                                <p>LaTeX · Astronomy · Spectroscopy</p>
+                            </div>
+                        </li>
+                        <li class="row">
+                            <div class="row__main">
+                                <h3 class="row__title"><a href="https://github.com/FrancescoVolpe/clessons" target="_blank" rel="noopener noreferrer">C Lessons<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+                                <p class="row__sub">Statistics programs in C</p>
+                                <p>A couple of regression models: the Gauss model and the Least Squares method. These two programs could be further developed into a private C Statistics Library.</p>
+                            </div>
+                            <div class="row__side">
+                                <p class="row__when">GitHub repository</p>
+                                <p>C · Statistics</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <p class="link-more"><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">More on GitHub<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__copy">&copy; 2026 Francesco Volpe</p>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">X<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="accessibility.html">Accessibility</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
 </body>
 </html>

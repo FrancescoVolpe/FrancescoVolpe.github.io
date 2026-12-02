@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CSS_DIR = DOCS / "css"
 
-EXPECTED_VERSION = "7"
+EXPECTED_VERSION = "8"
 
 TOKENS = {
     "--color-bg": "#1d1f28",
@@ -45,10 +45,10 @@ BANNED_CLASSES = {
 }
 
 NAV_HREFS = [
-    "index.html", "work.html", "education.html", "about.html", "contact.html",
+    "index.html", "projects.html", "work.html", "education.html", "about.html", "contact.html",
     "https://github.com/FrancescoVolpe",
 ]
-NAV_PAGES = {"index.html", "work.html", "education.html", "about.html", "contact.html"}
+NAV_PAGES = {"index.html", "projects.html", "work.html", "education.html", "about.html", "contact.html"}
 THEME_COLOR = "#1d1f28"
 AVAILABILITY = re.compile(r"open to (work|backend)|available from", re.I)
 ABSOLUTE = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
@@ -64,6 +64,11 @@ class Page(HTMLParser):
         self.h1 = 0
         self.classes = set()
         self.hidden_classes = set()   # classes on elements with aria-hidden="true"
+        self.class_counts = {}        # class -> number of elements
+        self.media_imgs = []          # attrs of <img> inside .project__media
+        self.flows = []               # attrs of <ol class="flow">
+        self.refresh = False          # <meta http-equiv="refresh">
+        self._class_stack = []        # classes of the open elements
         self.has_stagger = False
         self.metas = []         # attrs dicts
         self.links = []         # <link> attrs dicts
@@ -81,6 +86,15 @@ class Page(HTMLParser):
         a = dict(attrs)
         if tag not in ("br", "img", "meta", "link", "input", "source", "hr"):
             self._stack.append(tag)
+            self._class_stack.append((a.get("class") or "").split())
+        for cls in (a.get("class") or "").split():
+            self.class_counts[cls] = self.class_counts.get(cls, 0) + 1
+        if tag == "img" and any("project__media" in c for c in self._class_stack):
+            self.media_imgs.append(a)
+        if tag == "ol" and "flow" in (a.get("class") or "").split():
+            self.flows.append(a)
+        if tag == "meta" and (a.get("http-equiv") or "").lower() == "refresh":
+            self.refresh = True
         if "id" in a:
             self.ids.add(a["id"])
         for cls in (a.get("class") or "").split():
@@ -123,6 +137,7 @@ class Page(HTMLParser):
             self._in_jsonld = False
         if self._stack and self._stack[-1] == tag:
             self._stack.pop()
+            self._class_stack.pop()
         if tag == "nav" and self._nav_depth:
             self._nav_depth -= 1
         if tag == "main" and self._main_depth:
@@ -146,7 +161,7 @@ def contrast(fg, bg):
 
 
 SITE = "https://francescovolpe.com/"
-NOT_INDEXED = {"projects.html", "404.html"}
+NOT_INDEXED = {"404.html"}
 
 
 def canonical_of(page):
@@ -371,6 +386,34 @@ def check(redesign, only):
             if ":hover" in sel and re.search(r"(?<![-\w])(left|top)\s*:|translate", body):
                 if not any(a <= pos < b for a, b in spans):
                     fail("motion", "css/components/motion.css", f"'{sel}' moves even with reduce motion")
+    # ---------- projects ----------
+    # projects.html is the case-study page; every screenshot is described and
+    # sized, every diagram is named for screen readers.
+    if "projects.html" in pages and (not only or only == "projects.html"):
+        page = pages["projects.html"]
+        if page.refresh:
+            fail("projects", "projects.html", "is still a redirect")
+        for anchor in ("plastic-jumper", "treenkin", "core"):
+            if anchor not in page.ids:
+                fail("projects", "projects.html", f"has no #{anchor}")
+    for name in targets:
+        for img in pages[name].media_imgs:
+            for attr in ("width", "height"):
+                if not (img.get(attr) or "").strip():
+                    fail("projects", name, f"<img src=\"{img.get('src')}\"> in .project__media has no {attr}")
+            # Case studies describe the screenshot; the home cards repeat it
+            # next to a title link that already names the project (alt="").
+            alt = img.get("alt")
+            if alt is None or (name == "projects.html" and not alt.strip()):
+                fail("projects", name, f"<img src=\"{img.get('src')}\"> in .project__media needs an alt text")
+        for ol in pages[name].flows:
+            if not (ol.get("aria-label") or "").strip():
+                fail("projects", name, "<ol class=\"flow\"> has no aria-label")
+    if "index.html" in pages and (not only or only == "index.html"):
+        compact = pages["index.html"].class_counts.get("project--compact", 0)
+        if compact != 3:
+            fail("projects", "index.html", f"has {compact} .project--compact cards, expected 3")
+
     if not only or only == "index.html":
         if "index.html" in pages and "hero__cursor" not in pages["index.html"].hidden_classes:
             fail("motion", "index.html", 'needs a .hero__cursor with aria-hidden="true"')
@@ -418,23 +461,17 @@ def check(redesign, only):
             if manifest.get(key, "").lower() != THEME_COLOR:
                 fail("theme-color", "images/favicon_logo/site.webmanifest", f"{key} is {manifest.get(key)}, expected {THEME_COLOR}")
 
-    # ---------- redirect ----------
+    # ---------- projects page ----------
+    # projects.html used to redirect to work.html; since the Projects spec
+    # (specs/2026-12-02-projects-design.md) it is a real, indexable page.
     if "projects.html" in targets:
         page = pages["projects.html"]
-        refresh = [m.get("content", "") for m in page.metas if m.get("http-equiv", "").lower() == "refresh"]
         robots = [m.get("content", "") for m in page.metas if m.get("name") == "robots"]
         canonical = [l.get("href") for l in page.links if l.get("rel") == "canonical"]
-        if refresh != ["0; url=work.html"]:
-            fail("redirect", "projects.html", f"meta refresh is {refresh}, expected ['0; url=work.html']")
-        if canonical != ["https://francescovolpe.com/work.html"]:
-            fail("redirect", "projects.html", f"canonical is {canonical}, expected work.html")
-        if robots != ["noindex"]:
-            fail("redirect", "projects.html", f"robots is {robots}, expected ['noindex']")
-    for name in targets:
-        if name == "projects.html":
-            continue
-        if any(strip_query(v.partition("#")[0]) == "projects.html" for _, _, v in pages[name].refs):
-            fail("redirect", name, "still links to projects.html")
+        if canonical != ["https://francescovolpe.com/projects.html"]:
+            fail("projects", "projects.html", f"canonical is {canonical}, expected projects.html")
+        if robots:
+            fail("projects", "projects.html", f"robots is {robots}, the page must be indexable")
 
     # ---------- indexing ----------
     # robots.txt, sitemap.xml, JSON-LD on the home, llms.txt and a 404 page

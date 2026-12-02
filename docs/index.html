@@ -57,8 +57,8 @@
     <link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Styles and script -->
-    <link rel="stylesheet" href="css/style.css?v=7">
-    <script src="js/main.js?v=7" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+    <script src="js/main.js?v=8" defer></script>
 </head>
 
 <body>
@@ -81,6 +81,7 @@
             <nav class="site-nav" id="site-menu" aria-label="Main">
                 <ul class="menu">
                     <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="projects.html">Projects</a></li>
                     <li><a href="work.html">Work</a></li>
                     <li><a href="education.html">Education</a></li>
                     <li><a href="about.html">About</a></li>
@@ -104,14 +105,14 @@
                     <div class="spec__row">
                         <dt>Latest</dt>
                         <dd>
-                            <a href="work.html#plastic-jumper">On-prem LLM knowledge system <span class="arrow" aria-hidden="true">→</span></a>
+                            <a href="projects.html#plastic-jumper">On-prem LLM knowledge system <span class="arrow" aria-hidden="true">→</span></a>
                             <span class="spec__meta">Plastic Jumper · internship · 10–11/2026</span>
                         </dd>
                     </div>
                     <div class="spec__row">
                         <dt>Building</dt>
                         <dd>
-                            <a href="https://treenkin.com/" target="_blank" rel="noopener noreferrer">Treenkin, AI-powered study app<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                            <a href="projects.html#treenkin">Treenkin, AI-powered study app <span class="arrow" aria-hidden="true">→</span></a>
                             <span class="spec__meta">treenkin.com · since 04/2026</span>
                         </dd>
                     </div>
@@ -140,47 +141,51 @@
             </div>
         </section>
 
-        <!-- Work: short version, details on work.html -->
-        <section class="sec" aria-labelledby="work-title">
+        <!-- Projects: compact cards, the case studies are on projects.html -->
+        <section class="sec" aria-labelledby="projects-title">
             <div class="container sec__inner">
                 <header class="sec__label">
-                    <h2 id="work-title">Work</h2>
-                    <p>selected</p>
+                    <h2 id="projects-title">Projects</h2>
+                    <p>built end to end</p>
                 </header>
                 <div class="sec__body">
-                    <ul class="rows">
-                        <li class="row">
-                            <div class="row__main">
-                                <h3 class="row__title"><a href="work.html#plastic-jumper">Internal knowledge system · Plastic Jumper <span class="arrow" aria-hidden="true">→</span></a></h3>
-                                <p>Natural-language search over company chats, emails and CRM records, answered by a local LLM.</p>
+                    <div class="projects-grid">
+                        <article class="project project--compact">
+                            <div class="project__media mini-flow" aria-hidden="true">
+                                <span class="mini-flow__src">discord · whatsapp · gmail · crm</span>
+                                <span class="mini-flow__arrow">↓ connectors · normalize</span>
+                                <span>llama.cpp <span class="mini-flow__dim">(on-prem)</span></span>
+                                <span class="mini-flow__arrow">↓</span>
+                                <span>answer in natural language</span>
                             </div>
-                            <div class="row__side">
-                                <p class="row__when"><time datetime="2026-10">10/2026</time> – <time datetime="2026-11">11/2026</time></p>
-                                <p>Python · llama.cpp · Podman</p>
+                            <div class="project__body">
+                                <h3 class="project__title"><a href="projects.html#plastic-jumper">Internal knowledge system <span class="arrow" aria-hidden="true">→</span></a></h3>
+                                <p class="project__sub">Natural-language search over company chats, emails and CRM records, answered by a local LLM.</p>
+                                <p class="project__meta">Plastic Jumper · <time datetime="2026-10">10</time>–<time datetime="2026-11">11/2026</time><br>Python · llama.cpp · Podman</p>
                             </div>
-                        </li>
-                        <li class="row">
-                            <div class="row__main">
-                                <h3 class="row__title"><a href="work.html#treenkin">Treenkin <span class="arrow" aria-hidden="true">→</span></a></h3>
-                                <p>AI-powered study web app: FastAPI backend and an LLM pipeline for task planning.</p>
+                        </article>
+                        <article class="project project--compact">
+                            <div class="project__media">
+                                <img src="images/projects/treenkin.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
                             </div>
-                            <div class="row__side">
-                                <p class="row__when"><time datetime="2026-04">04/2026</time> – now</p>
-                                <p>FastAPI · PostgreSQL · OpenAI API</p>
+                            <div class="project__body">
+                                <h3 class="project__title"><a href="projects.html#treenkin">Treenkin <span class="arrow" aria-hidden="true">→</span></a></h3>
+                                <p class="project__sub">AI-powered study web app: FastAPI backend and an LLM pipeline for task planning.</p>
+                                <p class="project__meta"><time datetime="2026-04">04/2026</time> – now<br>FastAPI · PostgreSQL · OpenAI API</p>
                             </div>
-                        </li>
-                        <li class="row">
-                            <div class="row__main">
-                                <h3 class="row__title"><a href="work.html#core">CORE <span class="arrow" aria-hidden="true">→</span></a></h3>
-                                <p>Showcase website for a bar in Cento (FE), delivered end to end.</p>
+                        </article>
+                        <article class="project project--compact">
+                            <div class="project__media">
+                                <img src="images/projects/core.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
                             </div>
-                            <div class="row__side">
-                                <p class="row__when"><time datetime="2026-07">07/2026</time> – <time datetime="2026-08">08/2026</time></p>
-                                <p>Sanity · Cloudflare</p>
+                            <div class="project__body">
+                                <h3 class="project__title"><a href="projects.html#core">CORE <span class="arrow" aria-hidden="true">→</span></a></h3>
+                                <p class="project__sub">Showcase website for a bar in Cento (FE), delivered end to end.</p>
+                                <p class="project__meta"><time datetime="2026-07">07</time>–<time datetime="2026-08">08/2026</time><br>Sanity · Cloudflare</p>
                             </div>
-                        </li>
-                    </ul>
-                    <p class="link-more"><a href="work.html">All work <span class="arrow" aria-hidden="true">→</span></a></p>
+                        </article>
+                    </div>
+                    <p class="link-more"><a href="projects.html">All projects <span class="arrow" aria-hidden="true">→</span></a></p>
                 </div>
             </div>
         </section>
