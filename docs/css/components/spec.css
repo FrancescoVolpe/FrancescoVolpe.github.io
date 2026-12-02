@@ -1,0 +1,47 @@
+/*
+** Spec sheet: key/value rows in mono (hero, skills, languages, contacts).
+** Markup: <dl class="spec"><div class="spec__row"><dt>…</dt><dd>…</dd></div></dl>
+*/
+
+.spec{
+    margin: 0;
+    border-top: 1px solid var(--color-rule);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+}
+
+.spec__row{
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 1em;
+    padding-block: 0.8em;
+    border-bottom: 1px solid var(--color-rule);
+}
+
+.spec dt{
+    color: var(--color-accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.spec dd{
+    margin: 0;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.spec dd a{
+    text-decoration: none;
+}
+
+.spec__meta{
+    display: block;
+    color: var(--color-text-3);
+}
+
+@media (max-width: 860px){
+    .spec__row{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.2em;
+    }
+}

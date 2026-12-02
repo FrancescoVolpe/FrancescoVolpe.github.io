@@ -99,3 +99,33 @@
         margin-bottom: 0;
     }
 }
+
+/* Expandable list inside a row (e.g. university subjects) */
+.row__details{
+    margin-bottom: 1em;
+}
+
+.row__details summary{
+    width: fit-content;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.row__details summary::-webkit-details-marker{
+    display: none;
+}
+
+.row__details summary::before{
+    content: "+ ";
+}
+
+.row__details[open] summary::before{
+    content: "− ";
+}
+
+.row__details .row__bullets{
+    margin-top: 0.8em;
+}
