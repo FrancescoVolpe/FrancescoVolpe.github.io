@@ -7,13 +7,13 @@
 
     <!-- Title, description and link preview -->
     <title>About | Francesco Volpe</title>
-    <meta name="description" content="Professional experience, education, certificates and languages of Francesco Volpe, Backend &amp; AI Developer from Ferrara, Italy.">
+    <meta name="description" content="About Francesco Volpe: from Physics to backend development and AI integration, plus the tools he works with.">
     <link rel="canonical" href="https://francescovolpe.com/about.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Francesco Volpe">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="About | Francesco Volpe">
-    <meta property="og:description" content="Professional experience, education, certificates and languages of Francesco Volpe, Backend &amp; AI Developer from Ferrara, Italy.">
+    <meta property="og:description" content="About Francesco Volpe: from Physics to backend development and AI integration, plus the tools he works with.">
     <meta property="og:url" content="https://francescovolpe.com/about.html">
     <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
     <meta name="twitter:card" content="summary">
@@ -66,133 +66,48 @@
     </header>
 
     <main id="main" tabindex="-1">
-        <section class="page-hero" aria-labelledby="page-title">
-            <div class="container">
-                <p class="eyebrow">About me</p>
-                <h1 id="page-title">Experience &amp; education</h1>
-                <p class="lead">I'm a curious person, always eager to learn something new. Here you can find my work experience, my education and the languages I speak.</p>
-            </div>
-        </section>
+        <header class="page-head container">
+            <h1 id="page-title">About</h1>
+        </header>
 
-        <!-- Professional experience -->
-        <section class="section" aria-labelledby="experience-title">
-            <div class="container">
-                <header class="section__header reveal">
-                    <h2 id="experience-title">Professional experience</h2>
-                </header>
-                <ol class="timeline">
-                    <li class="timeline__item reveal">
-                        <article class="card">
-                            <h3 class="timeline__title">Programming Internship</h3>
-                            <p class="timeline__org">Plastic Jumper</p>
-                            <p class="timeline__date"><time datetime="2026-10">10/2026</time> – <time datetime="2026-11">11/2026</time> · Ferrara, Italy</p>
-                            <p>Built an <strong>internal knowledge system</strong> that lets staff query company communications and records in natural language, fully on-premise:</p>
-                            <ul class="bullets">
-                                <li>Developed <strong>Python</strong> data connectors for Discord, WhatsApp Business, Gmail and the company CRM.</li>
-                                <li>Implemented a deterministic indexing and normalization layer that converts raw data into structured Markdown/YAML.</li>
-                                <li>Designed an LLM pipeline for summarization and retrieval using a local model on <strong>llama.cpp</strong>, keeping data in-house.</li>
-                                <li>Containerized all services with rootless <strong>Podman</strong> for a security-first deployment.</li>
-                            </ul>
-                            <ul class="tag-list" aria-label="Technologies"><li class="tag">Python</li><li class="tag">Local LLMs</li><li class="tag">llama.cpp</li><li class="tag">Podman</li></ul>
-                        </article>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <article class="card">
-                            <h3 class="timeline__title">Private Math Tutor</h3>
-                            <p class="timeline__org">Self-employed</p>
-                            <p class="timeline__date"><time datetime="2018-01">01/2018</time> – <time datetime="2019-06">06/2019</time> · Ferrara, Italy</p>
-                            <p>Private tutoring sessions in Math for students from elementary school up to University. I helped them improve their understanding of mathematical concepts with the method that fit each one best.</p>
-                        </article>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <article class="card">
-                            <h3 class="timeline__title">Pizza Rider &amp; Services</h3>
-                            <p class="timeline__org">Europizza2</p>
-                            <p class="timeline__date"><time datetime="2018-01">01/2018</time> – <time datetime="2018-04">04/2018</time> · Ferrara, Italy</p>
-                            <p>Cleaning and organizing, delivery within the fastest routes, client service.</p>
-                        </article>
-                    </li>
-                </ol>
+        <!-- Short story with portrait -->
+        <div class="container about-page__intro">
+            <div class="about-intro about-intro--large">
+                <img src="images/profile_picture.jpg" alt="Portrait of Francesco Volpe" width="640" height="640" decoding="async">
+                <div class="about-intro__text">
+                    <p>I'm Francesco, class '98, from Ferrara. I've always loved whatever has some complexity in itself: Math, Physics and coding. My background is in Physics at the University of Ferrara; today I'm focused on backend development and AI integration.</p>
+                    <p>I'm passionate about AI, especially with the expanding potential of the newer models, both cloud-based and local ones. LLMs are core tools in my day-to-day work, which is built upon critical thinking, thoughtful iterations and constant learning.</p>
+                </div>
             </div>
-        </section>
+        </div>
 
-        <!-- Education and training -->
-        <section class="section" aria-labelledby="education-title">
-            <div class="container">
-                <header class="section__header reveal">
-                    <h2 id="education-title">Education &amp; training</h2>
+        <!-- Skills -->
+        <section class="sec" aria-labelledby="skills-title">
+            <div class="container sec__inner">
+                <header class="sec__label">
+                    <h2 id="skills-title">Skills</h2>
+                    <p>what I work with</p>
                 </header>
-                <ol class="timeline">
-                    <li class="timeline__item reveal">
-                        <article class="card">
-                            <h3 class="timeline__title">Backend &amp; AI Developer</h3>
-                            <p class="timeline__org">IFTS course · Futura</p>
-                            <p class="timeline__date"><time datetime="2026-04">04/2026</time> – <time datetime="2027-02">02/2027</time> · San Giovanni in Persiceto (BO), Italy</p>
-                            <p><strong>800-hour</strong> IFTS specialization program focused on backend development and enterprise AI solutions. Training covers Python development, relational and NoSQL databases, REST APIs, Docker, workflow automation with n8n, and AI integration, combining software development fundamentals with hands-on project work.</p>
-                            <ul class="tag-list" aria-label="Course topics"><li class="tag">Python</li><li class="tag">SQL &amp; NoSQL</li><li class="tag">REST APIs</li><li class="tag">Docker</li><li class="tag">n8n</li><li class="tag">AI integration</li></ul>
-                        </article>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <article class="card">
-                            <h3 class="timeline__title">Physics – BSc studies</h3>
-                            <p class="timeline__org">University of Ferrara</p>
-                            <p class="timeline__date"><time datetime="2017-09">09/2017</time> – Present · Ferrara, Italy</p>
-                            <p>Completed <strong>108 ECTS credits</strong> toward a BSc in Physics, developing a strong foundation in mathematics, analytical problem-solving, statistics, and scientific programming.</p>
-                            <details class="details">
-                                <summary>Main subjects</summary>
-                                <ul class="bullets">
-                                    <li>Mathematical Analysis I &amp; II</li>
-                                    <li>Linear Algebra &amp; Geometry</li>
-                                    <li>Classical and Relativistic Mechanics</li>
-                                    <li>Statistics and Probability, Data Analysis</li>
-                                    <li>Laboratories and group projects (C, R, LaTeX)</li>
-                                </ul>
-                            </details>
-                        </article>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <article class="card">
-                            <h3 class="timeline__title">High School Diploma – Applied Sciences</h3>
-                            <p class="timeline__org">Liceo Scientifico "Antonio Roiti"</p>
-                            <p class="timeline__date"><time datetime="2012">2012</time> – <time datetime="2017">2017</time> · Ferrara, Italy</p>
-                            <p>Scientific high school with a focus on scientific subjects and Philosophy. Passionate about the latter, Math and Physics. Final grade: 70/100.</p>
-                        </article>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- Certificates and languages -->
-        <section class="section" aria-labelledby="more-title">
-            <div class="container">
-                <header class="section__header reveal">
-                    <h2 id="more-title">Certificates &amp; languages</h2>
-                </header>
-                <div class="grid grid--2" data-stagger>
-                    <div class="card reveal">
-                        <h3>Certificates</h3>
-                        <ul class="cert-list">
-                            <li>
-                                <strong>Workplace Health and Safety Training</strong>
-                                <span>General Training (4h) · Low-Risk Specific Training (4h)</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card reveal">
-                        <h3>Languages</h3>
-                        <dl class="lang-list">
-                            <div class="lang-item">
-                                <dt>Italian</dt>
-                                <dd>Native</dd>
-                                <dd class="meter" aria-hidden="true"><span style="--level: 100%;"></span></dd>
-                            </div>
-                            <div class="lang-item">
-                                <dt>English</dt>
-                                <dd>Fluent · C1</dd>
-                                <dd class="meter" aria-hidden="true"><span style="--level: 83%;"></span></dd>
-                            </div>
-                        </dl>
-                    </div>
+                <div class="sec__body">
+                    <dl class="spec spec--wide">
+                        <div class="spec__row">
+                            <dt>AI &amp; Automations</dt>
+                            <dd>AI Integration · n8n · OpenAI API · Local LLMs · Local Inference Engines · AI Workflow</dd>
+                        </div>
+                        <div class="spec__row">
+                            <dt>Backend &amp; Data</dt>
+                            <dd>REST APIs · FastAPI · Pydantic · SQLAlchemy · PostgreSQL · NoSQL databases</dd>
+                        </div>
+                        <div class="spec__row">
+                            <dt>Programming</dt>
+                            <dd>Python · Dart &amp; Flutter · Bash · C · R · LaTeX</dd>
+                        </div>
+                        <div class="spec__row">
+                            <dt>DevOps &amp; Tools</dt>
+                            <dd>Docker · Podman · Cloudflare · Postman · Git · GitHub Actions</dd>
+                        </div>
+                    </dl>
+                    <p class="link-more">Looking for experience or education? <a href="work.html">Work <span class="arrow" aria-hidden="true">→</span></a> · <a href="education.html">Education <span class="arrow" aria-hidden="true">→</span></a></p>
                 </div>
             </div>
         </section>
