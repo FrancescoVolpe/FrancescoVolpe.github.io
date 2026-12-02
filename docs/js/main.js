@@ -73,6 +73,24 @@
         });
     });
 
+    /* ---------- Diagrams print when they come into view ---------- */
+    // CSS hides the steps only under html.flow-ready, so without this
+    // script (or without IntersectionObserver) the diagrams stay visible.
+    const flows = document.querySelectorAll(".flow");
+
+    if (flows.length > 0 && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("flow-ready");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-in");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.25 });
+        flows.forEach((flow) => observer.observe(flow));
+    }
+
     /* ---------- Contact form ---------- */
     const form = document.getElementById("contact-form");
 

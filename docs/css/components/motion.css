@@ -159,3 +159,64 @@
 .row:has(.row__title a:hover, .row__title a:focus-visible) .row__main::before{
     transform: scaleY(1);
 }
+
+/* ---------- Every page opens by printing its first block, once ---------- */
+/* (projects spec 6.5) Work, Education, About: the first rows; Projects: the
+** first case study; Contact: the terminal, line by line. */
+
+@media (prefers-reduced-motion: no-preference){
+    .page-head + .sec .sec__body > .rows > .row:nth-child(-n+4),
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(-n+4),
+    .page-head + .sec .sec__body > .project:first-child,
+    .terminal__body > .terminal__line,
+    .terminal__body > .terminal__output{
+        animation: print-line 0.22s ease-out 150ms backwards;
+    }
+
+    .page-head + .sec .sec__body > .rows > .row:nth-child(2),
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(2){ animation-delay: 210ms; }
+    .page-head + .sec .sec__body > .rows > .row:nth-child(3),
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(3){ animation-delay: 270ms; }
+    .page-head + .sec .sec__body > .rows > .row:nth-child(4),
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(4){ animation-delay: 330ms; }
+
+    /* Terminal: each command and its output, in order */
+    .terminal__body > :nth-child(2){ animation-delay: 270ms; }
+    .terminal__body > :nth-child(3){ animation-delay: 390ms; }
+    .terminal__body > :nth-child(4){ animation-delay: 510ms; }
+    .terminal__body > :nth-child(5){ animation-delay: 630ms; }
+    .terminal__body > :nth-child(6){ animation-delay: 750ms; }
+    .terminal__body > :nth-child(n+7){ animation-delay: 800ms; }
+}
+
+/* ---------- Diagrams print step by step when they come into view ---------- */
+/* Hidden only under html.flow-ready, which main.js sets before observing:
+** without JS or IntersectionObserver the diagrams are simply there. */
+
+@media (prefers-reduced-motion: no-preference){
+    .flow-ready .flow:not(.is-in) .flow__step{
+        clip-path: inset(0 100% 0 0);
+    }
+
+    .flow.is-in .flow__step{
+        animation: print-line 0.25s ease-out 200ms backwards;
+    }
+
+    .flow.is-in .flow__step:nth-child(2){ animation-delay: 380ms; }
+    .flow.is-in .flow__step:nth-child(3){ animation-delay: 560ms; }
+    .flow.is-in .flow__step:nth-child(4){ animation-delay: 740ms; }
+    .flow.is-in .flow__step:nth-child(n+5){ animation-delay: 920ms; }
+
+    /* Home cards: the arrow leans toward the case study */
+    .project--compact:hover .arrow,
+    .project--compact:has(a:focus-visible) .arrow{
+        left: 3px;
+    }
+}
+
+@media print{
+    .flow .flow__step{
+        clip-path: none !important;
+        animation: none !important;
+    }
+}

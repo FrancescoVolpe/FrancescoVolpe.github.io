@@ -362,7 +362,7 @@ def check(redesign, only):
             spans = no_preference_spans(text)
             for m in re.finditer(r"(?<![-\w])animation(?:-name)?\s*:\s*([^;}]+)", text):
                 value = m.group(1).strip()
-                if value == "none" or re.search(r"\bblink\b", value):
+                if value.split()[0] == "none" or re.search(r"\bblink\b", value):
                     continue
                 if not any(a <= m.start() < b for a, b in spans):
                     fail("motion", rel, f"animation '{value}' runs even with reduce motion")
@@ -373,7 +373,9 @@ def check(redesign, only):
                  for m in re.finditer(r"([^{}@]+)\{([^{}]*)\}", text)]
         selectors = " ".join(sel for _, sel, _ in rules)
         # The micro-interactions the spec asks for
-        for needed in (".arrow", ".ext", ".menu__ext", ".row__main::before",
+        for needed in (".page-head + .sec", ".project:first-child", ".terminal__line",
+                       ".flow.is-in", ".project--compact:hover .arrow",
+                       ".arrow", ".ext", ".menu__ext", ".row__main::before",
                        ".menu a::after", ".footer-links a::after", ".hero__links a::after",
                        ".contact-links a::after", ".link-more a::after"):
             if needed not in selectors:
@@ -382,6 +384,9 @@ def check(redesign, only):
             # Keyboard users get the same feedback as mouse users
             if ":hover" in sel and ":focus-visible" not in sel:
                 fail("motion", "css/components/motion.css", f"'{sel}' reacts to :hover but not to :focus-visible")
+            # Diagrams are hidden only while waiting to print, never with reduce motion
+            if "flow-ready" in sel and not any(a <= pos < b for a, b in spans):
+                fail("motion", "css/components/motion.css", f"'{sel}' hides diagrams even with reduce motion")
             # Hover movements stop with reduce motion
             if ":hover" in sel and re.search(r"(?<![-\w])(left|top)\s*:|translate", body):
                 if not any(a <= pos < b for a, b in spans):
@@ -413,6 +418,16 @@ def check(redesign, only):
         compact = pages["index.html"].class_counts.get("project--compact", 0)
         if compact != 3:
             fail("projects", "index.html", f"has {compact} .project--compact cards, expected 3")
+
+    # Diagrams wait for main.js: without it (or without IntersectionObserver)
+    # nothing is hidden, and printing always shows them.
+    if not only and motion.is_file():
+        main_js = (DOCS / "js" / "main.js").read_text(encoding="utf-8")
+        if "flow-ready" not in main_js or "IntersectionObserver" not in main_js:
+            fail("motion", "js/main.js", "does not set flow-ready with an IntersectionObserver")
+        motion_text = motion.read_text(encoding="utf-8")
+        if not re.search(r"@media\s+print[^{]*\{[^@]*\.flow__step", motion_text):
+            fail("motion", "css/components/motion.css", "diagrams are not forced visible in print")
 
     if not only or only == "index.html":
         if "index.html" in pages and "hero__cursor" not in pages["index.html"].hidden_classes:
