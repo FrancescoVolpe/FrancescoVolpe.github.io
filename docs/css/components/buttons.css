@@ -31,3 +31,12 @@
 .btn[hidden]{
     display: none;
 }
+
+/* Message next to a "copy" button (must share the button's parent, see main.js) */
+.copy-status{
+    display: block;
+    min-height: 1.5em;
+    color: var(--color-success);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}

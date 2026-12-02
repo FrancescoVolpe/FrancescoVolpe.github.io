@@ -94,14 +94,6 @@
     vertical-align: 0.4em;
 }
 
-.copy-status{
-    display: block;
-    min-height: 1.5em;
-    color: var(--color-success);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-}
-
 .contact-links{
     display: flex;
     flex-wrap: wrap;
