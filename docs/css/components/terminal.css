@@ -86,33 +86,6 @@
     animation: blink 1s steps(1) 5;
 }
 
-.copy-btn{
-    min-height: 32px;
-    margin-left: 6px;
-    padding: 4px 12px;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--color-text);
-    font-family: var(--font-main);
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: border-color var(--transition-fast), color var(--transition-fast);
-}
-
-.copy-btn:hover{
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-}
-
-.copy-status{
-    display: block;
-    color: var(--color-success);
-    font-family: var(--font-main);
-    font-size: 0.85rem;
-}
-
 .social-links{
     display: grid;
     gap: 10px;
