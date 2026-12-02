@@ -107,9 +107,10 @@ La pagina Lovelace segnala che la palette "non passa AA", ma la coppia che non p
 
 ### Spazi e griglia
 
-- Contenitore: si tengono `--container: 1120px` e `--gutter: clamp(16px, 5vw, 48px)`.
+- Contenitore fluido (opzione B scelta da Francesco dopo il confronto a 1920px): `--container: 1680px`, `--gutter: clamp(16px, 6vw, 120px)`. Sopra i 1280px il testo cresce con lo schermo: `html { font-size: clamp(16px, 0.45vw + 10.2px, 19px) }` (16px a 1280, ~18.8px a 1920), così il layout mantiene le proporzioni e riempie gli schermi grandi.
+- Su mobile più respiro verticale: 56px tra le sezioni, ~1.9em tra le righe.
 - **Griglia di sezione**, uguale su ogni pagina:
-  - colonna etichetta da ~12em + colonna contenuto, `gap` ~2em;
+  - colonna etichetta da ~14em + colonna contenuto, `gap` ~2em;
   - ogni sezione è separata dalla precedente da una linea `1px solid var(--color-rule)`, con padding verticale ~4.5em;
   - nella colonna etichetta c'è l'`h2` della sezione (mono, maiuscolo, accento, per esempio "WORK") con sotto, opzionale, una riga mono in `--color-text-3` (per esempio "selected").
 - Sotto 860px (il breakpoint attuale) la griglia diventa una colonna sola, con l'etichetta sopra il contenuto.

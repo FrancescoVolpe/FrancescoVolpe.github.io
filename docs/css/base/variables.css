@@ -29,8 +29,8 @@
     --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
     /* Layout */
-    --container: 1120px;
-    --gutter: clamp(16px, 5vw, 48px);
+    --container: 1680px;            /* fluid: fills large screens */
+    --gutter: clamp(16px, 6vw, 120px);
     --header-height: 64px;
 
     /* Motion: color changes only */

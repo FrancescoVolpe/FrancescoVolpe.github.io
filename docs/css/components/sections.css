@@ -25,9 +25,9 @@
 
 .sec__inner{
     display: grid;
-    grid-template-columns: 12em minmax(0, 1fr);
+    grid-template-columns: 14em minmax(0, 1fr);
     gap: 2em;
-    padding-block: clamp(40px, 6vw, 72px);
+    padding-block: clamp(56px, 6vw, 96px);
 }
 
 .sec__label h2{
@@ -71,6 +71,6 @@
 @media (max-width: 860px){
     .sec__inner{
         grid-template-columns: minmax(0, 1fr);
-        gap: 1.25em;
+        gap: 1.5em;
     }
 }
