@@ -122,6 +122,16 @@ class Page(HTMLParser):
         self.text.append(data)
 
 
+def contrast(fg, bg):
+    """WCAG contrast ratio between two #rrggbb colors."""
+    def luminance(hex_color):
+        channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    hi, lo = sorted((luminance(fg), luminance(bg)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
 def parse(path):
     page = Page()
     page.feed(path.read_text(encoding="utf-8"))
@@ -200,6 +210,21 @@ def check(redesign, only):
             if not m or m.group(1).strip().lower() != value:
                 found = m.group(1).strip() if m else "missing"
                 fail("tokens", "css/base/variables.css", f"{token} is {found}, expected {value}")
+
+    # ---------- field-contrast ----------
+    # Form field borders identify the field: WCAG 1.4.11 asks 3:1 against the page.
+    if not only:
+        variables = (CSS_DIR / "base" / "variables.css").read_text(encoding="utf-8")
+        values = dict(re.findall(r"(--color-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})", variables))
+        forms = re.sub(r"/\*.*?\*/", "", (CSS_DIR / "components" / "forms.css").read_text(encoding="utf-8"), flags=re.S)
+        for selector, body in re.findall(r"([^{}]+)\{([^}]*)\}", forms):
+            selector = " ".join(selector.split())
+            if not selector.startswith(".field") or "error" in selector:
+                continue
+            for prop, token in re.findall(r"(border(?:-color)?)\s*:[^;]*var\((--color-[a-z0-9-]+)\)", body):
+                ratio = contrast(values.get(token, "#000000"), values.get("--color-bg", "#000000"))
+                if ratio < 3:
+                    fail("field-contrast", "css/components/forms.css", f"{selector} {prop} uses {token} ({ratio:.2f}:1 on --color-bg, needs 3:1)")
 
     # ---------- banned-css ----------
     if not only:
