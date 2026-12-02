@@ -1,0 +1,101 @@
+/*
+** Rows: one entry per line (work, education, projects, certificates).
+** Title, subtitle and body on the left; dates, place and stack in mono on the right.
+*/
+
+.rows{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15em;
+    gap: 1em 3em;
+    padding-block: 1.6em;
+    border-bottom: 1px solid var(--color-rule);
+}
+
+.row:first-child{
+    padding-top: 0;
+}
+
+.row__title{
+    margin: 0 0 0.15em;
+    font-size: 1.25rem;
+}
+
+.row__title a{
+    text-decoration: none;
+}
+
+.row__sub{
+    margin-bottom: 0.7em;
+    color: var(--color-text-2);
+}
+
+.row__main > p:not(.row__sub){
+    max-width: 40em;
+    color: var(--color-text-2);
+}
+
+.row__main > :last-child{
+    margin-bottom: 0;
+}
+
+.row__bullets{
+    max-width: 40em;
+    margin: 0 0 1em;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-2);
+}
+
+.row__bullets li{
+    position: relative;
+    padding-left: 1.2em;
+    margin-bottom: 0.35em;
+}
+
+.row__bullets li::before{
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--color-text-3);
+}
+
+.row__side{
+    color: var(--color-text-3);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+.row__side p{
+    margin: 0;
+}
+
+.row__side .row__when{
+    margin-bottom: 0.6em;
+    color: var(--color-text-2);
+}
+
+@media (max-width: 860px){
+    .row{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4em;
+    }
+
+    /* Dates and stack move above the title, on one line */
+    .row__side{
+        order: -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1em;
+    }
+
+    .row__side .row__when{
+        margin-bottom: 0;
+    }
+}

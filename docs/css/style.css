@@ -23,6 +23,7 @@
 /* Reusable components */
 @import url("components/buttons.css?v=6");
 @import url("components/sections.css?v=6");
+@import url("components/rows.css?v=6");
 @import url("components/cards.css?v=6");
 @import url("components/tags.css?v=6");
 @import url("components/timeline.css?v=6");
@@ -33,6 +34,5 @@
 /* Single pages */
 @import url("pages/home.css?v=6");
 @import url("pages/about.css?v=6");
-@import url("pages/projects.css?v=6");
 @import url("pages/contact.css?v=6");
 @import url("pages/legal.css?v=6");
