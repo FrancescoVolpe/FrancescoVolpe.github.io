@@ -117,6 +117,8 @@ La pagina Lovelace segnala che la palette "non passa AA", ma la coppia che non p
 
 ### Movimento
 
+> Aggiornato il 2026-12-02: il movimento ora segue `specs/2026-12-02-motion-design.md` (hero "stampata" e micro-interazioni). I punti sotto restano come storia della prima versione.
+
 - Nessuna animazione d'ingresso. Si tolgono i keyframe `fade-up` e `logo-in`, la classe `.reveal`, `data-stagger`, `.hover-lift` e il relativo codice in `main.js`.
 - L'unica animazione rimasta è il cursore del terminale (keyframe `blink`, spostato in `terminal.css`), che lampeggia 5 volte e poi si ferma, come oggi (WCAG 2.2.2).
 - Le uniche transizioni sono i cambi di colore all'hover (~150ms). Resta il blocco `prefers-reduced-motion` in `global.css`.

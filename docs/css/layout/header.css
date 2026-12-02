@@ -87,6 +87,7 @@
     width: 20px;
     height: 2px;
     background: var(--color-text);
+    transition: transform var(--transition-move), opacity var(--transition-fast);
 }
 
 .menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1){
@@ -134,10 +135,17 @@
         background: var(--color-bg);
         border-bottom: 1px solid var(--color-rule);
         visibility: hidden;
+        opacity: 0;
+        transform: translateY(-6px);
+        /* visibility waits for the fade, so the closed panel leaves the tab order */
+        transition: opacity var(--transition-move), transform var(--transition-move), visibility 0s linear 0.2s;
     }
 
     .js .site-nav.is-open{
         visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-delay: 0s;
     }
 
     .js .menu{

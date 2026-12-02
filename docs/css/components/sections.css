@@ -64,9 +64,7 @@
     text-decoration: none;
 }
 
-.link-more a:hover{
-    text-decoration: underline;
-}
+/* On hover the underline grows from the left: see motion.css */
 
 @media (max-width: 860px){
     .sec__inner{

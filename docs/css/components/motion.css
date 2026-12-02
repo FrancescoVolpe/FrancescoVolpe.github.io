@@ -44,3 +44,118 @@
         animation-delay: 480ms;
     }
 }
+
+/* ---------- Arrows lean toward where the link goes ---------- */
+/* position + left/top, not transform: the spans are inline and .ext keeps
+** its leading space, which an inline-block would drop. */
+
+.arrow,
+.ext,
+.menu__ext{
+    position: relative;
+    left: 0;
+    top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference){
+    .arrow,
+    .ext,
+    .menu__ext{
+        transition: left var(--transition-move), top var(--transition-move);
+    }
+
+    a:hover .arrow,
+    a:focus-visible .arrow,
+    .btn:hover .arrow,
+    .btn:focus-visible .arrow{
+        left: 3px;
+    }
+
+    a:hover .ext,
+    a:focus-visible .ext,
+    a:hover .menu__ext,
+    a:focus-visible .menu__ext{
+        left: 2px;
+        top: -2px;
+    }
+}
+
+/* ---------- Navigation links: the underline grows from the left ---------- */
+
+.menu a,
+.footer-links a,
+.hero__links a,
+.contact-links a,
+.link-more a{
+    position: relative;
+}
+
+.menu a::after,
+.footer-links a::after,
+.hero__links a::after,
+.contact-links a::after,
+.link-more a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--underline-bottom, -3px);
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-move);
+}
+
+.menu a{
+    --underline-bottom: 5px;    /* inside the 8px padding */
+}
+
+.footer-links a{
+    --underline-bottom: 3px;    /* inside the 6px padding */
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after,
+.footer-links a:hover::after,
+.footer-links a:focus-visible::after,
+.hero__links a:hover::after,
+.hero__links a:focus-visible::after,
+.contact-links a:hover::after,
+.contact-links a:focus-visible::after,
+.link-more a:hover::after,
+.link-more a:focus-visible::after{
+    transform: scaleX(1);
+}
+
+/* Phone panel: full-width rows, the line would cross the whole screen */
+@media (max-width: 860px){
+    .js .menu a::after{
+        display: none;
+    }
+}
+
+/* ---------- Rows: an accent bar marks the entry whose link is active ---------- */
+/* Only when the title link itself is hovered or focused: the bar never
+** promises a click where there is none. */
+
+.row__main{
+    position: relative;
+}
+
+.row__main::before{
+    content: "";
+    position: absolute;
+    top: 0.2em;
+    bottom: 0.2em;
+    left: -0.9em;
+    width: 2px;
+    background: var(--color-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--transition-move);
+}
+
+.row:has(.row__title a:hover, .row__title a:focus-visible) .row__main::before{
+    transform: scaleY(1);
+}

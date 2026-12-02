@@ -351,6 +351,26 @@ def check(redesign, only):
                     continue
                 if not any(a <= m.start() < b for a, b in spans):
                     fail("motion", rel, f"animation '{value}' runs even with reduce motion")
+    if not only and motion.is_file():
+        text = re.sub(r"/\*.*?\*/", "", motion.read_text(encoding="utf-8"), flags=re.S)
+        spans = no_preference_spans(text)
+        rules = [(m.start(), " ".join(m.group(1).split()), m.group(2))
+                 for m in re.finditer(r"([^{}@]+)\{([^{}]*)\}", text)]
+        selectors = " ".join(sel for _, sel, _ in rules)
+        # The micro-interactions the spec asks for
+        for needed in (".arrow", ".ext", ".menu__ext", ".row__main::before",
+                       ".menu a::after", ".footer-links a::after", ".hero__links a::after",
+                       ".contact-links a::after", ".link-more a::after"):
+            if needed not in selectors:
+                fail("motion", "css/components/motion.css", f"no rule for {needed}")
+        for pos, sel, body in rules:
+            # Keyboard users get the same feedback as mouse users
+            if ":hover" in sel and ":focus-visible" not in sel:
+                fail("motion", "css/components/motion.css", f"'{sel}' reacts to :hover but not to :focus-visible")
+            # Hover movements stop with reduce motion
+            if ":hover" in sel and re.search(r"(?<![-\w])(left|top)\s*:|translate", body):
+                if not any(a <= pos < b for a, b in spans):
+                    fail("motion", "css/components/motion.css", f"'{sel}' moves even with reduce motion")
     if not only or only == "index.html":
         if "index.html" in pages and "hero__cursor" not in pages["index.html"].hidden_classes:
             fail("motion", "index.html", 'needs a .hero__cursor with aria-hidden="true"')
