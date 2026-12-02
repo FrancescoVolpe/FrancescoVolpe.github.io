@@ -178,7 +178,7 @@ projects.html   diventa una pagina di rinvio a work.html
 
 **ABOUT**: foto quadrata (`images/profile_picture.jpg`, senza cerchio né anello) da ~11em, accanto a un testo breve preso da quello attuale: "I'm Francesco, class '98, from Ferrara. I've always loved whatever has some complexity in itself: Math, Physics and coding. Today I'm focused on backend development and AI integration." Sotto, "more about me →" che porta ad `about.html`.
 
-**CONTACT** (sotto l'etichetta: "say hi"):
+**CONTACT** (solo l'etichetta, senza sotto-etichetta):
 - l'indirizzo email grande (~2.6rem, peso 600) come link mailto, con accanto il bottone "copy" (riusa `data-copy` e la logica già presente in `main.js`, compreso lo stato `aria-live`);
 - sotto, una riga mono: `linkedin ↗ · github ↗ · x ↗ · message form →` (l'ultimo porta a `contact.html#contact-form`).
 
