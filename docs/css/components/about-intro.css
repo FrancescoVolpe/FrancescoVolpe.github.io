@@ -36,7 +36,9 @@
         gap: 1.5em;
     }
 
+    /* Portrait centered on phones, text stays left-aligned */
     .about-intro img{
         max-width: 11em;
+        justify-self: center;
     }
 }

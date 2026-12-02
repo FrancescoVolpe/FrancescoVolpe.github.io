@@ -45,10 +45,10 @@ BANNED_CLASSES = {
 }
 
 NAV_HREFS = [
-    "work.html", "education.html", "about.html", "contact.html",
+    "index.html", "work.html", "education.html", "about.html", "contact.html",
     "https://github.com/FrancescoVolpe",
 ]
-NAV_PAGES = {"work.html", "education.html", "about.html", "contact.html"}
+NAV_PAGES = {"index.html", "work.html", "education.html", "about.html", "contact.html"}
 THEME_COLOR = "#1d1f28"
 AVAILABILITY = re.compile(r"open to (work|backend)|available from", re.I)
 ABSOLUTE = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
