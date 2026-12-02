@@ -70,6 +70,8 @@ class Page(HTMLParser):
         self.nav_current = []   # hrefs with aria-current="page" inside the nav
         self.main_hrefs = []    # hrefs inside <main>
         self.text = []
+        self.jsonld = []        # contents of <script type="application/ld+json">
+        self._in_jsonld = False
         self._nav_depth = 0
         self._main_depth = 0
         self._stack = []
@@ -86,6 +88,9 @@ class Page(HTMLParser):
             self.has_stagger = True
         if tag == "h1":
             self.h1 += 1
+        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
+            self._in_jsonld = True
+            self.jsonld.append("")
         if tag == "meta":
             self.metas.append(a)
         if tag == "link":
@@ -111,6 +116,8 @@ class Page(HTMLParser):
                 self.main_hrefs.append(a["href"])
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self._in_jsonld = False
         if self._stack and self._stack[-1] == tag:
             self._stack.pop()
         if tag == "nav" and self._nav_depth:
@@ -119,6 +126,9 @@ class Page(HTMLParser):
             self._main_depth -= 1
 
     def handle_data(self, data):
+        if self._in_jsonld:
+            self.jsonld[-1] += data
+            return
         self.text.append(data)
 
 
@@ -130,6 +140,72 @@ def contrast(fg, bg):
         return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
     hi, lo = sorted((luminance(fg), luminance(bg)), reverse=True)
     return (hi + 0.05) / (lo + 0.05)
+
+
+SITE = "https://francescovolpe.com/"
+NOT_INDEXED = {"projects.html", "404.html"}
+
+
+def canonical_of(page):
+    return next((l.get("href") for l in page.links if l.get("rel") == "canonical"), None)
+
+
+def check_indexing(pages, fail):
+    """Files that let search engines and AI crawlers find and understand the site."""
+    import xml.etree.ElementTree as ET
+
+    robots = DOCS / "robots.txt"
+    if not robots.is_file():
+        fail("indexing", "robots.txt", "missing")
+    else:
+        text = robots.read_text(encoding="utf-8")
+        if "User-agent: *" not in text:
+            fail("indexing", "robots.txt", "has no 'User-agent: *' group")
+        if re.search(r"^\s*Disallow:\s*/\s*$", text, re.M):
+            fail("indexing", "robots.txt", "blocks the whole site")
+        if f"Sitemap: {SITE}sitemap.xml" not in text:
+            fail("indexing", "robots.txt", f"does not point to {SITE}sitemap.xml")
+
+    sitemap = DOCS / "sitemap.xml"
+    expected = {canonical_of(p) for n, p in pages.items() if n not in NOT_INDEXED}
+    if not sitemap.is_file():
+        fail("indexing", "sitemap.xml", "missing")
+    else:
+        try:
+            root = ET.parse(sitemap).getroot()
+            ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            listed = {loc.text.strip() for loc in root.findall("s:url/s:loc", ns)}
+            if listed != expected:
+                fail("indexing", "sitemap.xml", f"missing {sorted(expected - listed)}, extra {sorted(listed - expected)}")
+        except ET.ParseError as err:
+            fail("indexing", "sitemap.xml", f"is not valid XML: {err}")
+
+    people = []
+    for block in pages["index.html"].jsonld:
+        try:
+            data = json.loads(block)
+        except json.JSONDecodeError as err:
+            fail("indexing", "index.html", f"JSON-LD is not valid JSON: {err}")
+            continue
+        items = data.get("@graph", [data]) if isinstance(data, dict) else data
+        people += [i for i in items if isinstance(i, dict) and i.get("@type") == "Person"]
+    if not any(p.get("name") == "Francesco Volpe" for p in people):
+        fail("indexing", "index.html", "has no JSON-LD Person named Francesco Volpe")
+
+    llms = DOCS / "llms.txt"
+    if not llms.is_file():
+        fail("indexing", "llms.txt", "missing")
+    else:
+        text = llms.read_text(encoding="utf-8")
+        if not text.startswith("# "):
+            fail("indexing", "llms.txt", "must start with a '# ' title")
+        for url in re.findall(r"\]\((" + re.escape(SITE) + r"[^)]*)\)", text):
+            page = url[len(SITE):].split("#")[0] or "index.html"
+            if page not in pages:
+                fail("indexing", "llms.txt", f"links to missing page {url}")
+
+    if "404.html" not in pages:
+        fail("indexing", "404.html", "missing")
 
 
 def parse(path):
@@ -161,6 +237,9 @@ def check(redesign, only):
                 continue
             path_part, _, frag = value.partition("#")
             path_part = strip_query(path_part)
+            if path_part.startswith("/"):
+                # root-relative (used by 404.html): "/" is the home page
+                path_part = path_part.lstrip("/") or "index.html"
             target = name if not path_part else path_part
             if path_part and not (DOCS / path_part).is_file():
                 fail("links", name, f"<{tag} {attr}=\"{value}\"> points to a missing file")
@@ -265,7 +344,8 @@ def check(redesign, only):
         if name == "projects.html":
             continue
         page = pages[name]
-        if page.nav_hrefs != NAV_HREFS:
+        nav = [h.lstrip("/") if h.startswith("/") else h for h in (page.nav_hrefs or [])]
+        if nav != NAV_HREFS:
             fail("nav", name, f"nav#site-menu links are {page.nav_hrefs}, expected {NAV_HREFS}")
         expected_current = [name] if name in NAV_PAGES else []
         if page.nav_current != expected_current:
@@ -299,6 +379,11 @@ def check(redesign, only):
             continue
         if any(strip_query(v.partition("#")[0]) == "projects.html" for _, _, v in pages[name].refs):
             fail("redirect", name, "still links to projects.html")
+
+    # ---------- indexing ----------
+    # robots.txt, sitemap.xml, JSON-LD on the home, llms.txt and a 404 page
+    if not only:
+        check_indexing(pages, fail)
 
     # ---------- about-backlinks ----------
     if "about.html" in targets:
