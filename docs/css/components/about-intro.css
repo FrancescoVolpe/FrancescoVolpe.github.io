@@ -1,5 +1,5 @@
 /*
-** Portrait next to a short text (home "About" and the About page).
+** Portrait next to a short text (home "About").
 */
 
 .about-intro{
@@ -7,10 +7,6 @@
     grid-template-columns: 11em minmax(0, 1fr);
     gap: 2.5em;
     align-items: start;
-}
-
-.about-intro--large{
-    grid-template-columns: 18em minmax(0, 1fr);
 }
 
 .about-intro img{
@@ -30,8 +26,7 @@
 }
 
 @media (max-width: 860px){
-    .about-intro,
-    .about-intro--large{
+    .about-intro{
         grid-template-columns: minmax(0, 1fr);
         gap: 1.5em;
     }

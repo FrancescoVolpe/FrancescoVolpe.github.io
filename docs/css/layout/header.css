@@ -49,7 +49,6 @@
     padding-block: 8px;
     color: var(--color-text-3);
     text-decoration: none;
-    text-transform: lowercase;
 }
 
 .menu a:hover{

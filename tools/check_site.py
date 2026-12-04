@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CSS_DIR = DOCS / "css"
 
-EXPECTED_VERSION = "8"
+EXPECTED_VERSION = "9"
 
 TOKENS = {
     "--color-bg": "#1d1f28",
@@ -45,10 +45,16 @@ BANNED_CLASSES = {
 }
 
 NAV_HREFS = [
-    "index.html", "projects.html", "work.html", "education.html", "about.html", "contact.html",
+    "index.html", "projects.html", "experience.html", "contact.html",
     "https://github.com/FrancescoVolpe",
 ]
-NAV_PAGES = {"index.html", "projects.html", "work.html", "education.html", "about.html", "contact.html"}
+NAV_PAGES = {"index.html", "projects.html", "experience.html", "contact.html"}
+# Pages that moved: they only send old links on (meta refresh), outside the nav
+REDIRECTS = {
+    "work.html": ("experience.html#work", "https://francescovolpe.com/experience.html"),
+    "education.html": ("experience.html#education", "https://francescovolpe.com/experience.html"),
+    "about.html": ("index.html#about", "https://francescovolpe.com/"),
+}
 THEME_COLOR = "#1d1f28"
 AVAILABILITY = re.compile(r"open to (work|backend)|available from", re.I)
 ABSOLUTE = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
@@ -377,7 +383,7 @@ def check(redesign, only):
                        ".flow.is-in", ".project--compact:hover .arrow",
                        ".arrow", ".ext", ".menu__ext", ".row__main::before",
                        ".menu a::after", ".footer-links a::after", ".hero__links a::after",
-                       ".contact-links a::after", ".link-more a::after"):
+                       ".link-more a::after"):
             if needed not in selectors:
                 fail("motion", "css/components/motion.css", f"no rule for {needed}")
         for pos, sel, body in rules:
@@ -455,7 +461,7 @@ def check(redesign, only):
 
     # ---------- nav ----------
     for name in targets:
-        if name == "projects.html":
+        if pages[name].refresh:
             continue
         page = pages[name]
         nav = [h.lstrip("/") if h.startswith("/") else h for h in (page.nav_hrefs or [])]
@@ -493,12 +499,23 @@ def check(redesign, only):
     if not only:
         check_indexing(pages, fail)
 
-    # ---------- about-backlinks ----------
-    if "about.html" in targets:
-        hrefs = pages["about.html"].main_hrefs
-        for wanted in ("work.html", "education.html"):
-            if wanted not in hrefs:
-                fail("about-backlinks", "about.html", f"<main> has no link to {wanted}")
+    # ---------- redirects ----------
+    # Work and Education became experience.html, About moved to the home page:
+    # the old URLs stay as redirects, out of the index.
+    for name, (target, canonical) in REDIRECTS.items():
+        if name not in targets:
+            continue
+        page = pages.get(name)
+        if page is None:
+            fail("redirects", name, "missing: old links would end on the 404 page")
+            continue
+        refresh = [m.get("content", "") for m in page.metas if (m.get("http-equiv") or "").lower() == "refresh"]
+        if refresh != [f"0; url={target}"]:
+            fail("redirects", name, f"meta refresh is {refresh}, expected ['0; url={target}']")
+        if canonical_of(page) != canonical:
+            fail("redirects", name, f"canonical is {canonical_of(page)}, expected {canonical}")
+        if [m.get("content") for m in page.metas if m.get("name") == "robots"] != ["noindex"]:
+            fail("redirects", name, "needs <meta name=\"robots\" content=\"noindex\">")
 
     # ---------- availability ----------
     for name in targets:

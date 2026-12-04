@@ -4,34 +4,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://francescovolpe.com/</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-04</lastmod>
     </url>
     <url>
         <loc>https://francescovolpe.com/projects.html</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-04</lastmod>
     </url>
     <url>
-        <loc>https://francescovolpe.com/work.html</loc>
-        <lastmod>2026-12-02</lastmod>
-    </url>
-    <url>
-        <loc>https://francescovolpe.com/education.html</loc>
-        <lastmod>2026-12-02</lastmod>
-    </url>
-    <url>
-        <loc>https://francescovolpe.com/about.html</loc>
-        <lastmod>2026-12-02</lastmod>
+        <loc>https://francescovolpe.com/experience.html</loc>
+        <lastmod>2026-12-04</lastmod>
     </url>
     <url>
         <loc>https://francescovolpe.com/contact.html</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-04</lastmod>
     </url>
     <url>
         <loc>https://francescovolpe.com/privacy.html</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-04</lastmod>
     </url>
     <url>
         <loc>https://francescovolpe.com/accessibility.html</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-04</lastmod>
     </url>
 </urlset>

@@ -1,7 +1,0 @@
-/*
-** Style for the about.html page
-*/
-
-.about-page__intro{
-    padding-bottom: clamp(40px, 6vw, 72px);
-}

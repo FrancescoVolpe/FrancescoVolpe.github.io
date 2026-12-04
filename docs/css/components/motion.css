@@ -37,11 +37,9 @@
     .hero__spec .spec__row:nth-child(2){ animation-delay: 210ms; }
     .hero__spec .spec__row:nth-child(3){ animation-delay: 270ms; }
     .hero__spec .spec__row:nth-child(4){ animation-delay: 330ms; }
-    .hero__spec .spec__row:nth-child(5){ animation-delay: 390ms; }
-    .hero__spec .spec__row:nth-child(6){ animation-delay: 450ms; }
 
     .hero__links{
-        animation-delay: 480ms;
+        animation-delay: 390ms;
     }
 }
 
@@ -85,7 +83,6 @@
 .menu a,
 .footer-links a,
 .hero__links a,
-.contact-links a,
 .link-more a{
     position: relative;
 }
@@ -93,7 +90,6 @@
 .menu a::after,
 .footer-links a::after,
 .hero__links a::after,
-.contact-links a::after,
 .link-more a::after{
     content: "";
     position: absolute;
@@ -121,8 +117,6 @@
 .footer-links a:focus-visible::after,
 .hero__links a:hover::after,
 .hero__links a:focus-visible::after,
-.contact-links a:hover::after,
-.contact-links a:focus-visible::after,
 .link-more a:hover::after,
 .link-more a:focus-visible::after{
     transform: scaleX(1);
@@ -161,14 +155,12 @@
 }
 
 /* ---------- Every page opens by printing its first block, once ---------- */
-/* (projects spec 6.5) Work, Education: the first rows; About: the paragraphs
-** of the intro (the portrait stays, like the title); Projects: the first case
+/* (projects spec 6.5) Experience: the first rows; Projects: the first case
 ** study; Contact: the terminal, line by line. */
 
 @media (prefers-reduced-motion: no-preference){
     .page-head + .sec .sec__body > .rows > .row:nth-child(-n+4),
     .page-head + .sec .sec__body > .spec > .spec__row:nth-child(-n+4),
-    .page-head + .about-page__intro .about-intro__text > p:nth-child(-n+4),
     .page-head + .sec .sec__body > .project:first-child,
     .terminal__body > .terminal__line,
     .terminal__body > .terminal__output,
@@ -177,14 +169,11 @@
     }
 
     .page-head + .sec .sec__body > .rows > .row:nth-child(2),
-    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(2),
-    .page-head + .about-page__intro .about-intro__text > p:nth-child(2){ animation-delay: 210ms; }
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(2){ animation-delay: 210ms; }
     .page-head + .sec .sec__body > .rows > .row:nth-child(3),
-    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(3),
-    .page-head + .about-page__intro .about-intro__text > p:nth-child(3){ animation-delay: 270ms; }
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(3){ animation-delay: 270ms; }
     .page-head + .sec .sec__body > .rows > .row:nth-child(4),
-    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(4),
-    .page-head + .about-page__intro .about-intro__text > p:nth-child(4){ animation-delay: 330ms; }
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(4){ animation-delay: 330ms; }
 
     /* Terminal: each command and its output, in order, 80ms apart */
     .terminal__body > :nth-child(2){ animation-delay: 230ms; }

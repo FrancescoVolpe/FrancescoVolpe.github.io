@@ -3,131 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add("js");</script>
-
-    <!-- Title, description and link preview -->
-    <title>About | Francesco Volpe</title>
-    <meta name="description" content="About Francesco Volpe: from Physics to backend development and AI integration, plus the tools he works with.">
-    <link rel="canonical" href="https://francescovolpe.com/about.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Francesco Volpe">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="About | Francesco Volpe">
-    <meta property="og:description" content="About Francesco Volpe: from Physics to backend development and AI integration, plus the tools he works with.">
-    <meta property="og:url" content="https://francescovolpe.com/about.html">
-    <meta property="og:image" content="https://francescovolpe.com/images/logo.png">
-    <meta name="twitter:card" content="summary">
+    <!-- This page moved: the About text and the skills are on the home page. Old links keep working: the script carries the #anchor along, the meta refresh covers no-JS. -->
+    <title>Moved to Home | Francesco Volpe</title>
+    <script>location.replace("index.html#about");</script>
+    <meta http-equiv="refresh" content="0; url=index.html#about">
+    <link rel="canonical" href="https://francescovolpe.com/">
+    <meta name="robots" content="noindex">
     <meta name="theme-color" content="#1d1f28">
     <meta name="color-scheme" content="dark">
-
-    <!-- Favicons -->
     <link rel="icon" href="images/favicon_logo/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-32x32.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="images/favicon_logo/favicon-16x16.png" sizes="16x16">
-    <link rel="apple-touch-icon" href="images/favicon_logo/apple-touch-icon.png">
-    <link rel="manifest" href="images/favicon_logo/site.webmanifest">
-
-    <!-- Fonts hosted on this site: no requests to third parties (GDPR) -->
-    <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-
-    <!-- Styles and script -->
-    <link rel="stylesheet" href="css/style.css?v=8">
-    <script src="js/main.js?v=8" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="container site-header__inner">
-            <a class="brand" href="index.html">
-                <img src="images/logo.png" alt="" width="22" height="23">
-                <span>Francesco Volpe</span>
-            </a>
-
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-                <span class="menu-toggle__bar"></span>
-                <span class="menu-toggle__bar"></span>
-                <span class="menu-toggle__bar"></span>
-                <span class="visually-hidden">Menu</span>
-            </button>
-
-            <nav class="site-nav" id="site-menu" aria-label="Main">
-                <ul class="menu">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="work.html">Work</a></li>
-                    <li><a href="education.html">Education</a></li>
-                    <li><a href="about.html" aria-current="page">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="menu__ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-        <header class="page-head container">
-            <h1 id="page-title">About</h1>
-        </header>
-
-        <!-- Short story with portrait -->
-        <div class="container about-page__intro">
-            <div class="about-intro about-intro--large">
-                <img src="images/profile_picture.jpg" alt="Portrait of Francesco Volpe" width="640" height="640" decoding="async">
-                <div class="about-intro__text">
-                    <p>I'm Francesco, class '98, from Ferrara. I've always loved whatever has some complexity in itself: Math, Physics and coding. My background is in Physics at the University of Ferrara; today I'm focused on backend development and AI integration.</p>
-                    <p>I'm passionate about AI, especially with the expanding potential of the newer models, both cloud-based and local ones. LLMs are core tools in my day-to-day work, which is built upon critical thinking, thoughtful iterations and constant learning.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Skills -->
-        <section class="sec" aria-labelledby="skills-title">
-            <div class="container sec__inner">
-                <header class="sec__label">
-                    <h2 id="skills-title">Skills</h2>
-                    <p>what I work with</p>
-                </header>
-                <div class="sec__body">
-                    <dl class="spec spec--wide">
-                        <div class="spec__row">
-                            <dt>AI &amp; Automations</dt>
-                            <dd>AI Integration · n8n · OpenAI API · Local LLMs · Local Inference Engines · AI Workflow</dd>
-                        </div>
-                        <div class="spec__row">
-                            <dt>Backend &amp; Data</dt>
-                            <dd>REST APIs · FastAPI · Pydantic · SQLAlchemy · PostgreSQL · NoSQL databases</dd>
-                        </div>
-                        <div class="spec__row">
-                            <dt>Programming</dt>
-                            <dd>Python · Dart &amp; Flutter · Bash · C · R · LaTeX</dd>
-                        </div>
-                        <div class="spec__row">
-                            <dt>DevOps &amp; Tools</dt>
-                            <dd>Docker · Podman · Cloudflare · Postman · Git · GitHub Actions</dd>
-                        </div>
-                    </dl>
-                    <p class="link-more">Looking for what I built, my experience or my education? <a href="projects.html">Projects <span class="arrow" aria-hidden="true">→</span></a> · <a href="work.html">Work <span class="arrow" aria-hidden="true">→</span></a> · <a href="education.html">Education <span class="arrow" aria-hidden="true">→</span></a></p>
-                </div>
-            </div>
-        </section>
+    <main id="main" class="page-head container">
+        <h1>This page moved</h1>
+        <p class="lead"><a href="index.html#about">Go to Home <span class="arrow" aria-hidden="true">→</span></a></p>
     </main>
-
-    <footer class="site-footer">
-        <div class="container site-footer__inner">
-            <p class="site-footer__copy">&copy; 2026 Francesco Volpe</p>
-            <nav aria-label="Footer">
-                <ul class="footer-links">
-                    <li><a href="https://github.com/FrancescoVolpe" target="_blank" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.linkedin.com/in/francesco-volpe-a74a031b6/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://x.com/TheFox_43" target="_blank" rel="noopener noreferrer">X<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    <li><a href="privacy.html">Privacy</a></li>
-                    <li><a href="accessibility.html">Accessibility</a></li>
-                </ul>
-            </nav>
-        </div>
-    </footer>
 </body>
 </html>

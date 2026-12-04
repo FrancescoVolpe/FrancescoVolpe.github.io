@@ -27,6 +27,17 @@
     /* Block cursor (hero and contact terminal): Lovelace cursor color, decorative */
     --color-cursor: #c574dd;
 
+    /* Paper: the cream panel behind the Plastic Jumper diagram, so it sits
+    ** next to the bright screenshots of the other projects (projects.css).
+    ** Ink and accent-ink reach 4.5:1 on both paper colors. */
+    --color-paper: #f6f1e7;         /* cream */
+    --color-paper-2: #fbf8f1;       /* boxes on the paper */
+    --color-paper-rule: #d8cfbe;    /* decorative lines on the paper */
+    --color-ink: #1d1f28;           /* ~14.6:1 */
+    --color-ink-2: #3e4052;         /* ~9:1 */
+    --color-ink-3: #62646f;         /* ~5.2:1 */
+    --color-accent-ink: #a84a1c;    /* the accent, darkened for paper, ~5.1:1 */
+
     /* Typography */
     --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;

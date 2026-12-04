@@ -24,6 +24,16 @@
     text-transform: uppercase;
 }
 
+/* Icon before a key (home hero: Octicons, 16px grid, drawn in the accent) */
+.spec__icon{
+    display: inline-block;          /* the reset makes svg a block */
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: 0.6em;
+    fill: currentColor;
+    vertical-align: -0.2em;
+}
+
 .spec dd{
     margin: 0;
     color: var(--color-text);

@@ -1,5 +1,5 @@
 /*
-** Style for the index.html page: spec-sheet hero and contact block
+** Style for the index.html page: spec-sheet hero
 */
 
 /* ---------- Hero ---------- */
@@ -42,6 +42,12 @@
     animation: blink 1s steps(1) 5;   /* keyframes in motion.css */
 }
 
+/* Icon and key sit on the vertical center of their row, beside the
+** two-line value (on phones the key is on its own line above it) */
+.hero__spec dt{
+    align-self: center;
+}
+
 .hero__links{
     grid-column: 1 / -1;
     display: flex;
@@ -55,15 +61,13 @@
     font-size: 0.85rem;
 }
 
-.hero__links a,
-.contact-links a{
+.hero__links a{
     color: var(--color-text-3);
     text-decoration: none;
     text-transform: lowercase;
 }
 
-.hero__links a:hover,
-.contact-links a:hover{
+.hero__links a:hover{
     color: var(--color-accent);
 }
 
@@ -83,35 +87,4 @@
     .hero__role{
         font-size: 1.05rem;
     }
-}
-
-/* ---------- Contact ---------- */
-
-.contact-mail{
-    margin-bottom: 0.8em;
-}
-
-.contact-mail a{
-    margin-right: 0.4em;
-    font-size: clamp(1.4rem, 5vw, 2.6rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-}
-
-.contact-mail .btn{
-    vertical-align: 0.4em;
-}
-
-.contact-links{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em 2em;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
 }
