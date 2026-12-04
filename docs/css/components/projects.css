@@ -32,7 +32,8 @@
     padding: 1.6em 1.6em 1.2em;
 }
 
-.project__media img{
+/* Home cards: every screenshot in the same 16:10 frame, cut from the top */
+.project--compact .project__media img{
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
@@ -118,16 +119,78 @@
     grid-template-columns: minmax(0, 1fr);
 }
 
+/* The column is as tall as the text: the shots sit in its middle, with the
+** same margin above and below */
 .project--side .project__media{
     grid-column: 2;
     grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.8em;
     padding: 1.6em;
     border-bottom: 0;
     border-left: 1px solid var(--color-rule);
 }
 
-.project--side .project__media img{
+/* A screenshot or recording keeps its own proportions, nothing is cut */
+.project__shot{
+    margin: 0;
+}
+
+.project__shot img,
+.project__shot video{
+    display: block;
+    width: 100%;
+    height: auto;
     border: 1px solid var(--color-rule);
+}
+
+.project__shot figcaption{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4em 1em;
+    margin-top: 0.7em;
+    color: var(--color-text-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+/* play · pause · replay for a recording (main.js shows it) */
+.project__toggle{
+    min-height: 24px;
+    padding: 0.2em 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: text-decoration-color var(--transition-fast);
+}
+
+/* Brackets drawn, not read: the empty alt text keeps them out of the name */
+.project__toggle::before{
+    content: "[ ";
+    content: "[ " / "";
+}
+
+.project__toggle::after{
+    content: " ]";
+    content: " ]" / "";
+}
+
+.project__toggle:hover,
+.project__toggle:focus-visible{
+    text-decoration-color: currentColor;
+}
+
+.project__toggle[hidden]{
+    display: none;
 }
 
 .project--side .project__side .spec{

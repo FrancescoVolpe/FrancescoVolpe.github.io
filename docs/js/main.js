@@ -1,6 +1,7 @@
 /*
 ** Main script: mobile menu, "copy email" button, project diagrams that
-** print when they come into view, and the contact form.
+** print when they come into view, project recordings that play once, and
+** the contact form.
 ** The site works without JavaScript too: this file only enhances it.
 */
 (() => {
@@ -91,6 +92,48 @@
         }, { threshold: 0.25 });
         flows.forEach((flow) => observer.observe(flow));
     }
+
+    /* ---------- Project recordings play once when they come into view ---------- */
+    // Without this script the video keeps its native controls. It plays once
+    // and stops on its last frame; the button pauses it (WCAG 2.2.2) or plays
+    // it again. With "reduce motion" it never starts by itself.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll("video[data-play-once]").forEach((video) => {
+        const button = video.closest("figure")?.querySelector(".project__toggle");
+        if (!button) {
+            return;
+        }
+
+        const label = button.querySelector(".project__toggle-label");
+        const sync = () => {
+            label.textContent = video.ended ? "replay" : video.paused ? "play" : "pause";
+        };
+        const play = () => video.play().catch(sync);
+
+        video.controls = false;
+        button.hidden = false;
+        sync();
+        ["play", "pause", "ended"].forEach((type) => video.addEventListener(type, sync));
+
+        button.addEventListener("click", () => {
+            if (video.paused) {
+                play();
+            } else {
+                video.pause();
+            }
+        });
+
+        if (!calm && "IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    observer.disconnect();
+                    play();
+                }
+            }, { threshold: 0.6 });
+            observer.observe(video);
+        }
+    });
 
     /* ---------- Contact form ---------- */
     const form = document.getElementById("contact-form");

@@ -120,6 +120,12 @@ Regola: **ogni pagina si apre stampando il suo primo blocco, una volta; durante 
 - In HTML: `width`/`height` reali, `loading="lazy"` (non sulla prima card di Projects), `decoding="async"`, alt descrittivo (per esempio "Treenkin home page: “Inizia a studiare, un passo alla volta”").
 - Francesco può sostituire quello di Treenkin con una schermata dell'app dopo il login, a parità di nome file e proporzioni.
 
+**Aggiornamento 2026-12-04** (la colonna dello screenshot era molto più bassa del testo, quindi restava tanto spazio vuoto):
+- Le immagini 16:10 sopra restano solo per le card compatte della home. In Projects ogni media sta in un `figure.project__shot` con le sue proporzioni (niente ritaglio), un bordo da 1px e una didascalia mono. La colonna è un flex verticale centrato: il margine sopra e sotto è uguale.
+- **Treenkin**: due screenshot forniti da Francesco, uno sotto l'altro: `treenkin-home.webp` (1311×644, "Home page") e `treenkin-session.webp` (1233×717, "A study session: one step at a time").
+- **CORE**: la registrazione dello schermo di Francesco, `core.webm` (VP9, 1200×992, 9,4 s, ~0,9 MB, tagliata ai lati e senza audio) con `core-poster.webp` (primo fotogramma). Ricodificata con GStreamer (`vp9enc`), perché ffmpeg non c'è. Niente MP4: dove WebM non va, resta il poster.
+- Il video parte da solo una volta, quando è visibile al 60% (`main.js`), e si ferma sull'ultimo fotogramma, senza `loop`. Il pulsante `[ pause ]` / `[ play ]` / `[ replay ]` nella didascalia lo ferma (WCAG 2.2.2: dura più di 5 s). Con "riduci movimento" non parte da solo. Senza JS restano i controlli nativi. `check_site.py` controlla questi attributi.
+
 ## 6.7 Checker, metadati, pulizia
 
 - `check_site.py`: `NAV_HREFS` e `NAV_PAGES` con `projects.html` dopo `index.html`; `EXPECTED_VERSION = "8"`. Nuovi controlli: ogni `img` dentro `.project__media` ha `alt`, `width` e `height`; ogni `ol.flow` ha `aria-label`; `projects.html` non è più un redirect (niente `http-equiv="refresh"`). I controlli `motion` esistenti valgono anche per le nuove animazioni.

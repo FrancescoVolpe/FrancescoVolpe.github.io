@@ -32,8 +32,8 @@
     <link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Styles and script -->
-    <link rel="stylesheet" href="css/style.css?v=9">
-    <script src="js/main.js?v=9" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=10">
+    <script src="js/main.js?v=10" defer></script>
 </head>
 
 <body>
@@ -68,7 +68,7 @@
     <main id="main" tabindex="-1">
         <header class="page-head container">
             <h1 id="page-title">Projects</h1>
-            <p class="lead">Three things I built end to end: the problem, how it works and what I used. Below, earlier projects from my Physics studies.</p>
+            <p class="lead">The things I built end to end: the problem, how it works and what I used. Below, earlier projects from my Physics studies.</p>
         </header>
 
         <!-- Case studies: diagram first → media on top, screenshot first → media at the side -->
@@ -118,7 +118,14 @@
 
                     <article class="project project--side" id="treenkin" aria-labelledby="treenkin-title">
                         <div class="project__media">
-                            <img src="images/projects/treenkin.webp" alt="Treenkin home page: “Inizia a studiare, un passo alla volta”, start studying one step at a time" width="1600" height="1000" loading="lazy" decoding="async">
+                            <figure class="project__shot">
+                                <img src="images/projects/treenkin-home.webp" alt="Treenkin home page: “Inizia a studiare, un passo alla volta”, start studying one step at a time, next to a cartoon brain" width="1311" height="644" loading="lazy" decoding="async">
+                                <figcaption>Home page</figcaption>
+                            </figure>
+                            <figure class="project__shot">
+                                <img src="images/projects/treenkin-session.webp" alt="A Treenkin study session: one small step of a biology task, with buttons to mark it done, skip it, say you are stuck or pause" width="1233" height="717" loading="lazy" decoding="async">
+                                <figcaption>A study session: one step at a time</figcaption>
+                            </figure>
                         </div>
                         <div class="project__body">
                             <div class="project__main">
@@ -158,7 +165,11 @@
 
                     <article class="project project--side" id="core" aria-labelledby="core-title">
                         <div class="project__media">
-                            <img src="images/projects/core.webp" alt="CORE website home page: the bar's name over photos of its cocktails" width="1600" height="1000" loading="lazy" decoding="async">
+                            <!-- Plays once when it comes into view (main.js); without JS it keeps the native controls -->
+                            <figure class="project__shot">
+                                <video src="images/projects/core.webm" poster="images/projects/core-poster.webp" width="1200" height="992" muted playsinline preload="none" controls data-play-once aria-label="Screen recording of the CORE website home page: the bar's name over a gallery of cocktail and beer photos that slowly slides sideways"></video>
+                                <figcaption>Home page · screen recording<button class="project__toggle" type="button" hidden><span class="project__toggle-label">play</span><span class="visually-hidden"> the recording</span></button></figcaption>
+                            </figure>
                         </div>
                         <div class="project__body">
                             <div class="project__main">

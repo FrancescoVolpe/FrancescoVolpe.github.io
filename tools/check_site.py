@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CSS_DIR = DOCS / "css"
 
-EXPECTED_VERSION = "9"
+EXPECTED_VERSION = "10"
 
 TOKENS = {
     "--color-bg": "#1d1f28",
@@ -72,7 +72,8 @@ class Page(HTMLParser):
         self.hidden_classes = set()   # classes on elements with aria-hidden="true"
         self.class_counts = {}        # class -> number of elements
         self.media_imgs = []          # attrs of <img> inside .project__media
-        self.flows = []               # attrs of <ol class="flow">
+        self.media_videos = []        # attrs of <video> inside .project__media
+        self.flows = []             # attrs of <ol class="flow">
         self.refresh = False          # <meta http-equiv="refresh">
         self._class_stack = []        # classes of the open elements
         self.has_stagger = False
@@ -97,6 +98,8 @@ class Page(HTMLParser):
             self.class_counts[cls] = self.class_counts.get(cls, 0) + 1
         if tag == "img" and any("project__media" in c for c in self._class_stack):
             self.media_imgs.append(a)
+        if tag == "video" and any("project__media" in c for c in self._class_stack):
+            self.media_videos.append(a)
         if tag == "ol" and "flow" in (a.get("class") or "").split():
             self.flows.append(a)
         if tag == "meta" and (a.get("http-equiv") or "").lower() == "refresh":
@@ -120,8 +123,8 @@ class Page(HTMLParser):
             self.links.append(a)
         # <link rel="canonical|alternate"> only names a URL, it loads nothing
         loads = not (tag == "link" and (a.get("rel") or "").lower() in ("canonical", "alternate"))
-        for attr in ("href", "src"):
-            if attr in a and tag in ("a", "link", "script", "img", "source") and loads:
+        for attr in ("href", "src", "poster"):
+            if attr in a and tag in ("a", "link", "script", "img", "source", "video") and loads:
                 self.refs.append((tag, attr, a[attr] or ""))
         if tag == "nav" and a.get("id") == "site-menu":
             self.nav_hrefs = []
@@ -417,6 +420,20 @@ def check(redesign, only):
             alt = img.get("alt")
             if alt is None or (name == "projects.html" and not alt.strip()):
                 fail("projects", name, f"<img src=\"{img.get('src')}\"> in .project__media needs an alt text")
+        # Recordings: sized, described, silent, and started only by main.js
+        # (which respects "reduce motion" and adds the pause button); without
+        # JS the native controls stay.
+        for video in pages[name].media_videos:
+            src = video.get("src")
+            for attr in ("width", "height", "poster", "aria-label"):
+                if not (video.get(attr) or "").strip():
+                    fail("projects", name, f"<video src=\"{src}\"> in .project__media has no {attr}")
+            for attr in ("muted", "playsinline", "controls"):
+                if attr not in video:
+                    fail("projects", name, f"<video src=\"{src}\"> in .project__media needs {attr}")
+            for attr in ("autoplay", "loop"):
+                if attr in video:
+                    fail("projects", name, f"<video src=\"{src}\"> in .project__media must not {attr}: main.js plays it once")
         for ol in pages[name].flows:
             if not (ol.get("aria-label") or "").strip():
                 fail("projects", name, "<ol class=\"flow\"> has no aria-label")
