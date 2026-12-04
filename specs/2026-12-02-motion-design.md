@@ -44,3 +44,5 @@ La versione prima del redesign era animata ma sembrava fatta in serie: ogni sezi
 ## Lasciato a chi costruisce
 
 Le durate e lo sfasamento esatti si regolano guardando il risultato nel browser, restando sotto ~0,8 s per l'apertura.
+
+**Aggiornamento 2026-12-04**: su richiesta di Francesco l'apertura della home dura circa 1 s, come il terminale di Contact. Le righe si stampano sempre in 0,22 s, ma partono a 160 ms l'una dall'altra (150, 310, 470, 630 ms; i link a 790 ms). Dettagli nella spec dei progetti, 6.5.

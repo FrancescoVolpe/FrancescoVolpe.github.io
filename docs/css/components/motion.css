@@ -25,6 +25,9 @@
 }
 
 /* ---------- Home: the spec sheet prints one line at a time ---------- */
+/* Every opening lasts about a second, like the contact terminal: each line
+** prints in 0.22s, the first after 150ms, the last at 790ms (done ~1.01s).
+** Fewer lines means wider gaps, never a faster line. */
 
 @media (prefers-reduced-motion: no-preference){
     /* "backwards": no clip-path is left behind to cut the focus outlines */
@@ -33,13 +36,14 @@
         animation: print-line 0.22s ease-out backwards;
     }
 
+    /* 5 lines, 160ms apart */
     .hero__spec .spec__row:nth-child(1){ animation-delay: 150ms; }
-    .hero__spec .spec__row:nth-child(2){ animation-delay: 210ms; }
-    .hero__spec .spec__row:nth-child(3){ animation-delay: 270ms; }
-    .hero__spec .spec__row:nth-child(4){ animation-delay: 330ms; }
+    .hero__spec .spec__row:nth-child(2){ animation-delay: 310ms; }
+    .hero__spec .spec__row:nth-child(3){ animation-delay: 470ms; }
+    .hero__spec .spec__row:nth-child(4){ animation-delay: 630ms; }
 
     .hero__links{
-        animation-delay: 390ms;
+        animation-delay: 790ms;
     }
 }
 
@@ -156,7 +160,8 @@
 
 /* ---------- Every page opens by printing its first block, once ---------- */
 /* (projects spec 6.5) Experience: the first rows; Projects: the first case
-** study; Contact: the terminal, line by line. */
+** study, then its diagram; Contact: the terminal, line by line. Each one
+** ends at ~1s (see the home rule above). */
 
 @media (prefers-reduced-motion: no-preference){
     .page-head + .sec .sec__body > .rows > .row:nth-child(-n+4),
@@ -168,12 +173,19 @@
         animation: print-line 0.22s ease-out 150ms backwards;
     }
 
+    /* First rows: 4 lines, ~213ms apart */
     .page-head + .sec .sec__body > .rows > .row:nth-child(2),
-    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(2){ animation-delay: 210ms; }
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(2){ animation-delay: 363ms; }
     .page-head + .sec .sec__body > .rows > .row:nth-child(3),
-    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(3){ animation-delay: 270ms; }
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(3){ animation-delay: 577ms; }
     .page-head + .sec .sec__body > .rows > .row:nth-child(4),
-    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(4){ animation-delay: 330ms; }
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(4){ animation-delay: 790ms; }
+
+    /* Only 3 rows (Experience), 320ms apart; only 2, the last at 790ms */
+    .page-head + .sec .sec__body > .rows > .row:nth-child(2):nth-last-child(2),
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(2):nth-last-child(2){ animation-delay: 470ms; }
+    .page-head + .sec .sec__body > .rows > .row:nth-child(n+2):nth-child(-n+3):last-child,
+    .page-head + .sec .sec__body > .spec > .spec__row:nth-child(n+2):nth-child(-n+3):last-child{ animation-delay: 790ms; }
 
     /* Terminal: each command and its output, in order, 80ms apart */
     .terminal__body > :nth-child(2){ animation-delay: 230ms; }
@@ -195,14 +207,22 @@
         clip-path: inset(0 100% 0 0);
     }
 
+    /* Each step prints in 0.25s; the last starts at 760ms, so a diagram is
+    ** complete at ~1.01s, like the page openings */
     .flow.is-in .flow__step{
         animation: print-line 0.25s ease-out 200ms backwards;
     }
 
-    .flow.is-in .flow__step:nth-child(2){ animation-delay: 380ms; }
-    .flow.is-in .flow__step:nth-child(3){ animation-delay: 560ms; }
-    .flow.is-in .flow__step:nth-child(4){ animation-delay: 740ms; }
-    .flow.is-in .flow__step:nth-child(n+5){ animation-delay: 920ms; }
+    /* 5 steps (Plastic Jumper), 140ms apart */
+    .flow.is-in .flow__step:nth-child(2){ animation-delay: 340ms; }
+    .flow.is-in .flow__step:nth-child(3){ animation-delay: 480ms; }
+    .flow.is-in .flow__step:nth-child(4){ animation-delay: 620ms; }
+    .flow.is-in .flow__step:nth-child(n+5){ animation-delay: 760ms; }
+
+    /* 4 steps (Treenkin), ~187ms apart */
+    .flow.is-in .flow__step:nth-child(2):nth-last-child(3){ animation-delay: 387ms; }
+    .flow.is-in .flow__step:nth-child(3):nth-last-child(2){ animation-delay: 573ms; }
+    .flow.is-in .flow__step:nth-child(4):last-child{ animation-delay: 760ms; }
 
     /* Home cards: the arrow leans toward the case study */
     .project--compact:hover .arrow,

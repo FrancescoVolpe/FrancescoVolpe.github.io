@@ -106,6 +106,8 @@ In `projects.html`, sezione **Earlier** con sotto-etichetta "from my Physics stu
 
 Regola: **ogni pagina si apre stampando il suo primo blocco, una volta; durante lo scroll si stampano solo i diagrammi.** Tutto dentro `@media (prefers-reduced-motion: no-preference)`, con lo stesso keyframe `print-line`, fill `backwards`, durate ~0,22–0,25 s e sfasamento ~60 ms per le righe e ~180 ms per i passaggi dei diagrammi. Ogni apertura sta sotto ~0,8 s.
 
+**Aggiornamento 2026-12-04** (scelta di Francesco): ogni apertura e ogni diagramma durano **circa 1 s**, come il terminale di Contact. La velocità di una riga resta quella (0,22 s, 0,25 s per i passaggi dei diagrammi). Cambia lo sfasamento: si parte a 150 ms (200 ms per i diagrammi) e l'ultima riga parte a 790 ms (760 ms per i diagrammi), così tutto finisce a ~1,01 s. Hero 160 ms (5 righe), prime righe 213 ms (4), Contact 80 ms (9), diagrammi 140 ms (5 passi) o 187 ms (4 passi, con `:nth-last-child`). In Projects la card si stampa in 0,22 s e il suo diagramma chiude l'apertura a ~1 s.
+
 - **Home**: come oggi (scheda della hero).
 - **Work, Education, About**: le prime righe (fino a 4) della prima sezione dopo `.page-head`, siano `.row` o `.spec__row`, appena caricata la pagina.
 - **Projects**: si stampa solo la prima card (`.project:first-child`) come blocco unico. Il suo diagramma, visibile già all'apertura, si stampa subito dopo grazie alla regola dei diagrammi. Le card più in basso non si animano.

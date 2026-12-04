@@ -6,33 +6,33 @@
 ** Accent #ff8037 · error #ff4971 · success #5adecd
 **
 ** Cache busting: GitHub Pages keeps files in the browser cache for ~10 minutes.
-** After changing CSS or JS, bump "?v=10" here, in the <head> of every page
+** After changing CSS or JS, bump "?v=11" here, in the <head> of every page
 ** (style.css and main.js), so visitors get the new files immediately.
 */
 
 /* Base: font, tokens, reset, typography */
-@import url("base/fonts.css?v=10");
-@import url("base/variables.css?v=10");
-@import url("base/global.css?v=10");
-@import url("base/typography.css?v=10");
+@import url("base/fonts.css?v=11");
+@import url("base/variables.css?v=11");
+@import url("base/global.css?v=11");
+@import url("base/typography.css?v=11");
 
 /* Header and footer */
-@import url("layout/header.css?v=10");
-@import url("layout/footer.css?v=10");
+@import url("layout/header.css?v=11");
+@import url("layout/footer.css?v=11");
 
 /* Reusable components */
-@import url("components/buttons.css?v=10");
-@import url("components/sections.css?v=10");
-@import url("components/rows.css?v=10");
-@import url("components/spec.css?v=10");
-@import url("components/about-intro.css?v=10");
-@import url("components/terminal.css?v=10");
-@import url("components/forms.css?v=10");
-@import url("components/projects.css?v=10");
+@import url("components/buttons.css?v=11");
+@import url("components/sections.css?v=11");
+@import url("components/rows.css?v=11");
+@import url("components/spec.css?v=11");
+@import url("components/about-intro.css?v=11");
+@import url("components/terminal.css?v=11");
+@import url("components/forms.css?v=11");
+@import url("components/projects.css?v=11");
 
 /* Single pages */
-@import url("pages/home.css?v=10");
-@import url("pages/legal.css?v=10");
+@import url("pages/home.css?v=11");
+@import url("pages/legal.css?v=11");
 
 /* Motion: last, it layers on top of the components above */
-@import url("components/motion.css?v=10");
+@import url("components/motion.css?v=11");

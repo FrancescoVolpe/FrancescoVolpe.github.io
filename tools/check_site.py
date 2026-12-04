@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CSS_DIR = DOCS / "css"
 
-EXPECTED_VERSION = "10"
+EXPECTED_VERSION = "11"
 
 TOKENS = {
     "--color-bg": "#1d1f28",
