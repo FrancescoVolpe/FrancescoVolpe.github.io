@@ -31,8 +31,10 @@
     color: var(--color-text);
 }
 
-/* Block cursor closing the role line, like the contact terminal but still:
-** it does not blink once the hero has appeared */
+/* Block cursor closing the role line, like the contact terminal, but it
+** does not stay: it blinks as the terminal one does and stops on the off
+** half of the 5th blink (4.5 cycles, held), so it disappears. With "reduce
+** motion" there is no blinking and the cursor is simply not there. */
 .hero__cursor{
     display: inline-block;
     width: 0.55em;
@@ -40,6 +42,13 @@
     margin-left: 0.25em;
     background: var(--color-cursor);
     vertical-align: text-bottom;
+    animation: blink 1s steps(1) 4.5 forwards;   /* keyframes in motion.css */
+}
+
+@media (prefers-reduced-motion: reduce){
+    .hero__cursor{
+        visibility: hidden;
+    }
 }
 
 /* Icon and key sit on the vertical center of their row, beside the

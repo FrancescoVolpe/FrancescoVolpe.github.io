@@ -28,7 +28,7 @@ La versione prima del redesign era animata ma sembrava fatta in serie: ogni sezi
 ## Design (B)
 
 **Apertura della home** (`.hero`, una volta a ogni caricamento, circa 0,7 s in tutto):
-- un cursore a blocco (`.hero__cursor`, colore cursore Lovelace `#c574dd`, stesso stile del terminale in Contact) chiude la riga del ruolo. Resta fermo: non lampeggia;
+- un cursore a blocco (`.hero__cursor`, colore cursore Lovelace `#c574dd`, stesso stile del terminale in Contact) chiude la riga del ruolo. Lampeggia 5 volte e poi sparisce (con "riduci movimento" non c'è);
 - le righe della scheda (`.hero__spec .spec__row`) si "stampano" una dopo l'altra con una tendina da sinistra a destra (`clip-path`, ~0,22 s ciascuna, sfalsate di ~60 ms, dopo ~150 ms dall'apertura). Le loro linee compaiono con loro;
 - per ultima compare la riga dei link (`.hero__links`);
 - tutto dentro `@media (prefers-reduced-motion: no-preference)`. Fill mode `backwards`, così a fine animazione non resta un `clip-path` che taglierebbe gli outline di focus.
