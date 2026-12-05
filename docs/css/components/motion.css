@@ -6,8 +6,9 @@
 ** inside "no-preference": with "reduce motion" the page is simply there.
 */
 
-/* Block cursor (hero and contact terminal): 5 blinks, then it stays still
-** (WCAG 2.2.2). With "reduce motion" the global rule leaves it solid. */
+/* Block cursor of the contact terminal: 5 blinks, then it stays still
+** (WCAG 2.2.2). With "reduce motion" the global rule leaves it solid.
+** The hero cursor does not blink. */
 @keyframes blink{
     50%{
         opacity: 0;

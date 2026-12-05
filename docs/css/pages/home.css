@@ -31,7 +31,8 @@
     color: var(--color-text);
 }
 
-/* Block cursor closing the role line, like the contact terminal */
+/* Block cursor closing the role line, like the contact terminal but still:
+** it does not blink once the hero has appeared */
 .hero__cursor{
     display: inline-block;
     width: 0.55em;
@@ -39,7 +40,6 @@
     margin-left: 0.25em;
     background: var(--color-cursor);
     vertical-align: text-bottom;
-    animation: blink 1s steps(1) 5;   /* keyframes in motion.css */
 }
 
 /* Icon and key sit on the vertical center of their row, beside the
